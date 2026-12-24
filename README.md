@@ -2,6 +2,8 @@
 
 **CADデータの相互変換・3D表示・寸法測定に対応した、Windows用CADビューア＆コンバーターです。**
 
+**インストール不要の単一EXE。** 起動するだけで、CADファイルを手軽に閲覧・変換できます。
+
 **ダウンロード（Releases）：** <https://github.com/nPYO/CADLens-Release/releases>（現在はEXE未公開・配布準備中です。）
 
 ![CADLensで3Dモデルを表示した画面](images/screenshot.png)
