@@ -8,17 +8,18 @@
   const next = document.querySelector("#next");
   const viewer = document.querySelector("dialog");
   const zoom = viewer.querySelector("img");
-  const full = viewer.querySelector("button");
+  const full = viewer.querySelector("#actual-size");
   const title = document.title;
   let active = 0;
   function show() {
+    if (viewer.open) viewer.close();
     active = Math.max(0, chapters.findIndex(el => "#" + el.id === location.hash));
     chapters.forEach((chapter, i) => {
       chapter.hidden = i !== active;
       if (i === active) {
         const shot = chapter.querySelector("img");
         shot.loading = "eager";
-        document.title = shot.alt + " | " + title;
+        document.title = chapter.querySelector("h2").textContent + " | " + title;
         contents[i].setAttribute("aria-current", "page");
         contents[i].scrollIntoView({block:"nearest", inline:"nearest"});
       } else contents[i].removeAttribute("aria-current");
@@ -29,6 +30,7 @@
     window.scrollTo(0,0);
   }
   document.querySelector("#pager").hidden = false;
+  document.querySelector(".guide-keys").hidden = false;
   document.addEventListener("keydown", event => {
     if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || viewer.open) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -48,21 +50,54 @@
     if (Math.abs(dx) > Math.max(64, Math.abs(dy) * 2)) (dx > 0 ? next : prev).click();
     touch = null;
   }, {passive:true});
-  all(".shot").forEach(link => link.addEventListener("click", e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || typeof viewer.showModal !== "function") return;
-    e.preventDefault();
+  const menu = viewer.querySelector(".step-menu");
+  const label = viewer.querySelector("#image-caption");
+  const position = viewer.querySelector("#image-count");
+  const photo = viewer.querySelector(".photo");
+  const marks = viewer.querySelector(".marks");
+  let photos = [];
+  let current = 0;
+  function selectImage(i) {
+    current = (i + photos.length) % photos.length;
+    const link = photos[current];
+    const alt = link.querySelector("img").alt;
+    zoom.alt = alt;
     zoom.src = link.href;
-    zoom.alt = link.querySelector("img").alt;
+    const caption = link.closest("figure")?.querySelector("figcaption");
+    const hint = caption ? Array.from(caption.childNodes, node => node.textContent.trim()).filter(Boolean).join("　") : "";
+    label.textContent = hint || alt;
+    marks.replaceChildren(...Array.from(link.querySelectorAll(".aim,.pin"), mark => mark.cloneNode(true)));
+    position.value = (current + 1) + " / " + photos.length;
+    menu.hidden = photos.length < 2;
     viewer.classList.remove("natural");
     full.setAttribute("aria-pressed", "false");
     full.textContent = "原寸で見る";
+    photo.scrollTo(0,0);
+  }
+  all(".shot").forEach(link => link.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof viewer.showModal !== "function") return;
+    e.preventDefault();
+    photos = Array.from(link.closest("article").querySelectorAll(".shot"));
+    selectImage(photos.indexOf(link));
     viewer.showModal();
-    viewer.querySelector(".photo").scrollTo(0,0);
+    full.focus({preventScroll:true});
   }));
+  viewer.querySelector("#prev-image").addEventListener("click", () => selectImage(current - 1));
+  viewer.querySelector("#next-image").addEventListener("click", () => selectImage(current + 1));
+  viewer.addEventListener("keydown", e => {
+    if (viewer.classList.contains("natural") && photo.contains(e.target) && photo.scrollWidth > photo.clientWidth) return;
+    if (photos.length < 2 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      selectImage(current + (e.key === "ArrowRight" ? 1 : -1));
+    }
+  });
   full.addEventListener("click", () => {
     const expanded = viewer.classList.toggle("natural");
     full.setAttribute("aria-pressed", String(expanded));
     full.textContent = expanded ? "画面に合わせる" : "原寸で見る";
+    if (expanded) photo.focus({preventScroll:true});
+    else photo.scrollTo(0,0);
   });
   viewer.addEventListener("click", e => {
     if (e.target === viewer || e.target === zoom) viewer.close();

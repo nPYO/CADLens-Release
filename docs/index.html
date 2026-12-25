@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#112d3d">
 <title>CADLens 操作ガイド</title>
 <meta name="description" content="CADLensの操作を画面で確認。3Dモデルの回転・分解・測長から断面、部品移動、円・楕円、2D図面、ガーバーZIP、変換まで、番号を追って操作できます。">
-<link rel="stylesheet" href="guide.css">
-<script src="guide.js" defer></script>
+<link rel="stylesheet" href="guide.css?v=20261225d">
+<script src="guide.js?v=20261225d" defer></script>
 </head>
 <body>
 <header><div class="wrap">
-  <a href="./" class="logo" aria-label="CADLens 操作ガイドの先頭">
+  <a href="#open" class="logo" aria-label="CADLens 操作ガイドの先頭">
     <svg aria-hidden="true" viewBox="0 0 38 42" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M19 2 35 11 19 20 3 11Z" fill="#7be1cd" stroke="#7be1cd"/><path d="M3 11V30L19 40V20L3 11Z" fill="#1b6c72" stroke="#7be1cd"/><path d="M19 40 35 30V11L19 20Z" stroke="#7be1cd"/><circle cx="27" cy="25" r="4" fill="#ffb580"/></svg>CADLens
   </a>
   <h1>操作ガイド</h1>
@@ -23,6 +23,7 @@
     <nav id="index" aria-label="操作の目次">
       <a href="#open"><span class="tile" style="--tx:49.667%;--ty:51%;--factor:1.29"><img src="img/open.png" alt="" loading="lazy"></span>ファイルを開く</a>
       <a href="#spin"><span class="tile" style="--tx:45.333%;--ty:54.375%;--factor:1.7"><img src="img/spin.png" alt="" loading="lazy"></span>回転と移動</a>
+      <a href="#rotation"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/rotate-top.png" alt="" loading="lazy"></span>縦と横の回転範囲</a>
       <a href="#zoom"><span class="tile" style="--tx:50.25%;--ty:47.125%;--factor:2.4"><img src="img/zoom.png" alt="" loading="lazy"></span>拡大と全体表示</a>
       <a href="#light"><span class="tile" style="--tx:40.667%;--ty:46.25%;--factor:3.5"><img src="img/light.png" alt="" loading="lazy"></span>照明の切り替え</a>
       <a href="#ghost"><span class="tile" style="--tx:47.917%;--ty:58.125%;--factor:2.7"><img src="img/ghost.png" alt="" loading="lazy"></span>部品の表示と非表示</a>
@@ -32,11 +33,13 @@
       <a href="#arc"><span class="tile" style="--tx:50%;--ty:30.25%;--factor:2.15"><img src="img/arc.png" alt="" loading="lazy"></span>円弧の長さ</a>
       <a href="#ellipse"><span class="tile" style="--tx:77.167%;--ty:28.5%;--factor:2.09"><img src="img/ellipse.png" alt="" loading="lazy"></span>楕円の測定</a>
       <a href="#cut-y"><span class="tile" style="--tx:56.667%;--ty:48.625%;--factor:1.8"><img src="img/cut-y.png" alt="" loading="lazy"></span>断面を見る</a>
+      <a href="#cut-planes"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/plane-xz.png" alt="" loading="lazy"></span>断面の比較と反転</a>
       <a href="#move"><span class="tile" style="--tx:63.333%;--ty:45.125%;--factor:1.7"><img src="img/move.png" alt="" loading="lazy"></span>部品を動かす</a>
       <a href="#drawing"><span class="tile" style="--tx:37.333%;--ty:59.75%;--factor:2"><img src="img/drawing.png" alt="" loading="lazy"></span>2D図面</a>
       <a href="#gerber"><span class="tile" style="--tx:50.833%;--ty:49%;--factor:1.37"><img src="img/gerber.png" alt="" loading="lazy"></span>ガーバーZIP</a>
       <a href="#layers"><span class="tile" style="--tx:40.167%;--ty:49.125%;--factor:1.65"><img src="img/layers.png" alt="" loading="lazy"></span>製造層の切替</a>
       <a href="#drill"><span class="tile" style="--tx:29.833%;--ty:34.375%;--factor:2.21"><img src="img/drill.png" alt="" loading="lazy"></span>基板の穴径</a>
+      <a href="#board-export"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/board-reopen.png" alt="" loading="lazy"></span>基板をDXFに変換</a>
       <a href="#save-menu"><span class="tile" style="--tx:45.75%;--ty:50%;--factor:2.2"><img src="img/save-menu.png" alt="" loading="lazy"></span>3Dの変換と保存</a>
       <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
       <a href="#register"><span class="tile" style="--tx:50%;--ty:52.125%;--factor:1.9"><img src="img/register.png" alt="" loading="lazy"></span>関連付けの解除</a>
@@ -58,6 +61,7 @@
           <li><b aria-hidden="true">2</b>ファイル名を確認</li>
       </ol>
       <p class="note">ファイルを画面にドラッグしても開けます。</p>
+      <p class="pathway"><a class="jump" href="#rotation">上面と底面を見る<span aria-hidden="true"> →</span></a><a class="jump" href="#cut-planes">断面を比べる<span aria-hidden="true"> →</span></a><a class="jump" href="#gerber">基板のZIPを開く<span aria-hidden="true"> →</span></a></p>
     </article>
     <article id="spin" aria-labelledby="title-spin">
       <div class="top"><h2 id="title-spin">見たい向きに回して位置を調整する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -74,7 +78,68 @@
           <li><b aria-hidden="true">2</b>移動を選び、左ドラッグ</li>
           <li><b aria-hidden="true">3</b>等角表示に戻す</li>
       </ol>
-      <p class="note">通常は右ボタンか中央ボタンを押したままドラッグしても移動できます。</p>
+      <p class="note">右ボタンか中央ボタンを押しながらドラッグしても移動できます。測長中の移動には中央ボタンを使います。</p>
+      <p class="pathway"><a class="jump" href="#rotation">縦は180°、横は360°。実画面で見る<span aria-hidden="true"> →</span></a></p>
+    </article>
+    <article id="rotation" aria-labelledby="title-rotation">
+      <div class="top"><h2 id="title-rotation">どこまで回せる？　上面と底面の見方</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="examples angles">
+        <h3>縦は上下90°ずつ、合計180°</h3>
+        <p>①［正面］を選び、②［回転］で左ボタンを押したまま上下にドラッグします。上面・底面の例はどちらも正面から始めます。</p>
+        <div class="sequence frames-3 pitch">
+          <figure>
+            <a class="shot" href="img/rotate-front.png" aria-label="台座と2枚の歯車の正面を拡大">
+              <img src="img/rotate-front.png" width="1200" height="800" alt="台座と2枚の歯車の正面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:34.333%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:36.333%;--y:13.875%">1</span>
+              <span aria-hidden="true" class="aim" style="--ax:10.667%;--ay:10.5%;--w:3.583%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:12.583%;--y:13.875%">2</span>
+            </a>
+            <figcaption><strong>［正面］から開始</strong>基準 0°</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/rotate-top.png" aria-label="歯車を真上から見た上面を拡大">
+              <img src="img/rotate-top.png" width="1200" height="800" alt="歯車を真上から見た上面" loading="lazy">
+            </a>
+            <figcaption><strong>↓ 下へドラッグ</strong>真上 ＋90°</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/rotate-bottom.png" aria-label="取付穴と底板が見える底面を拡大">
+              <img src="img/rotate-bottom.png" width="1200" height="800" alt="取付穴と底板が見える底面" loading="lazy">
+            </a>
+            <figcaption><strong>↑ 上へドラッグ</strong>真下 −90°</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">真上と真下で止まります。モデルの上下が逆さになり、手前の部分が左右のドラッグと逆向きに動くのを防ぎます。大きいファイルでも小さいファイルでも同じ動作です。</p>
+        <h3>横は360°、何周でも</h3>
+        <p>［等角］に戻し、［回転］で左へ繰り返しドラッグします。オレンジ色の小歯車の位置を追ってみましょう。</p>
+        <div class="sequence frames-4 yaw">
+          <figure>
+            <a class="shot" href="img/turn-one.png" aria-label="横に回して小歯車を左手前にした様子を拡大">
+              <img src="img/turn-one.png" width="1200" height="800" alt="横に回して小歯車を左手前にした様子" loading="lazy">
+            </a>
+            <figcaption>左手前</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/turn-two.png" aria-label="さらに回して小歯車を左奥にした様子を拡大">
+              <img src="img/turn-two.png" width="1200" height="800" alt="さらに回して小歯車を左奥にした様子" loading="lazy">
+            </a>
+            <figcaption>左奥</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/turn-three.png" aria-label="さらに回して小歯車を右奥にした様子を拡大">
+              <img src="img/turn-three.png" width="1200" height="800" alt="さらに回して小歯車を右奥にした様子" loading="lazy">
+            </a>
+            <figcaption>右奥</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/turn-four.png" aria-label="回転を続けて小歯車が右手前に戻った様子を拡大">
+              <img src="img/turn-four.png" width="1200" height="800" alt="回転を続けて小歯車が右手前に戻った様子" loading="lazy">
+            </a>
+            <figcaption>右手前へ戻る</figcaption>
+          </figure>
+        </div>
+        <p class="keys"><kbd>Shift</kbd> ＋ <kbd>矢印</kbd> でも1回5°ずつ回せます。底面を見るには［正面］から <kbd>Shift</kbd> ＋ <kbd>↑</kbd> を長押しします。</p>
+      </div>
+      <p class="pathway"><a class="jump" href="#spin">回転・移動ボタンの位置<span aria-hidden="true"> →</span></a><a class="jump" href="#drawing">2Dの90°回転<span aria-hidden="true"> →</span></a></p>
     </article>
     <article id="zoom" aria-labelledby="title-zoom">
       <div class="top"><h2 id="title-zoom">歯のかみ合いを拡大する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -87,8 +152,26 @@
       </div>
       <ol>
           <li><b aria-hidden="true">1</b>拡大と縮小は虫眼鏡かホイールで</li>
-          <li><b aria-hidden="true">2</b>全体を収めるには F キー</li>
+          <li><b aria-hidden="true">2</b>全体を収めるには F または Home キー</li>
       </ol>
+      <div class="examples">
+        <h3>底面の穴を確かめる</h3>
+        <p>虫眼鏡の［＋］と［−］は長押しで連続して拡大・縮小できます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/rotate-under.png" aria-label="斜め下から見た底板の厚みと取付穴を拡大">
+              <img src="img/rotate-under.png" width="1200" height="800" alt="斜め下から見た底板の厚みと取付穴" loading="lazy">
+            </a>
+            <figcaption>［回転］で上にドラッグして傾ける</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/rotate-bottom.png" aria-label="真下から見る底板と取付穴を拡大">
+              <img src="img/rotate-bottom.png" width="1200" height="800" alt="真下から見る底板と取付穴" loading="lazy">
+            </a>
+            <figcaption>真下まで回す。F で全体を表示</figcaption>
+          </figure>
+        </div>
+      </div>
     </article>
     <article id="light" aria-labelledby="title-light">
       <div class="top"><h2 id="title-light">陰影で凹凸を確かめる</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -103,6 +186,25 @@
           <li><b aria-hidden="true">1</b>太陽を押すたびに照明を切り替え</li>
           <li><b aria-hidden="true">2</b>ボタンにポインターを置いて説明を確認</li>
       </ol>
+      <div class="examples">
+        <h3>同じ角度で陰影を比べる</h3>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/gear-lit.png" aria-label="照明をつけた歯車の歯先と軸の陰影を拡大">
+              <img src="img/gear-lit.png" width="1200" height="800" alt="照明をつけた歯車の歯先と軸の陰影" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:58.333%;--ay:10.5%;--w:3.667%;--h:5%"></span>
+            </a>
+            <figcaption>オン　歯やねじの立体感を見る</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/gear-flat.png" aria-label="照明を消して部品の色を表示した歯車を拡大">
+              <img src="img/gear-flat.png" width="1200" height="800" alt="照明を消して部品の色を表示した歯車" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:58.333%;--ay:10.5%;--w:3.667%;--h:5%"></span>
+            </a>
+            <figcaption>オフ　部品の色を見る</figcaption>
+          </figure>
+        </div>
+      </div>
     </article>
     <article id="ghost" aria-labelledby="title-ghost">
       <div class="top"><h2 id="title-ghost">部品を一時的に隠す</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -136,7 +238,32 @@
           <li><b aria-hidden="true">2</b>下のスライダーで間隔を調整</li>
           <li><b aria-hidden="true">3</b>分解前の位置に戻す</li>
       </ol>
-      <p class="note">初めは25%まで分解します。</p>
+      <p class="note">最初は25%まで分解します。［復元］で0%に戻せます。</p>
+      <div class="examples">
+        <h3>部品の間隔を比べる</h3>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/gear-lit.png" aria-label="歯車の組立状態を拡大">
+              <img src="img/gear-lit.png" width="1200" height="800" alt="歯車の組立状態" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:58.333%;--ay:10.5%;--w:3.667%;--h:5%"></span>
+            </a>
+            <figcaption>0%　組立状態</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/explode-start.png" aria-label="分解開始で四隅の部品が浮いた状態を拡大">
+              <img src="img/explode-start.png" width="1200" height="800" alt="分解開始で四隅の部品が浮いた状態" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:46.833%;--ay:10.5%;--w:3.583%;--h:5%"></span>
+            </a>
+            <figcaption>25%　分解ボタンを押す</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/explode100.png" aria-label="部品の間隔を大きくした分解図を拡大">
+              <img src="img/explode100.png" width="1200" height="800" alt="部品の間隔を大きくした分解図" loading="lazy">
+            </a>
+            <figcaption>100%　スライダーを右端へ</figcaption>
+          </figure>
+        </div>
+      </div>
     </article>
     <article id="measure" aria-labelledby="title-measure">
       <div class="top"><h2 id="title-measure">底板の端から端までを測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -187,7 +314,8 @@
           <li><b aria-hidden="true">2</b>円弧の途中をクリック</li>
           <li><b aria-hidden="true">3</b>弧長と中心角を確認</li>
       </ol>
-      <p class="note">弧長は選んだ区間の長さです。円を一周した長さとは区別して表示します。</p>
+      <p class="note">選んだ円弧の長さが弧長です。次の辺を測る前に［選択クリア］を押します。</p>
+      <p class="caution">1.0.0.7では、DXFで0°から360°までを指定した円弧が点になる場合があります。全周の作図には円を使ってください。</p>
     </article>
     <article id="ellipse" aria-labelledby="title-ellipse">
       <div class="top"><h2 id="title-ellipse">楕円の長径・短径と周長を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -221,7 +349,64 @@
           <li><b aria-hidden="true">2</b>XZ平面を選ぶ</li>
           <li><b aria-hidden="true">3</b>スライダーで切断位置を調整</li>
       </ol>
-      <p class="note">「平面」を外すと切断面が見やすくなります。「断面を塗る」で切り口を確認できます。</p>
+      <p class="note">［平面］を外すと切り口が見やすくなります。［断面を塗る］は閉じた部分だけを塗り、穴は残します。</p>
+      <p class="pathway"><a class="jump" href="#cut-planes">3つの平面と反転・正対を比べる<span aria-hidden="true"> →</span></a></p>
+    </article>
+    <article id="cut-planes" aria-labelledby="title-cut-planes">
+      <div class="top"><h2 id="title-cut-planes">切る向きと残す側を変える</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="examples">
+        <h3>下のボタンで切断面を選ぶ</h3>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/plane-xy.png" aria-label="歯車を水平に切るXY平面を拡大">
+              <img src="img/plane-xy.png" width="1200" height="800" alt="歯車を水平に切るXY平面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:5%;--ay:92.375%;--w:3.583%;--h:4.625%"></span>
+            </a>
+            <figcaption><strong>XY</strong>歯の輪郭を見る</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/plane-yz.png" aria-label="大歯車側を残したYZ平面を拡大">
+              <img src="img/plane-yz.png" width="1200" height="800" alt="大歯車側を残したYZ平面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:8.75%;--ay:92.375%;--w:3.583%;--h:4.625%"></span>
+            </a>
+            <figcaption><strong>YZ</strong>左右を分ける</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/plane-xz.png" aria-label="2つの軸が見えるXZ平面を拡大">
+              <img src="img/plane-xz.png" width="1200" height="800" alt="2つの軸が見えるXZ平面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:12.583%;--ay:92.375%;--w:3.583%;--h:4.625%"></span>
+            </a>
+            <figcaption><strong>XZ</strong>2本の軸を通す</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="examples">
+        <h3>XZのまま切り口を見やすくする</h3>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/plane-hidden.png" aria-label="半透明の平面を隠した軸と底板の切り口を拡大">
+              <img src="img/plane-hidden.png" width="1200" height="800" alt="半透明の平面を隠した軸と底板の切り口" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:45%;--ay:92.375%;--w:4.583%;--h:3.5%"></span><span aria-hidden="true" class="pin" style="--x:45.917%;--y:87.5%">1</span>
+            </a>
+            <figcaption><strong>1　［平面］を外す</strong>切り口を確認</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/plane-flip.png" aria-label="残す半分を反対側に変えた歯車を拡大">
+              <img src="img/plane-flip.png" width="1200" height="800" alt="残す半分を反対側に変えた歯車" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:37.917%;--ay:92.375%;--w:3.083%;--h:4.125%"></span><span aria-hidden="true" class="pin" style="--x:40%;--y:87.75%">2</span>
+            </a>
+            <figcaption><strong>2　［反転］</strong>残す側を入れ替える</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/plane-front.png" aria-label="切断面に向き直った軸と底板を拡大">
+              <img src="img/plane-front.png" width="1200" height="800" alt="切断面に向き直った軸と底板" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:41.25%;--ay:92.375%;--w:3.083%;--h:4.125%"></span><span aria-hidden="true" class="pin" style="--x:43.333%;--y:87.75%">3</span>
+            </a>
+            <figcaption><strong>3　［正対］</strong>断面を正面から見る</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="note">切断しているのは表示だけです。画面下の［×］で断面表示を終えます。</p>
     </article>
     <article id="move" aria-labelledby="title-move">
       <div class="top"><h2 id="title-move">小歯車だけを動かす</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -290,6 +475,24 @@
           <li><b aria-hidden="true">3</b>50％透過で重ねる</li>
       </ol>
       <p class="note">表裏を切り替えても、層別表示で選んだ層は保たれます。</p>
+      <div class="examples">
+        <h3>裏面の銅箔だけを隠す</h3>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/layers.png" aria-label="案内基板の製造層の選択と透過表示を拡大">
+              <img src="img/layers.png" width="1200" height="800" alt="案内基板の製造層の選択と透過表示" loading="lazy">
+            </a>
+            <figcaption>右の一覧で［裏面銅箔］を探す</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/layer-hide.png" aria-label="裏面銅箔を外し11層を表示している案内基板を拡大">
+              <img src="img/layer-hide.png" width="1200" height="800" alt="裏面銅箔を外し11層を表示している案内基板" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:88.167%;--ay:29.25%;--w:16.5%;--h:3.125%"></span>
+            </a>
+            <figcaption>チェックを外す。左下は 11/12 層</figcaption>
+          </figure>
+        </div>
+      </div>
     </article>
     <article id="drill" aria-labelledby="title-drill">
       <div class="top"><h2 id="title-drill">取付穴の直径を確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -308,6 +511,37 @@
       </ol>
       <p class="note">この例の穴径は3.2 mmです。左下で mm・mil・inch を切り替えられます。</p>
     </article>
+    <article id="board-export" aria-labelledby="title-board-export">
+      <div class="top"><h2 id="title-board-export">基板の全層をDXFで渡す</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="examples">
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/layer-hide.png" aria-label="裏面銅箔を隠した製造層の一覧を拡大">
+              <img src="img/layer-hide.png" width="1200" height="800" alt="裏面銅箔を隠した製造層の一覧" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:88.167%;--ay:29.25%;--w:16.5%;--h:3.125%"></span>
+            </a>
+            <figcaption><strong>1　ZIPを開く</strong>例では裏面銅箔を非表示</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/board-formats.png" aria-label="基板の出力形式一覧と、これから選ぶDXFの位置を拡大">
+              <img src="img/board-formats.png" width="1200" height="800" alt="基板の出力先を選ぶ画面とDXFの選択肢" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:38%;--ay:54.375%;--w:10.583%;--h:3.125%"></span>
+              <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:66.375%;--w:10.75%;--h:4.625%"></span>
+            </a>
+            <figcaption><strong>2　［変換して保存］</strong>［DXF（平面図）］を選び、［保存先を選択］へ</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/board-reopen.png" aria-label="DXFとして開いた案内基板と構成部品の12層を拡大">
+              <img src="img/board-reopen.png" width="1200" height="800" alt="DXFとして開いた案内基板と構成部品の12層" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:88.167%;--ay:53.25%;--w:16.5%;--h:3.125%"></span>
+            </a>
+            <figcaption><strong>3　DXFを開く</strong>右の一覧で全12層を確認</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">画面で隠した層も含め、全層の図形をmm単位でDXFに保存します。製造データの受け渡しには元のZIPを使ってください。</p>
+      </div>
+      <p class="caution"><strong>別のファイルを開く前に</strong>「変換して保存」を閉じてください。1.0.0.7でこの画面を開いたまま別の文書に切り替えると、拡張子と中身が一致しないことがあります。</p>
+    </article>
     <article id="save-menu" aria-labelledby="title-save-menu">
       <div class="top"><h2 id="title-save-menu">STEPを別の形式で保存する</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
@@ -324,6 +558,7 @@
           <li><b aria-hidden="true">3</b>新しいファイル名を指定</li>
       </ol>
       <p class="note">部品の移動、分解、非表示、断面は画面だけに反映されます。</p>
+      <p class="caution"><strong>別のファイルを開く前に</strong>「変換して保存」を閉じてください。1.0.0.7でこの画面を開いたまま別の文書に切り替えると、拡張子と中身が一致しないことがあります。</p>
     </article>
     <article id="drawing-save" aria-labelledby="title-drawing-save">
       <div class="top"><h2 id="title-drawing-save">DXFをDWGの平面図に変換する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -340,7 +575,8 @@
           <li><b aria-hidden="true">2</b>DWG（平面図）を選ぶ</li>
           <li><b aria-hidden="true">3</b>別名で保存</li>
       </ol>
-      <p class="note">線分と文字を保存します。曲線は線分に分かれ、ブロック構造や寸法の関連付けは残りません。</p>
+      <p class="note">線と文字に加え、判別できた円・円弧・楕円・楕円弧を保存します。その他の曲線は折れ線になります。ブロック構造や寸法の関連付けは残りません。</p>
+      <p class="caution"><strong>別のファイルを開く前に</strong>「変換して保存」を閉じてください。1.0.0.7でこの画面を開いたまま別の文書に切り替えると、拡張子と中身が一致しないことがあります。</p>
     </article>
     <article id="register" aria-labelledby="title-register">
       <div class="top"><h2 id="title-register">ファイルを開く候補から外す</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -376,6 +612,7 @@
       </ol>
       <p>起動時に1回だけGitHubで更新を確認します。お知らせから配布ページを開けます。チェックを入れると、さらに新しい版が出るまで通知しません。図面やファイル名を送信することはありません。</p>
     </article>
+    <p class="guide-keys" hidden>画像をクリックするか、<kbd>Tab</kbd> で選び <kbd>Enter</kbd> で拡大。<kbd>←</kbd> <kbd>→</kbd> でページ送り、拡大中は同じページの画像送り。<kbd>Esc</kbd> で閉じます。</p>
     <nav id="pager" hidden aria-label="ページ送り">
       <a id="prev" href="#help">← 前へ</a>
       <span id="counter" aria-live="polite"></span>
@@ -388,8 +625,9 @@
   <a class="out" href="https://github.com/nPYO/CADLens-Release/blob/main/%E5%AF%BE%E5%BF%9C%E5%BD%A2%E5%BC%8F.md">配布版の対応形式 ↗</a>
 </div></footer>
 <dialog aria-label="画面の拡大表示">
-  <form method="dialog"><button type="button" aria-pressed="false">原寸で見る</button><button>閉じる</button></form>
-  <div class="photo"><img alt=""></div>
+  <form method="dialog"><div class="step-menu" hidden><button type="button" id="prev-image" aria-label="前の画像">←</button><output id="image-count"></output><button type="button" id="next-image" aria-label="次の画像">→</button></div><button id="actual-size" type="button" aria-pressed="false">原寸で見る</button><button>閉じる</button></form>
+  <p id="image-caption" aria-live="polite"></p>
+  <div class="photo" role="region" aria-label="拡大した画像" tabindex="0"><div class="detail"><img alt=""><div class="marks" aria-hidden="true"></div></div></div>
 </dialog>
 </body>
 </html>
