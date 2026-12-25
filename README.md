@@ -6,9 +6,17 @@
 <p align="center">機械部品も、図面も、基板も。断面や穴径を確かめ、相手が開ける形式で渡せます。<br><strong>日本語の画面 · インストール不要 · 1つのEXEで起動</strong></p>
 
 <p align="center">
-  <a href="https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.7/CADLens.exe"><img src="images/download.svg" width="334" alt="CADLens.exe をダウンロード　1.0.0.7　Windows x64　232.6 MB"></a>
+  <a href="https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.8/CADLens.exe"><img src="images/download.svg" width="334" alt="CADLens.exe をダウンロード　1.0.0.8　Windows x64　232.8 MB"></a>
 </p>
-<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/">画像で見る操作ガイド</a></strong>　｜　<strong><a href="#コンバートマトリクス">コンバートマトリクス</a></strong>　｜　<a href="対応形式.md">対応形式</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.7">変更点・SHA-256</a></p>
+<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/">実画面40枚で見る操作ガイド</a></strong>　｜　<strong><a href="#コンバートマトリクス">コンバートマトリクス</a></strong>　｜　<a href="対応形式.md">対応形式</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.8">変更点・SHA-256</a></p>
+
+## 1.0.0.8 の主な変更
+
+- **大きなSTEPをより早く表示。** 読み込みを並行して進め、表示の準備中もウィンドウの移動や［×］の操作に応答しやすくしました。
+- **図面の曲線や部品の色を次のファイルへ。** DXF・DWGでは0°をまたぐ円弧や楕円弧の扱いを改善しました。GLBでは部品内の面色と個別の線色、PRC・3D PDFでは部品内の面色を残せます。[保存できる情報と条件](対応形式.md#出力)
+- **［変換して保存］の取り違えを修正。** 別のファイルを開いたときに前の保存形式が残る問題を直し、書き出す直前にも形式と拡張子を照合します。
+
+大きなSTEPの組立ファイルを開き、起動から表示が安定するまでの時間を同じ環境で各版3回ずつ測りました。中央値は1.0.0.7の42.957秒から1.0.0.8の31.809秒へ、約26.0％短縮しました。1ファイルでの参考値で、所要時間は形状や実行環境によって変わります。
 
 ## STEP ⇄ IGES ⇄ BREP　｜　DXF ⇄ DWG
 
@@ -16,7 +24,7 @@
 
 <table>
 <tr>
-<td width="54%"><a href="images/convert.png"><img src="images/convert.png" alt="歯車ユニットのSTEPを開き、STLから3D PDFまでの保存先を選ぶ画面"></a></td>
+<td width="54%"><a href="images/convert.png"><img src="images/convert.png" alt="歯車の組立モデルのSTEPを開き、STLから3D PDFまでの保存先を選ぶ画面"></a></td>
 <td>
 <strong>別のCADで設計を続ける</strong><br>STEP・IGES・BREPを原本形状から相互変換。<br><br>
 <strong>立体のまま共有する</strong><br>3D PDFやGLBに保存して、対応ビューアで回転。<br><br>
@@ -46,7 +54,7 @@
 | **ガーバーZIP・製造層** | ― | ― | ― | △ | ○ | ○ | △ | △ | △ | △ | △ | ― |
 | **EDRW・SLDDRW等の線図** | ― | ― | ― | ― | ○ | ○ | △ | △ | △ | ― | ― | ― |
 | HP-GL・XPS・DWFxの線図 | ― | ― | ― | ― | ○ | ○ | △ | △ | △ | ― | ― | ― |
-| HMF | ― | ― | ― | △ | ○ | ○ | ― | △ | △ | ― | ― | ― |
+| HMF・単独HSF | ― | ― | ― | △ | ○ | ○ | ― | △ | △ | ― | ― | ― |
 | 注記だけの図面 | ― | ― | ― | ― | ― | ― | ― | △ | △ | ― | ― | ― |
 | **EPRT・EASM** | ― | ― | ― | △ | ○ | ○ | △ | △ | △ | △ | △ | ― |
 | SOLIDWORKS等の対応形状 | ― | ― | ― | △ | ○ | ○ | △ | △ | △ | △ | △ | ― |
@@ -58,19 +66,20 @@
 
 - **STL** は三角形の面があるときに選べます。バイナリとテキストの両方に対応しています。
 - **DXF・DWG** は同じXY平面上の図形を保存します。注記だけの図面では専用の行をご覧ください。図面は線、文字、平面の三角形に対応。立体データは、同一平面の線だけがある場合に限ります。立体の自動投影は行いません。
-- **GLB** には長さの単位、**PRC・3D PDF** には対応単位と全構成部品の三角形が必要です。U3Dを含む3D PDFは、平面表示できたページだけをPNGに保存できます。単独のU3Dは対象外です。PDFとCALSのPNG保存には画面の回転・拡大を反映しません。
-- **ガーバー** は読み込んだ全層の平面形状を保存します。表示の表裏や透明度は反映しません。単位指定がない場合は警告し、mmとして取り込みます。元の単位をご確認ください。基板製造用データを再生成する機能はありません。
+- **GLB** は長さの単位が分かる場合に選べます。**PRC・3D PDF** は対応する単位が分かり、すべての部品に三角形の面がある場合に選べます。線だけの部品が含まれると保存できません。
+- **PNG** は平面PDF・CALSの表示中のページを保存します。画面での回転・拡大は反映しません。U3Dを含む3D PDFは平面表示できた場合に限ります。単独のU3Dは対象外です。
+- **ガーバー** は非表示の層を含む全層の平面形状を保存します。DXF・DWGの座標はmm単位です。表裏の切り替えや透過度は反映しません。単位指定のない入力は警告を表示し、mmとして扱います。基板製造用データの再生成はできません。
 - **Parasolid** は、形状と配置を確認できた対応データから表示用メッシュを書き出せます。専用形式の設計履歴や拘束条件を再構成する機能はありません。
 
 ## ふたを開けるように、組立の中まで。
 
 | 組んだまま全体を確認 | 分解して内部を確認 |
 |:---:|:---:|
-| ![組立状態の通い箱。外からはふたと本体だけが見える](images/assembled.png) | ![分解した通い箱。中の仕切りや取っ手の位置が分かる](images/screenshot.png) |
+| ![組立状態のふた付きケース。外からはふたと本体だけが見える](images/assembled.png) | ![分解したふた付きケース。中の仕切りや取っ手の位置が分かる](images/screenshot.png) |
 
 **［分解］アイコンを押してスライダーを動かす**と、重なっていた部品が離れ、仕切りや取っ手の取り付き方が分かります。必要な部品だけを表示し、測定中もモデルを回して確認できます。
 
-| こんなときに | CADLens 1.0.0.7 でできること |
+| こんなときに | CADLens 1.0.0.8 でできること |
 |---|---|
 | **この部品、何ミリ？** | 点・辺・面を自動選択。円周や円弧、楕円も測定できます。[測長の画面を見る](https://npyo.github.io/CADLens-Release/#measure) |
 | **内部を確認したい** | [断面を動かす](https://npyo.github.io/CADLens-Release/#cut-y)、[部品を移動する](https://npyo.github.io/CADLens-Release/#move)、[陰影を切り替える](https://npyo.github.io/CADLens-Release/#light)操作ができます。 |
@@ -84,7 +93,7 @@
 
 **届いたZIPを解凍する手間を省きます。** 表裏をくるりと返し、銅箔・レジスト・シルク・ドリルを選んで重ねます。裏の配線は50％透過で比較。取付穴の縁を選べば、直径と円周がその場で分かります。
 
-[ガーバーZIPを開く](https://npyo.github.io/CADLens-Release/#gerber)　｜　[層を切り替える](https://npyo.github.io/CADLens-Release/#layers)　｜　[穴径を測る](https://npyo.github.io/CADLens-Release/#drill)
+[ガーバーZIPを開く](https://npyo.github.io/CADLens-Release/#gerber)　｜　[層を切り替える](https://npyo.github.io/CADLens-Release/#layers)　｜　[穴径を測る](https://npyo.github.io/CADLens-Release/#drill)　｜　[全層をDXFに保存する](https://npyo.github.io/CADLens-Release/#board-export)
 
 | 断面を見る | 穴径を測る | 楕円の寸法を調べる |
 |:---:|:---:|:---:|
@@ -92,13 +101,13 @@
 
 ---
 
-## 公開版 1.0.0.7 を使う
+## 公開版 1.0.0.8 を使う
 
-1. Windows x64で [**CADLens.exe**（約232.6 MB）](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.7/CADLens.exe) を保存します。
+1. Windows x64で [**CADLens.exe**（約232.8 MB）](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.8/CADLens.exe) を保存します。
 2. 保存したEXEをダブルクリックして起動します。
 3. ウィンドウに図面やモデルをドラッグします。［開く］からも選べます。
 
-通常の利用に必要なのはEXEだけです。配布ファイルは未署名です。描画はGPUとCPUを切り替えられます。[操作ガイド](https://npyo.github.io/CADLens-Release/)では、画面の番号を追って操作できます。
+通常の利用に必要なのはEXEだけです。配布ファイルは未署名です。描画はGPUとCPUを切り替えられます。[操作ガイド](https://npyo.github.io/CADLens-Release/)では、実画面40枚でファイルの開き方から測長、変換、関連付けまでを説明しています。
 
 ### 更新通知
 
@@ -115,7 +124,7 @@
 | **eDrawings・SOLIDWORKS** | 対応する部品・組立・保存図面。表示用データの寸法は近似値 |
 | **DXF・DWG・PDF・CALS** | 平面図や印刷ページの確認。PDFは対応する3D形状も表示 |
 | **ガーバーZIP** | 基板の表裏・製造層と穴径 |
-| STL・OBJ・PLY・GLB・PRC | 表示用の面と線、取得できた部品色や配置 |
+| STL・OBJ・PLY・GLB・PRC | 表示用の面や線。GLB・PRCは取得できた部品の色や配置も表示 |
 | CATIA・Inventor・Solid Edge・Creo・NX・Parasolid・JTなど | 読み取れる形状と配置。元データと同じフォルダーに参照部品が必要な場合あり |
 
 [拡張子ごとの対応範囲と制限](対応形式.md#読み込み)をご確認ください。保存世代や記録方法によって開けないファイルがあります。
@@ -127,7 +136,7 @@
 
 |操作|方法|
 |---|---|
-|回転・移動（3D）|ツールバーで切替えて左ドラッグ。Shift＋カーソルキーで5°ずつ回転。右・中央ドラッグで移動|
+|回転・移動（3D）|ツールバーで回転と移動を切り替えて左ドラッグ。Shift＋カーソルキーで5°ずつ回転。右・中央ドラッグで移動|
 |回転（平面）|平面DXF・平面PDFでは時計回り／反時計回りの90°回転アイコンで滑らかに回転。PDFのページ移動でも向きを維持|
 |ページ送り（平面PDF）|前ページ／次ページのアイコンボタンで移動。現在のページ番号も表示|
 |拡大・縮小|マウスホイール、ツールバー、＋／−キー（テンキーを含む）|
@@ -137,6 +146,8 @@
 |分解表示|「分解」で開始（初期25%）。分解量は調整可能。「分解」の再押下で0%に復元|
 |リセット|視点・倍率・分解・測長・部品表示を初期状態に戻す|
 |GPU支援|画面右上のアイコンでGPU／CPUを切替|
+
+3Dの横回転は360°を越えて何周でもできます。縦回転は正面から上下に各90°、合計180°です。真上・真下で止まるので、上下が逆さになって手前側の横の動きが反転するのを防げます。**底面を見るには［正面］から上へドラッグ**します。Shift＋↑なら5°ずつ、18回で真下からの表示になります。[回転の手順を見る](https://npyo.github.io/CADLens-Release/#rotation)
 
 平面DXF・平面PDFは用紙の向きで操作します。キー操作は入力欄やダイアログの操作を優先します。詳しい操作はヘルプメニューでも確認できます。
 
@@ -156,7 +167,7 @@
 
 測長中も回転、移動、拡大縮小ができます。分解表示中の測定は分解前の座標を基準にします。「選択クリア」で再選択、「測長」の再押下または Esc で終了します。
 
-STEP・IGES・BREPで取得できた原本形状は精密測定に対応します。メッシュの測定は表示形状による近似です。未知の単位を推測せず、測定結果を精密設計値と同一視しないでください。
+STEP・IGES・BREPで取得できた原本形状は精密測定に対応します。メッシュの測定は表示形状による近似です。単位の注意が表示されたときは、元の図面と寸法を照合してください。
 
 </details>
 
@@ -168,7 +179,7 @@ STEP・IGES・BREPで取得できた原本形状は精密測定に対応しま�
 **STEP ⇄ IGES ⇄ BREP** の3形式間は、元の精密形状を使う変換に対応しています。同一形式への新規保存も含む9組の変換で、出力を再読込みして検証しています。形式によっては名称・色・組立階層やソリッド表現が変化するため、形状・属性の完全一致を保証するものではありません。
 
 - 精密CADからSTL・OBJ・PLY・GLBなどの標準メッシュ形式へ書き出し
-- PRC形式の3D PDFへ書き出し、対応するAdobe Acrobatなどで立体を閲覧
+- PRC形式の3D PDFへ書き出し、対応ビューアで立体を閲覧
 - 対応するParasolid XTを読み込んで表示用メッシュに変換
 
 精密CAD同士の変換と、表示メッシュへの変換は別の経路です。すべての形式の相互変換を意味しません。
@@ -183,7 +194,7 @@ STEP・IGES・BREPで取得できた原本形状は精密測定に対応しま�
 
 変換によって名称・色・単位・組立階層・形状の表現等が失われる場合があります。精密CADの変換と表示用メッシュへの変換は異なります。メッシュから精密CAD形状を復元する機能や、Parasolidへの出力機能はありません。原本や既存ファイルは上書きせず、新しい保存先へ書き出します。
 
-3D PDFは対応するPRC 3D機能を備えたビューア（Adobe Acrobatなど）で有効化して閲覧します。対応しないPDFビューアでは平面表示になることがあります。
+3D PDFはPRCに対応したビューアで3D表示を有効にして閲覧します。対応しないPDFビューアでは立体を操作できません。
 
 [対応形式と変換の詳細](対応形式.md)
 
@@ -204,23 +215,28 @@ STEP・IGES・BREPで取得できた原本形状は精密測定に対応しま�
 
 |資材|サイズ|用途|
 |---|---:|---|
-|[CADLens.exe](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.7/CADLens.exe)|232,635,904 B（約232.6 MB）|Windows x64用の単一実行ファイル|
-|[CADLens-1.0.0.7-relink.zip](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.7/CADLens-1.0.0.7-relink.zip)|903,218,090 B（約903.2 MB）|OCCTの対応ソース、再リンク用オブジェクト、手順・ライセンス通知|
+|[CADLens.exe](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.8/CADLens.exe)|232,849,408 B（約232.8 MB）|Windows x64用の単一実行ファイル|
+|[CADLens-1.0.0.8-relink.zip](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.8/CADLens-1.0.0.8-relink.zip)|903,469,173 B（約903.5 MB）|OCCTの対応ソース、再リンク用オブジェクト、手順・ライセンス通知|
 
 CADLensのアプリケーション部分のソースは非公開です。内蔵OCCT 8.0.2はGNU LGPL v2.1およびOCCTの例外条項に従い、その他の第三者コンポーネントは各ライセンスに従います。利用者は、OCCTの改変版とCADLensを再リンクすること、およびその改変のデバッグに必要な逆解析を行うことができます。
 
 再リンク用ZIPにはMSVC／Windows SDK等の開発環境は同梱しません。再リンクには適法に使用できる対応ツールチェーンが必要です。個人・組織による開発ツールの利用資格は各ツールのライセンスに従ってください。
 
-**CADLens.exe のSHA-256**　158DFD449BFFDEEDB0DE479C5EE5475FDCA75ADD03B2F84CA768674987EEAF4A
+**CADLens.exe のSHA-256**
 
-**再リンク用ZIPのSHA-256**　480A9C81DFA074341109F3862AB182B0492872785F92437E896C182B94A0218B
+```text
+15009A01D3CA99333BD244801F9E0C98507C0EC034A595F725344C7F6CD7D513
+```
 
-## バージョン・作者
+**CADLens-1.0.0.8-relink.zip のSHA-256**
 
-- 製品名：CADLens
-- 製品バージョン：1.0.0.7（公開版）
-- 作者：nPYO
+```text
+951381AD5E3A0B64280E4B7EFD6C3C261062855D23EC9F25051284C033FB35ED
+```
 
+## バージョン
+
+公開版は **CADLens 1.0.0.8** です。
 アプリ内のヘルプ「操作・対応形式・バージョン情報」またはEXEのプロパティからバージョンを確認できます。
 
 [更新履歴](CHANGELOG.md)

@@ -315,7 +315,7 @@
           <li><b aria-hidden="true">3</b>弧長と中心角を確認</li>
       </ol>
       <p class="note">選んだ円弧の長さが弧長です。次の辺を測る前に［選択クリア］を押します。</p>
-      <p class="caution">1.0.0.7では、DXFで0°から360°までを指定した円弧が点になる場合があります。全周の作図には円を使ってください。</p>
+      <p class="caution">1.0.0.8では、DXFで0°から360°まで指定した円弧を円として扱います。1.0.0.7では点になる場合があるため、全周の作図には円を使ってください。</p>
     </article>
     <article id="ellipse" aria-labelledby="title-ellipse">
       <div class="top"><h2 id="title-ellipse">楕円の長径・短径と周長を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -540,7 +540,7 @@
         </div>
         <p class="explanation">画面で隠した層も含め、全層の図形をmm単位でDXFに保存します。製造データの受け渡しには元のZIPを使ってください。</p>
       </div>
-      <p class="caution"><strong>別のファイルを開く前に</strong>「変換して保存」を閉じてください。1.0.0.7でこの画面を開いたまま別の文書に切り替えると、拡張子と中身が一致しないことがあります。</p>
+      <p class="caution">1.0.0.8では別のファイルを開くと保存画面が閉じます。［変換して保存］を開き直し、形式を選んでください。<strong>1.0.0.7をお使いの場合</strong>は、拡張子と中身の不一致を防ぐため、先に保存画面を閉じてください。</p>
     </article>
     <article id="save-menu" aria-labelledby="title-save-menu">
       <div class="top"><h2 id="title-save-menu">STEPを別の形式で保存する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -558,7 +558,7 @@
           <li><b aria-hidden="true">3</b>新しいファイル名を指定</li>
       </ol>
       <p class="note">部品の移動、分解、非表示、断面は画面だけに反映されます。</p>
-      <p class="caution"><strong>別のファイルを開く前に</strong>「変換して保存」を閉じてください。1.0.0.7でこの画面を開いたまま別の文書に切り替えると、拡張子と中身が一致しないことがあります。</p>
+      <p class="caution">1.0.0.8では別のファイルを開くと保存画面が閉じます。［変換して保存］を開き直し、形式を選んでください。<strong>1.0.0.7をお使いの場合</strong>は、拡張子と中身の不一致を防ぐため、先に保存画面を閉じてください。</p>
     </article>
     <article id="drawing-save" aria-labelledby="title-drawing-save">
       <div class="top"><h2 id="title-drawing-save">DXFをDWGの平面図に変換する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -576,7 +576,7 @@
           <li><b aria-hidden="true">3</b>別名で保存</li>
       </ol>
       <p class="note">線と文字に加え、判別できた円・円弧・楕円・楕円弧を保存します。その他の曲線は折れ線になります。ブロック構造や寸法の関連付けは残りません。</p>
-      <p class="caution"><strong>別のファイルを開く前に</strong>「変換して保存」を閉じてください。1.0.0.7でこの画面を開いたまま別の文書に切り替えると、拡張子と中身が一致しないことがあります。</p>
+      <p class="caution">1.0.0.8では別のファイルを開くと保存画面が閉じます。［変換して保存］を開き直し、形式を選んでください。<strong>1.0.0.7をお使いの場合</strong>は、拡張子と中身の不一致を防ぐため、先に保存画面を閉じてください。</p>
     </article>
     <article id="register" aria-labelledby="title-register">
       <div class="top"><h2 id="title-register">ファイルを開く候補から外す</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -621,7 +621,7 @@
   </div>
 </main>
 <footer><div class="wrap">
-  <span>CADLens 1.0.0.7 操作ガイド。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
+  <span>CADLens 1.0.0.8 操作ガイド。掲載画像は1.0.0.7の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
   <a class="out" href="https://github.com/nPYO/CADLens-Release/blob/main/%E5%AF%BE%E5%BF%9C%E5%BD%A2%E5%BC%8F.md">配布版の対応形式 ↗</a>
 </div></footer>
 <dialog aria-label="画面の拡大表示">
