@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112d3d">
+<title>CADLens 操作ガイド</title>
+<meta name="description" content="CADLensの操作を画面で確認。3Dモデルの回転・分解・測長から断面、部品移動、2D図面、変換まで、番号を追って操作できます。">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="./" class="logo" aria-label="CADLens 操作ガイドの先頭">
+    <svg aria-hidden="true" viewBox="0 0 38 42" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M19 2 35 11 19 20 3 11Z" fill="#7be1cd" stroke="#7be1cd"/><path d="M3 11V30L19 40V20L3 11Z" fill="#1b6c72" stroke="#7be1cd"/><path d="M19 40 35 30V11L19 20Z" stroke="#7be1cd"/><circle cx="27" cy="25" r="4" fill="#ffb580"/></svg>CADLens
+  </a>
+  <h1>操作ガイド</h1>
+  <a class="out" href="https://github.com/nPYO/CADLens-Release/releases/latest">配布ページ ↗</a>
+</div></header>
+<main class="wrap">
+  <aside>
+    <p class="kicker">操作を選ぶ</p>
+    <nav id="index" aria-label="操作の目次">
+      <a href="#open"><span class="tile" style="--tx:49.667%;--ty:51%;--factor:1.29"><img src="img/open.png" alt="" loading="lazy"></span>ファイルを開く</a>
+      <a href="#spin"><span class="tile" style="--tx:45.333%;--ty:54.375%;--factor:1.7"><img src="img/spin.png" alt="" loading="lazy"></span>回転と移動</a>
+      <a href="#zoom"><span class="tile" style="--tx:50.25%;--ty:47.125%;--factor:2.4"><img src="img/zoom.png" alt="" loading="lazy"></span>拡大と全体表示</a>
+      <a href="#light"><span class="tile" style="--tx:40.667%;--ty:46.25%;--factor:3.5"><img src="img/light.png" alt="" loading="lazy"></span>照明の切り替え</a>
+      <a href="#ghost"><span class="tile" style="--tx:47.917%;--ty:58.125%;--factor:2.7"><img src="img/ghost.png" alt="" loading="lazy"></span>部品の表示と非表示</a>
+      <a href="#explode100"><span class="tile" style="--tx:48.417%;--ty:52.375%;--factor:1.4"><img src="img/explode100.png" alt="" loading="lazy"></span>分解と復元</a>
+      <a href="#measure"><span class="tile" style="--tx:50.833%;--ty:71.625%;--factor:1.4"><img src="img/measure.png" alt="" loading="lazy"></span>距離の測定</a>
+      <a href="#cut-y"><span class="tile" style="--tx:56.667%;--ty:48.625%;--factor:1.8"><img src="img/cut-y.png" alt="" loading="lazy"></span>断面を見る</a>
+      <a href="#move"><span class="tile" style="--tx:63.333%;--ty:45.125%;--factor:1.7"><img src="img/move.png" alt="" loading="lazy"></span>部品を動かす</a>
+      <a href="#drawing"><span class="tile" style="--tx:37.333%;--ty:59.75%;--factor:2"><img src="img/drawing.png" alt="" loading="lazy"></span>2D図面</a>
+      <a href="#save-menu"><span class="tile" style="--tx:45.75%;--ty:50%;--factor:2.2"><img src="img/save-menu.png" alt="" loading="lazy"></span>3Dの変換と保存</a>
+      <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
+      <a href="#register"><span class="tile" style="--tx:50%;--ty:52.125%;--factor:1.9"><img src="img/register.png" alt="" loading="lazy"></span>関連付けの解除</a>
+      <a href="#help"><span class="tile" style="--tx:10.667%;--ty:2.375%;--factor:3.7"><img src="img/help.png" alt="" loading="lazy"></span>ヘルプとライセンス</a>
+    </nav>
+  </aside>
+  <div id="stage">
+    <article id="open" aria-labelledby="title-open">
+      <div class="top"><h2 id="title-open">歯車の組立モデルを開く</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/open.png" aria-label="CADLensで開いた2枚の歯車と取付ベースを拡大">
+          <img src="img/open.png" width="1200" height="800" alt="CADLensで開いた2枚の歯車と取付ベース" fetchpriority="high">
+          <span aria-hidden="true" class="aim" style="--ax:2%;--ay:10.5%;--w:3.5%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:4%;--y:13.875%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:4.75%;--ay:5.75%;--w:8.833%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:10.417%;--y:5.75%">2</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>フォルダーのボタンでファイルを選択</li>
+          <li><b aria-hidden="true">2</b>ファイル名を確認</li>
+      </ol>
+      <p class="note">ファイルを画面にドラッグしても開けます。</p>
+    </article>
+    <article id="spin" aria-labelledby="title-spin">
+      <div class="top"><h2 id="title-spin">見たい向きに回して位置を調整する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/spin.png" aria-label="斜め上から眺めた歯車ユニットを拡大">
+          <img src="img/spin.png" width="1200" height="800" alt="斜め上から眺めた歯車ユニット" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:10.667%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:12.667%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:6.917%;--ay:10.5%;--w:3.167%;--h:4.5%"></span><span aria-hidden="true" class="pin" style="--x:5.167%;--y:13.125%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:26.917%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:28.917%;--y:13%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>回転を選び、左ドラッグ</li>
+          <li><b aria-hidden="true">2</b>移動を選び、左ドラッグ</li>
+          <li><b aria-hidden="true">3</b>等角表示に戻す</li>
+      </ol>
+      <p class="note">通常は右ボタンか中央ボタンを押したままドラッグしても移動できます。</p>
+    </article>
+    <article id="zoom" aria-labelledby="title-zoom">
+      <div class="top"><h2 id="title-zoom">歯のかみ合いを拡大する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/zoom.png" aria-label="拡大して見た大歯車と小歯車のかみ合いを拡大">
+          <img src="img/zoom.png" width="1200" height="800" alt="拡大して見た大歯車と小歯車のかみ合い" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:16.333%;--ay:10.5%;--w:7.167%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:12.417%;--y:12.625%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:21.833%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:23.833%;--y:13%">2</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>拡大と縮小は虫眼鏡かホイールで</li>
+          <li><b aria-hidden="true">2</b>全体を収めるには F キー</li>
+      </ol>
+    </article>
+    <article id="light" aria-labelledby="title-light">
+      <div class="top"><h2 id="title-light">陰影で凹凸を確かめる</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/light.png" aria-label="照明が有効な歯車とライティングの説明を拡大">
+          <img src="img/light.png" width="1200" height="800" alt="照明が有効な歯車とライティングの説明" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:58.25%;--ay:10.5%;--w:3.5%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:55.75%;--y:8.5%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:73.917%;--ay:15.125%;--w:34.25%;--h:4.25%"></span><span aria-hidden="true" class="pin" style="--x:91.667%;--y:17.75%">2</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>太陽を押すたびに照明を切り替え</li>
+          <li><b aria-hidden="true">2</b>ボタンにポインターを置いて説明を確認</li>
+      </ol>
+    </article>
+    <article id="ghost" aria-labelledby="title-ghost">
+      <div class="top"><h2 id="title-ghost">部品を一時的に隠す</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/ghost.png" aria-label="構成部品の一覧と半透明で見える小歯車を拡大">
+          <img src="img/ghost.png" width="1200" height="800" alt="構成部品の一覧と半透明で見える小歯車" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:97.833%;--ay:97.25%;--w:3.417%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:95.25%;--y:94.75%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:86.417%;--ay:56.25%;--w:12.5%;--h:2.875%"></span><span aria-hidden="true" class="pin" style="--x:78.833%;--y:56.25%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:81.667%;--ay:20%;--w:3%;--h:4%"></span><span aria-hidden="true" class="pin" style="--x:79.5%;--y:18.25%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>構成部品を開く</li>
+          <li><b aria-hidden="true">2</b>隠す部品のチェックを外す</li>
+          <li><b aria-hidden="true">3</b>すべて再表示</li>
+      </ol>
+      <p class="note">隠した部品の名前にポインターを置くと、元の場所に半透明で現れます。</p>
+    </article>
+    <article id="explode100" aria-labelledby="title-explode100">
+      <div class="top"><h2 id="title-explode100">分解して部品の位置関係を見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/explode100.png" aria-label="分解量を上げて離れた取付部品と底板を拡大">
+          <img src="img/explode100.png" width="1200" height="800" alt="分解量を上げて離れた取付部品と底板" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:46.833%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:48.833%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:8.833%;--ay:92.375%;--w:8.917%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:4.333%;--y:89.75%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:15%;--ay:92.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:17%;--y:95%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>分解を開始</li>
+          <li><b aria-hidden="true">2</b>下のスライダーで間隔を調整</li>
+          <li><b aria-hidden="true">3</b>分解前の位置に戻す</li>
+      </ol>
+      <p class="note">初めは25%まで分解します。</p>
+    </article>
+    <article id="measure" aria-labelledby="title-measure">
+      <div class="top"><h2 id="title-measure">底板の端から端までを測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/measure.png" aria-label="底板の2点間に表示された132.0000 mmの測定結果を拡大">
+          <img src="img/measure.png" width="1200" height="800" alt="底板の2点間に表示された132.0000 mmの測定結果" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:54.583%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:56.583%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:16%;--ay:89.5%;--w:3.917%;--h:3.5%"></span><span aria-hidden="true" class="pin" style="--x:12.917%;--y:87.25%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:50%;--ay:82.5%;--w:59.917%;--h:1.875%"></span><span aria-hidden="true" class="pin" style="--x:81.5%;--y:82.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>測長を開始</li>
+          <li><b aria-hidden="true">2</b>点を選ぶ</li>
+          <li><b aria-hidden="true">3</b>両端の点を順にクリック</li>
+      </ol>
+      <p class="note">例では上面から見た底板の直線部が132 mmです。結果欄の「原本」「近似」も確認してください。</p>
+    </article>
+    <article id="cut-y" aria-labelledby="title-cut-y">
+      <div class="top"><h2 id="title-cut-y">2本の軸を通る断面を見る</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/cut-y.png" aria-label="XZ平面で切断した2枚の歯車と軸の断面を拡大">
+          <img src="img/cut-y.png" width="1200" height="800" alt="XZ平面で切断した2枚の歯車と軸の断面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:62%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:64%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:12.5%;--ay:92.5%;--w:3.417%;--h:4.375%"></span><span aria-hidden="true" class="pin" style="--x:10.417%;--y:89.875%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:22.333%;--ay:92.375%;--w:9.167%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:27.583%;--y:94.75%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>断面表示を開始</li>
+          <li><b aria-hidden="true">2</b>XZ平面を選ぶ</li>
+          <li><b aria-hidden="true">3</b>スライダーで切断位置を調整</li>
+      </ol>
+      <p class="note">「平面」を外すと切断面が見やすくなります。「断面を塗る」で切り口を確認できます。</p>
+    </article>
+    <article id="move" aria-labelledby="title-move">
+      <div class="top"><h2 id="title-move">小歯車だけを動かす</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/move.png" aria-label="小歯車の位置を変えて見える右の軸と移動用の矢印を拡大">
+          <img src="img/move.png" width="1200" height="800" alt="小歯車の位置を変えて見える右の軸と移動用の矢印" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:65.833%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:67.833%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:15.083%;--ay:92.625%;--w:5.167%;--h:3.5%"></span><span aria-hidden="true" class="pin" style="--x:18.25%;--y:90.25%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:80.917%;--ay:33.25%;--w:9.5%;--h:18.125%"></span><span aria-hidden="true" class="pin" style="--x:86.5%;--y:25.625%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>部品移動を開始</li>
+          <li><b aria-hidden="true">2</b>並進を選び、部品をクリック</li>
+          <li><b aria-hidden="true">3</b>矢印をドラッグ</li>
+      </ol>
+      <p class="note">部品を右クリックして「元の位置に戻す」を選ぶと、その部品だけ戻せます。</p>
+    </article>
+    <article id="drawing" aria-labelledby="title-drawing">
+      <div class="top"><h2 id="title-drawing">軸受台の三面図を見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/drawing.png" aria-label="日本語の注記、中心線、寸法がある軸受台のDXF図面を拡大">
+          <img src="img/drawing.png" width="1200" height="800" alt="日本語の注記、中心線、寸法がある軸受台のDXF図面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:6.917%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:8.917%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:28.75%;--ay:10.5%;--w:7.417%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:33.25%;--y:12.625%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:21.917%;--ay:10.5%;--w:3.417%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:19.583%;--y:12.75%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>図面をドラッグして移動</li>
+          <li><b aria-hidden="true">2</b>90度ずつ回転</li>
+          <li><b aria-hidden="true">3</b>全体表示</li>
+      </ol>
+      <p class="note">平面図ではホイールで拡大し、細かい注記を確認できます。</p>
+    </article>
+    <article id="save-menu" aria-labelledby="title-save-menu">
+      <div class="top"><h2 id="title-save-menu">STEPを別の形式で保存する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/save-menu.png" aria-label="STEPから選べる3D出力形式と保存先を選ぶボタンを拡大">
+          <img src="img/save-menu.png" width="1200" height="800" alt="STEPから選べる3D出力形式と保存先を選ぶボタン" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:2.25%;--ay:1.875%;--w:4.333%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:5.833%;--y:3%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:40.333%;--ay:51.75%;--w:14.75%;--h:27.5%"></span><span aria-hidden="true" class="pin" style="--x:49.25%;--y:41.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:70.375%;--w:10.583%;--h:4.875%"></span><span aria-hidden="true" class="pin" style="--x:44.25%;--y:71.75%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>ファイル → 変換して保存</li>
+          <li><b aria-hidden="true">2</b>出力する形式を選択</li>
+          <li><b aria-hidden="true">3</b>新しいファイル名を指定</li>
+      </ol>
+      <p class="note">部品の移動、分解、非表示、断面は画面だけに反映されます。</p>
+    </article>
+    <article id="drawing-save" aria-labelledby="title-drawing-save">
+      <div class="top"><h2 id="title-drawing-save">DXFをDWGの平面図に変換する</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/drawing-save.png" aria-label="軸受台の図面でDWGを指定した保存画面を拡大">
+          <img src="img/drawing-save.png" width="1200" height="800" alt="軸受台の図面でDWGを指定した保存画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:2.25%;--ay:1.875%;--w:4.333%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:5.833%;--y:3%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:38.333%;--ay:54.375%;--w:10.833%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:31.917%;--y:55.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:50.833%;--ay:63.5%;--w:10.667%;--h:4.5%"></span><span aria-hidden="true" class="pin" style="--x:56.833%;--y:65.875%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>ファイル → 変換して保存</li>
+          <li><b aria-hidden="true">2</b>DWG（平面図）を選ぶ</li>
+          <li><b aria-hidden="true">3</b>別名で保存</li>
+      </ol>
+      <p class="note">線分と文字を保存します。曲線は線分に分かれ、ブロック構造や寸法の関連付けは残りません。</p>
+    </article>
+    <article id="register" aria-labelledby="title-register">
+      <div class="top"><h2 id="title-register">ファイルを開く候補から外す</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/register.png" aria-label="登録済み件数と登録解除ボタンがあるファイル関連付け画面を拡大">
+          <img src="img/register.png" width="1200" height="800" alt="登録済み件数と登録解除ボタンがあるファイル関連付け画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:2.25%;--ay:1.875%;--w:4.333%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:5.833%;--y:3%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:31%;--ay:38.625%;--w:12%;--h:3.25%"></span><span aria-hidden="true" class="pin" style="--x:24%;--y:38.625%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:68.5%;--ay:68.625%;--w:13%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:75.833%;--y:70.875%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>ファイル → ファイル関連付け</li>
+          <li><b aria-hidden="true">2</b>解除できる項目を選択</li>
+          <li><b aria-hidden="true">3</b>選択分の登録解除</li>
+      </ol>
+      <p class="note">一部だけ解除する場合は対象の拡張子を選びます。既定のアプリがCADLensなら、先にWindowsの設定で変更します。図は未登録のため、解除ボタンは無効です。</p>
+    </article>
+    <article id="help" aria-labelledby="title-help">
+      <div class="top"><h2 id="title-help">操作に迷ったら</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/help.png" aria-label="オンラインヘルプ、ライセンス、バージョン情報のメニューを拡大">
+          <img src="img/help.png" width="1200" height="800" alt="オンラインヘルプ、ライセンス、バージョン情報のメニュー" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:13.5%;--ay:1.875%;--w:4%;--h:2.75%"></span><span aria-hidden="true" class="pin" style="--x:17.167%;--y:2.125%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:16.833%;--ay:5.375%;--w:10.083%;--h:2.625%"></span><span aria-hidden="true" class="pin" style="--x:23.5%;--y:5.625%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:16.25%;--ay:8.125%;--w:8.917%;--h:2.75%"></span><span aria-hidden="true" class="pin" style="--x:10.25%;--y:8.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>ヘルプを開く</li>
+          <li><b aria-hidden="true">2</b>このガイドをブラウザーで表示</li>
+          <li><b aria-hidden="true">3</b>利用ライセンスを確認</li>
+      </ol>
+    </article>
+    <nav id="pager" hidden aria-label="ページ送り">
+      <a id="prev" href="#help">← 前へ</a>
+      <span id="counter" aria-live="polite"></span>
+      <a id="next" href="#spin">次へ →</a>
+    </nav>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>開発版の画面を使用しています。「開発版」の操作は 1.0.0.6 では利用できません。</span>
+  <a class="out" href="https://github.com/nPYO/CADLens-Release/blob/main/%E5%AF%BE%E5%BF%9C%E5%BD%A2%E5%BC%8F.md">配布版の対応形式 ↗</a>
+</div></footer>
+<dialog aria-label="画面の拡大表示">
+  <form method="dialog"><button type="button" aria-pressed="false">原寸で見る</button><button>閉じる</button></form>
+  <div class="photo"><img alt=""></div>
+</dialog>
+</body>
+</html>
