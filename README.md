@@ -1,69 +1,72 @@
-# CADLens
+<p align="center">
+  <img src="images/cadlens.svg" width="100%" alt="CADLens　見る。測る。変換する。 Windows x64">
+</p>
 
-**CADデータの相互変換・3D表示・寸法測定に対応した、Windows用CADビューア＆コンバーターです。**
+<h2 align="center">届いた図面を、今いるパソコンで。</h2>
+<p align="center">CADソフトのない環境でも、3Dモデルの内部を確認し、寸法を測り、相手が開ける形式で渡せます。<br><strong>日本語の画面 · インストール不要 · 1つのEXEで起動</strong></p>
 
-**インストール不要の単一EXE。** 起動するだけで、CADファイルを手軽に閲覧・変換できます。
+<p align="center">
+  <a href="https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.6/CADLens.exe"><img src="images/download.svg" width="334" alt="CADLens.exe をダウンロード　1.0.0.6　Windows x64　78.9 MB"></a>
+</p>
+<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/">画像で見る操作ガイド</a></strong>　｜　<a href="対応形式.md">対応形式と変換</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.6">変更点・SHA-256</a></p>
 
-**1.0.0.4での実測：空の初期画面を初回約0.86秒、アプリ再起動時約0.18秒で確認。** [測定条件はこちら](#起動と読み込みの実測)
+## ふたを開けるように、組立の中まで。
 
-**ダウンロード（最新版CADLens.exe）：** <https://github.com/nPYO/CADLens-Release/releases/latest/download/CADLens.exe>
+| 組んだまま全体を確認 | 分解して内部を確認 |
+|:---:|:---:|
+| ![組立状態の通い箱。外からはふたと本体だけが見える](images/assembled.png) | ![分解した通い箱。中の仕切りや取っ手の位置が分かる](images/screenshot.png) |
 
-**再リンク用資材（1.0.0.6 ZIP）：** <https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.6/CADLens-1.0.0.6-relink.zip>
+**［分解］を押してスライダーを動かす**と、重なっていた部品が離れ、仕切りや取っ手の取り付き方が分かります。必要な部品だけを表示し、測定中もモデルを回して確認できます。
 
-**リリース一覧（Releases）：** <https://github.com/nPYO/CADLens-Release/releases>
+| こんなときに | CADLens 1.0.0.6 でできること |
+|---|---|
+| **この部品、何ミリ？** | 点・辺・面を自動選択。長さ、面積、最短距離、角度を確認できます。[測長の画面を見る](https://npyo.github.io/CADLens-Release/#measure) |
+| **別のCADで開きたい** | **STEP・IGES・BREPを相互変換**。原本を残して別名で保存します。[変換の手順](https://npyo.github.io/CADLens-Release/#save-menu) |
+| **立体のまま共有したい** | 対応モデルから3D PDF（PRC）やGLBを書き出せます。3D PDFの閲覧には対応ビューアが必要です。 |
+| **紙図面の向きで見たい** | 平面DXF・PDFを90°ずつ回転。複数ページのPDFは向きを保ってめくれます。 |
 
-![CADLensで3Dモデルを表示した画面](images/screenshot.png)
+## 次期版プレビュー ｜ ガーバーZIPを、そのまま開く
 
-**組立表示**
+> [!NOTE]
+> ここからの紹介は開発中の機能です。上のダウンロードボタンで入手できる **1.0.0.6 には含まれません**。
 
-![CADLensで組立モデルを表示した画面](images/assembled.png)
+| 基板の仕上がり | 配線とドリルを層別に表示 |
+|:---:|:---:|
+| [![緑の基板の仕上がり。金色の端子、銅箔、取付穴と長穴](docs/img/gerber.png)](https://npyo.github.io/CADLens-Release/#gerber) | [![12の製造層を色分けした基板と表示チェック欄](docs/img/layers.png)](https://npyo.github.io/CADLens-Release/#layers) |
 
-STEP・IGES・BREP間の精密CADデータの相互変換に対応しています。3D PDFやメッシュ形式への書き出しも可能です。日本語の操作画面でモデルを表示し、回転・分解・部品の表示切替・測長を行えます。原本は上書きしません。
+**届いたZIPを解凍する手間を省きます。** 表裏をくるりと返し、銅箔・レジスト・シルク・ドリルを選んで重ねます。裏の配線は50％透過で比較。取付穴の縁を選べば、直径と円周がその場で分かります。
 
-## 画面で見る操作ガイド
+[ガーバーZIPを開く](https://npyo.github.io/CADLens-Release/#gerber)　｜　[層を切り替える](https://npyo.github.io/CADLens-Release/#layers)　｜　[穴径を測る](https://npyo.github.io/CADLens-Release/#drill)
 
-[CADLens オンラインヘルプ](https://npyo.github.io/CADLens-Release/) で、画像を拡大して操作箇所を確認できます。開発版の画面を使用し、1.0.0.6で使えない操作には「開発版」と表示しています。
+| 断面を見る | 穴径を測る | 楕円の寸法を調べる |
+|:---:|:---:|:---:|
+| [![歯車の断面を確認する](docs/img/cut-y.png)](https://npyo.github.io/CADLens-Release/#cut-y) | [![歯車の穴の直径を測る](docs/img/diameter.png)](https://npyo.github.io/CADLens-Release/#diameter) | [![楕円の長径・短径と周長を測る](docs/img/ellipse.png)](https://npyo.github.io/CADLens-Release/#ellipse) |
 
-## CADデータの相互変換
+---
 
-**STEP ⇄ IGES ⇄ BREP** の3形式間は、元の精密形状を使う変換に対応しています。同一形式への新規保存も含む9組の変換で、出力を再読込みして検証しています。形式によっては名称・色・組立階層やソリッド表現が変化するため、形状・属性の完全一致を保証するものではありません。
+## 公開版 1.0.0.6 を使う
 
-- 精密CADからSTL・OBJ・PLY・GLBなどの標準メッシュ形式へ書き出し
-- PRC形式の3D PDFへ書き出し、対応するAdobe Acrobatなどで立体を閲覧
-- 対応するParasolid XTの単体閉ソリッドを読み込んで表示用メッシュに変換
+1. Windows x64で [**CADLens.exe**（約78.9 MB）](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.6/CADLens.exe) を保存します。
+2. 保存したEXEをダブルクリックして起動します。
+3. ウィンドウに図面やモデルをドラッグします。［開く］からも選べます。
 
-精密CAD同士の変換と、表示メッシュへの変換は別の経路です。すべての形式の相互変換を意味しません。
+通常の利用に必要なのはEXEだけです。描画はGPUとCPUを切り替えられます。[操作ガイド](https://npyo.github.io/CADLens-Release/)には開発版の画面を使い、公開版で使えない操作には「開発版」と表示しています。
 
-## 配布について
+## 対応形式
 
-CADLens 1.0.0.6を公開しています。通常のアプリ利用には単一EXEだけが必要です。再リンクを行う方は再リンク用資材をご利用ください。
+|入力|主な対応範囲|
+|---|---|
+|STEP／IGES／BREP|3D形状、取得可能な部品名・色・配置、原本形状測定|
+|STL／OBJ／PLY／GLB|3Dメッシュの閲覧・近似測定|
+|DXF|ASCII形式の対応する平面・線・形状要素|
+|PDF|平面表示・ページ送り、対応するPRC形式の3D PDF|
+|PRC|対応する3D形状|
+|Parasolid XT（.x_t/.x_b）|対応する単体閉ソリッドの表示用メッシュ（限定対応）|
 
-利用するには `CADLens.exe` を任意のフォルダーに置いて起動し、「開く」またはファイルのドラッグ＆ドロップで読み込みます。
+すべてのCADソフトの全バージョン・属性・機能を再現するものではありません。Parasolidの組立や未知データ、U3Dの3Dデコード、DWG等の未対応形式は扱えません。未対応3D PDFは平面表示が可能なら平面に切り替わります。
 
-Windows x64用で、アプリ本体は単一EXEです。CADエンジンを内蔵しており、通常の表示・変換のために別途CADアプリを起動する必要はありません。GPU描画を使用できない場合はCPU描画で利用できます。
-
-## 起動と読み込みの実測
-
-**1.0.0.4での実測：空の初期画面を初回約0.86秒、アプリ再起動時約0.18秒で確認。** ウィンドウ応答まではそれぞれ約1.05秒／約0.21秒でした。
-
-測定対象は1.0.0.4です。1.0.0.6での再測定値ではありません。検証環境：Windows 11 Pro、Intel Core i5-8500T（6コア）、メモリ約16GB、Intel UHD Graphics 630。OSキャッシュは消去せず、起動要求から実ウィンドウ表示・WM_NULL応答を個別に計測しています。小型STEP（18,824 B、3部品、524三角形）のGPU表示は、初回4.717秒以内／再起動時1.866秒以内にスクリーンショットで確認しました（確認待ち時間を含む上限であり、厳密な描画完了時刻ではありません）。環境・モデルによって時間は異なります。
-
-## 配布資材とライセンス
-
-以下の2資材を配布しています。通常利用に必要なのはCADLens.exeだけです。
-
-|資材|サイズ|用途|
-|---|---:|---|
-|CADLens.exe|78,946,816 B（約78.9 MB）|Windows x64用の単一実行ファイル|
-|CADLens-1.0.0.6-relink.zip|429,695,673 B（約429.7 MB）|OCCTの対応ソース、再リンク用オブジェクト、手順・ライセンス通知|
-
-CADLensのアプリケーション部分のソースは非公開です。内蔵OCCT 8.0.2はGNU LGPL v2.1およびOCCTの例外条項に従い、その他の第三者コンポーネントは各ライセンスに従います。利用者は、OCCTの改変版とCADLensを再リンクすること、およびその改変のデバッグに必要な逆解析を行うことができます。
-
-再リンク用ZIPにはMSVC／Windows SDK等の開発環境は同梱しません。再リンクには適法に使用できる対応ツールチェーンが必要です。個人・組織による開発ツールの利用資格は各ツールのライセンスに従ってください。
-
-実行ファイル SHA-256：D7F517882C1B3979E62F055C54B575EF507E42840BED544F381C3CAD602157F9
-
-再リンク用ZIP SHA-256：22830CB7B38D00DFB579359D8D7A131526FF7A6BB9AB661B8791931D8B6CE179
+<details>
+<summary><strong>操作・キー操作・測長の手引き</strong></summary>
 
 ## 主な操作
 
@@ -100,18 +103,20 @@ CADLensのアプリケーション部分のソースは非公開です。内蔵O
 
 STEP・IGES・BREPで取得できた原本形状は精密測定に対応します。メッシュの測定は表示形状による近似です。未知の単位を推測せず、測定結果を精密設計値と同一視しないでください。
 
-## 対応形式
+</details>
 
-|入力|主な対応範囲|
-|---|---|
-|STEP／IGES／BREP|3D形状、取得可能な部品名・色・配置、原本形状測定|
-|STL／OBJ／PLY／GLB|3Dメッシュの閲覧・近似測定|
-|DXF|ASCII形式の対応する平面・線・形状要素|
-|PDF|平面表示・ページ送り、対応するPRC形式の3D PDF|
-|PRC|対応する3D形状|
-|Parasolid XT（.x_t/.x_b）|対応する単体閉ソリッドの表示用メッシュ（限定対応）|
+<details>
+<summary><strong>変換できる形式と制限</strong></summary>
 
-すべてのCADソフトの全バージョン・属性・機能を再現するものではありません。Parasolidの組立や未知データ、U3Dの3Dデコード、DWG等の未対応形式は扱えません。未対応3D PDFは平面表示が可能なら平面に切り替わります。
+## CADデータの相互変換
+
+**STEP ⇄ IGES ⇄ BREP** の3形式間は、元の精密形状を使う変換に対応しています。同一形式への新規保存も含む9組の変換で、出力を再読込みして検証しています。形式によっては名称・色・組立階層やソリッド表現が変化するため、形状・属性の完全一致を保証するものではありません。
+
+- 精密CADからSTL・OBJ・PLY・GLBなどの標準メッシュ形式へ書き出し
+- PRC形式の3D PDFへ書き出し、対応するAdobe Acrobatなどで立体を閲覧
+- 対応するParasolid XTの単体閉ソリッドを読み込んで表示用メッシュに変換
+
+精密CAD同士の変換と、表示メッシュへの変換は別の経路です。すべての形式の相互変換を意味しません。
 
 ## 変換の対応範囲
 
@@ -127,9 +132,44 @@ STEP・IGES・BREPで取得できた原本形状は精密測定に対応しま�
 
 [対応形式と変換の詳細](対応形式.md)
 
+</details>
+
+<details>
+<summary><strong>ファイル関連付けの設定</strong></summary>
+
 ## ファイルの関連付け
 
 メニューからファイル関連付けを設定できます。CADLensがまだ登録されていないときはPDF以外の対応拡張子が初期選択されます。登録・解除は利用者の操作で行います。Windowsの既定アプリ変更を強制しません。
+
+</details>
+
+<details>
+<summary><strong>旧版 1.0.0.4 での起動時間と測定条件</strong></summary>
+
+## 起動と読み込みの実測
+
+**1.0.0.4での実測：空の初期画面を初回約0.86秒、アプリ再起動時約0.18秒で確認。** ウィンドウ応答まではそれぞれ約1.05秒／約0.21秒でした。
+
+測定対象は1.0.0.4です。1.0.0.6での再測定値ではありません。検証環境：Windows 11 Pro、Intel Core i5-8500T（6コア）、メモリ約16GB、Intel UHD Graphics 630。OSキャッシュは消去せず、起動要求から実ウィンドウ表示・WM_NULL応答を個別に計測しています。小型STEP（18,824 B、3部品、524三角形）のGPU表示は、初回4.717秒以内／再起動時1.866秒以内にスクリーンショットで確認しました（確認待ち時間を含む上限であり、厳密な描画完了時刻ではありません）。環境・モデルによって時間は異なります。
+
+</details>
+
+## 配布資材とライセンス
+
+以下の2資材を配布しています。通常利用に必要なのはCADLens.exeだけです。
+
+|資材|サイズ|用途|
+|---|---:|---|
+|[CADLens.exe](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.6/CADLens.exe)|78,946,816 B（約78.9 MB）|Windows x64用の単一実行ファイル|
+|[CADLens-1.0.0.6-relink.zip](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.6/CADLens-1.0.0.6-relink.zip)|429,695,673 B（約429.7 MB）|OCCTの対応ソース、再リンク用オブジェクト、手順・ライセンス通知|
+
+CADLensのアプリケーション部分のソースは非公開です。内蔵OCCT 8.0.2はGNU LGPL v2.1およびOCCTの例外条項に従い、その他の第三者コンポーネントは各ライセンスに従います。利用者は、OCCTの改変版とCADLensを再リンクすること、およびその改変のデバッグに必要な逆解析を行うことができます。
+
+再リンク用ZIPにはMSVC／Windows SDK等の開発環境は同梱しません。再リンクには適法に使用できる対応ツールチェーンが必要です。個人・組織による開発ツールの利用資格は各ツールのライセンスに従ってください。
+
+実行ファイル SHA-256：D7F517882C1B3979E62F055C54B575EF507E42840BED544F381C3CAD602157F9
+
+再リンク用ZIP SHA-256：22830CB7B38D00DFB579359D8D7A131526FF7A6BB9AB661B8791931D8B6CE179
 
 ## バージョン・作者
 

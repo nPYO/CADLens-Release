@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#112d3d">
 <title>CADLens 操作ガイド</title>
-<meta name="description" content="CADLensの操作を画面で確認。3Dモデルの回転・分解・測長から断面、部品移動、2D図面、変換まで、番号を追って操作できます。">
+<meta name="description" content="CADLensの操作を画面で確認。3Dモデルの回転・分解・測長から断面、部品移動、円・楕円、2D図面、ガーバーZIP、変換まで、番号を追って操作できます。">
 <link rel="stylesheet" href="guide.css">
 <script src="guide.js" defer></script>
 </head>
@@ -24,17 +24,23 @@
       <a href="#open"><span class="tile" style="--tx:49.667%;--ty:51%;--factor:1.29"><img src="img/open.png" alt="" loading="lazy"></span>ファイルを開く</a>
       <a href="#spin"><span class="tile" style="--tx:45.333%;--ty:54.375%;--factor:1.7"><img src="img/spin.png" alt="" loading="lazy"></span>回転と移動</a>
       <a href="#zoom"><span class="tile" style="--tx:50.25%;--ty:47.125%;--factor:2.4"><img src="img/zoom.png" alt="" loading="lazy"></span>拡大と全体表示</a>
-      <a href="#light"><span class="tile" style="--tx:40.667%;--ty:46.25%;--factor:3.5"><img src="img/light.png" alt="" loading="lazy"></span>照明の切り替え</a>
+      <a href="#light"><span class="tile" style="--tx:40.667%;--ty:46.25%;--factor:3.5"><img src="img/light.png" alt="" loading="lazy"></span>照明の切り替え<span class="alpha" aria-label="開発版">開発版</span></a>
       <a href="#ghost"><span class="tile" style="--tx:47.917%;--ty:58.125%;--factor:2.7"><img src="img/ghost.png" alt="" loading="lazy"></span>部品の表示と非表示</a>
       <a href="#explode100"><span class="tile" style="--tx:48.417%;--ty:52.375%;--factor:1.4"><img src="img/explode100.png" alt="" loading="lazy"></span>分解と復元</a>
       <a href="#measure"><span class="tile" style="--tx:50.833%;--ty:71.625%;--factor:1.4"><img src="img/measure.png" alt="" loading="lazy"></span>距離の測定</a>
-      <a href="#cut-y"><span class="tile" style="--tx:56.667%;--ty:48.625%;--factor:1.8"><img src="img/cut-y.png" alt="" loading="lazy"></span>断面を見る</a>
-      <a href="#move"><span class="tile" style="--tx:63.333%;--ty:45.125%;--factor:1.7"><img src="img/move.png" alt="" loading="lazy"></span>部品を動かす</a>
+      <a href="#diameter"><span class="tile" style="--tx:63.667%;--ty:39%;--factor:2.15"><img src="img/diameter.png" alt="" loading="lazy"></span>円の直径と円周<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#arc"><span class="tile" style="--tx:50%;--ty:30.25%;--factor:2.15"><img src="img/arc.png" alt="" loading="lazy"></span>円弧の長さ<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#ellipse"><span class="tile" style="--tx:77.167%;--ty:28.5%;--factor:2.09"><img src="img/ellipse.png" alt="" loading="lazy"></span>楕円の測定<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#cut-y"><span class="tile" style="--tx:56.667%;--ty:48.625%;--factor:1.8"><img src="img/cut-y.png" alt="" loading="lazy"></span>断面を見る<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#move"><span class="tile" style="--tx:63.333%;--ty:45.125%;--factor:1.7"><img src="img/move.png" alt="" loading="lazy"></span>部品を動かす<span class="alpha" aria-label="開発版">開発版</span></a>
       <a href="#drawing"><span class="tile" style="--tx:37.333%;--ty:59.75%;--factor:2"><img src="img/drawing.png" alt="" loading="lazy"></span>2D図面</a>
+      <a href="#gerber"><span class="tile" style="--tx:50.833%;--ty:49%;--factor:1.37"><img src="img/gerber.png" alt="" loading="lazy"></span>ガーバーZIP<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#layers"><span class="tile" style="--tx:40.167%;--ty:49.125%;--factor:1.65"><img src="img/layers.png" alt="" loading="lazy"></span>製造層の切替<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#drill"><span class="tile" style="--tx:29.833%;--ty:34.375%;--factor:2.21"><img src="img/drill.png" alt="" loading="lazy"></span>基板の穴径<span class="alpha" aria-label="開発版">開発版</span></a>
       <a href="#save-menu"><span class="tile" style="--tx:45.75%;--ty:50%;--factor:2.2"><img src="img/save-menu.png" alt="" loading="lazy"></span>3Dの変換と保存</a>
-      <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
-      <a href="#register"><span class="tile" style="--tx:50%;--ty:52.125%;--factor:1.9"><img src="img/register.png" alt="" loading="lazy"></span>関連付けの解除</a>
-      <a href="#help"><span class="tile" style="--tx:10.667%;--ty:2.375%;--factor:3.7"><img src="img/help.png" alt="" loading="lazy"></span>ヘルプとライセンス</a>
+      <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#register"><span class="tile" style="--tx:50%;--ty:52.125%;--factor:1.9"><img src="img/register.png" alt="" loading="lazy"></span>関連付けの解除<span class="alpha" aria-label="開発版">開発版</span></a>
+      <a href="#help"><span class="tile" style="--tx:10.667%;--ty:2.375%;--factor:3.7"><img src="img/help.png" alt="" loading="lazy"></span>ヘルプとライセンス<span class="alpha" aria-label="開発版">開発版</span></a>
     </nav>
   </aside>
   <div id="stage">
@@ -149,6 +155,57 @@
       </ol>
       <p class="note">例では上面から見た底板の直線部が132 mmです。結果欄の「原本」「近似」も確認してください。</p>
     </article>
+    <article id="diameter" aria-labelledby="title-diameter">
+      <div class="top"><h2 id="title-diameter">歯車の穴の直径と円周を測る</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/diameter.png" aria-label="オレンジの歯車の穴の直径8.5000 mmと円周26.7035 mmを拡大">
+          <img src="img/diameter.png" width="1200" height="800" alt="オレンジの歯車の穴の直径8.5000 mmと円周26.7035 mm" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:54.583%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:56.583%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:65.833%;--ay:39%;--w:4.5%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:69%;--y:36.625%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:18.083%;--ay:93.375%;--w:35.083%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:37.083%;--y:91.875%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>測長を開始</li>
+          <li><b aria-hidden="true">2</b>穴の円周をクリック</li>
+          <li><b aria-hidden="true">3</b>直径・半径・円周を確認</li>
+      </ol>
+      <p class="note">円の情報がある辺を選びます。分割された多角形を円とみなすことはありません。</p>
+    </article>
+    <article id="arc" aria-labelledby="title-arc">
+      <div class="top"><h2 id="title-arc">円弧の長さと角度を確認する</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/arc.png" aria-label="半円の弧長62.8319 mm、中心角180°の測定を拡大">
+          <img src="img/arc.png" width="1200" height="800" alt="半円の弧長62.8319 mm、中心角180°の測定" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:47%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:49%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:50%;--ay:23.375%;--w:4.5%;--h:6.125%"></span><span aria-hidden="true" class="pin" style="--x:53.167%;--y:21.125%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:25.417%;--ay:93.375%;--w:48.667%;--h:3.125%"></span><span aria-hidden="true" class="pin" style="--x:51.25%;--y:91.625%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>測長を開始</li>
+          <li><b aria-hidden="true">2</b>円弧の途中をクリック</li>
+          <li><b aria-hidden="true">3</b>弧長と中心角を確認</li>
+      </ol>
+      <p class="note">弧長は選んだ区間の長さです。円を一周した長さとは区別して表示します。</p>
+    </article>
+    <article id="ellipse" aria-labelledby="title-ellipse">
+      <div class="top"><h2 id="title-ellipse">楕円の長径・短径と周長を測る</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/ellipse.png" aria-label="楕円の長径60 mm、短径30 mm、周長145.3267 mmの測定結果を拡大">
+          <img src="img/ellipse.png" width="1200" height="800" alt="楕円の長径60 mm、短径30 mm、周長145.3267 mmの測定結果" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:47%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:49%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:79.833%;--ay:21.125%;--w:4.5%;--h:6%"></span><span aria-hidden="true" class="pin" style="--x:83%;--y:22.375%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:20.833%;--ay:93.375%;--w:39.167%;--h:3.25%"></span><span aria-hidden="true" class="pin" style="--x:42.333%;--y:91.375%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>測長を開始</li>
+          <li><b aria-hidden="true">2</b>楕円の線をクリック</li>
+          <li><b aria-hidden="true">3</b>長径・短径・周長を確認</li>
+      </ol>
+      <p class="note">楕円弧では、選択した区間の弧長も確認できます。</p>
+    </article>
     <article id="cut-y" aria-labelledby="title-cut-y">
       <div class="top"><h2 id="title-cut-y">2本の軸を通る断面を見る</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
@@ -199,6 +256,57 @@
           <li><b aria-hidden="true">3</b>全体表示</li>
       </ol>
       <p class="note">平面図ではホイールで拡大し、細かい注記を確認できます。</p>
+    </article>
+    <article id="gerber" aria-labelledby="title-gerber">
+      <div class="top"><h2 id="title-gerber">ZIPをそのまま開いて基板を見る</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/gerber.png" aria-label="86×54 mmの案内基板の緑色の仕上がりと端子、取付穴、長穴を拡大">
+          <img src="img/gerber.png" width="1200" height="800" alt="86×54 mmの案内基板の緑色の仕上がりと端子、取付穴、長穴" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:2.083%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:4.083%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:11.083%;--ay:97.375%;--w:21.75%;--h:3.875%"></span><span aria-hidden="true" class="pin" style="--x:23.417%;--y:94%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:39.25%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:41.25%;--y:13%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>製造データのZIPを開く</li>
+          <li><b aria-hidden="true">2</b>基板の寸法と層数を確認</li>
+          <li><b aria-hidden="true">3</b>表と裏を切り替える</li>
+      </ol>
+      <p class="note">対応するガーバーとドリルをまとめて読み込みます。一般のZIPは対象外です。</p>
+    </article>
+    <article id="layers" aria-labelledby="title-layers">
+      <div class="top"><h2 id="title-layers">配線と穴を層ごとに重ねて見る</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/layers.png" aria-label="銅箔とシルク、レジスト、ドリルを12層に分けた色付き表示を拡大">
+          <img src="img/layers.png" width="1200" height="800" alt="銅箔とシルク、レジスト、ドリルを12層に分けた色付き表示" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:43%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:45%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:82.5%;--ay:39.875%;--w:2.333%;--h:36.25%"></span><span aria-hidden="true" class="pin" style="--x:79.667%;--y:38.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:46.833%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:49%;--y:13.25%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>層別表示に切り替える</li>
+          <li><b aria-hidden="true">2</b>チェックで表示する層を選ぶ</li>
+          <li><b aria-hidden="true">3</b>50％透過で重ねる</li>
+      </ol>
+      <p class="note">表裏を切り替えても、層別表示で選んだ層は保たれます。</p>
+    </article>
+    <article id="drill" aria-labelledby="title-drill">
+      <div class="top"><h2 id="title-drill">取付穴の直径を確認する</h2><span class="chip">開発版</span><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/drill.png" aria-label="基板左上の丸穴を選び、直径3.2000 mmと円周10.0531 mmを表示を拡大">
+          <img src="img/drill.png" width="1200" height="800" alt="基板左上の丸穴を選び、直径3.2000 mmと円周10.0531 mmを表示" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:55.083%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:57.083%;--y:13%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:19.167%;--ay:23.75%;--w:3.75%;--h:5.5%"></span><span aria-hidden="true" class="pin" style="--x:15.917%;--y:25.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:18.167%;--ay:94.375%;--w:35.5%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:38.083%;--y:92.875%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>測長を開始</li>
+          <li><b aria-hidden="true">2</b>左上の穴の縁をクリック</li>
+          <li><b aria-hidden="true">3</b>直径・半径・円周を確認</li>
+      </ol>
+      <p class="note">この例の穴径は3.2 mmです。左下で mm・mil・inch を切り替えられます。</p>
     </article>
     <article id="save-menu" aria-labelledby="title-save-menu">
       <div class="top"><h2 id="title-save-menu">STEPを別の形式で保存する</h2><span class="zoom">画像を選ぶと拡大</span></div>

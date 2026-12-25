@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 76" width="334" height="76" role="img" aria-label="CADLens.exe をダウンロード">
+  <rect x="1" y="1" width="332" height="74" rx="12" fill="#00716b" stroke="#46a49b"/>
+  <g fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 20V42M26 32L36 42L46 32M20 43V52H52V43"/>
+  </g>
+  <g font-family="Segoe UI,Yu Gothic UI,Meiryo,sans-serif" fill="white">
+    <text x="72" y="34" font-size="18" font-weight="700">CADLens.exe をダウンロード</text>
+    <text x="73" y="56" font-size="14" fill="#e1faf4" letter-spacing=".35">1.0.0.6 &#160; · &#160; Windows x64 &#160; · &#160; 78.9 MB</text>
+  </g>
+</svg>
