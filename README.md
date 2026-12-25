@@ -8,7 +8,51 @@
 <p align="center">
   <a href="https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.6/CADLens.exe"><img src="images/download.svg" width="334" alt="CADLens.exe をダウンロード　1.0.0.6　Windows x64　78.9 MB"></a>
 </p>
-<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/">画像で見る操作ガイド</a></strong>　｜　<a href="対応形式.md">対応形式と変換</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.6">変更点・SHA-256</a></p>
+<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/">画像で見る操作ガイド</a></strong>　｜　<strong><a href="#コンバートマトリクス">コンバートマトリクス</a></strong>　｜　<a href="対応形式.md">対応形式</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.6">変更点・SHA-256</a></p>
+
+## STEP ⇄ IGES ⇄ BREP
+
+**届いたCADデータを、相手が使える形式へ。** ［ファイル］→［変換して保存］を開くと、そのデータで選べる形式が並びます。原本を残したまま、新しいファイルに書き出せます。
+
+<table>
+<tr>
+<td width="54%"><a href="images/convert.png"><img src="images/convert.png" alt="公開版で歯車ユニットのSTEPを開き、STLから3D PDFまでの保存先を選ぶ画面"></a></td>
+<td>
+<strong>別のCADで設計を続ける</strong><br>STEP・IGES・BREPを原本形状から相互変換。<br><br>
+<strong>立体のまま共有する</strong><br>3D PDFやGLBに保存して、対応ビューアで回転。<br><br>
+<strong>3Dプリントに使う</strong><br>STLをバイナリまたはテキストで出力。<br><br>
+<strong>資料に図面を貼る</strong><br>PDFから必要なページをPNGで保存。
+</td>
+</tr>
+</table>
+
+[画像で変換手順を見る](https://npyo.github.io/CADLens-Release/#save-menu)　｜　[変換後に残る情報と注意点](対応形式.md#出力)
+
+## コンバートマトリクス
+
+**公開版 1.0.0.6**　左端から手元の形式を選び、上段の保存先と交わる欄をご覧ください。
+
+**◎** 原本の精密形状を変換　 **○** 表示用の面・線を保存　 **△** 条件付き　 **画** 表示中のページを画像化　 **―** 対象外
+
+| 読込 ↓ ／ 保存 → | STEP | IGES | BREP | STL | OBJ | PLY | GLB | DXF | PRC | 3D PDF | PNG |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **STEP** | ◎ | ◎ | ◎ | △ | ○ | ○ | △ | △ | △ | △ | ― |
+| **IGES** | ◎ | ◎ | ◎ | △ | ○ | ○ | △ | △ | △ | △ | ― |
+| **BREP** | ◎ | ◎ | ◎ | △ | ○ | ○ | △ | △ | △ | △ | ― |
+| STL | ― | ― | ― | ○ | ○ | ○ | ― | ― | ― | ― | ― |
+| OBJ | ― | ― | ― | △ | ○ | ○ | ― | △ | ― | ― | ― |
+| PLY | ― | ― | ― | △ | ○ | ○ | ― | △ | ― | ― | ― |
+| GLB | ― | ― | ― | △ | ○ | ○ | ○ | △ | △ | △ | ― |
+| DXF（ASCII） | ― | ― | ― | △ | ○ | ○ | △ | △ | △ | △ | ― |
+| PRC | ― | ― | ― | △ | ○ | ○ | △ | △ | △ | △ | ― |
+| 3D PDF（PRC） | ― | ― | ― | △ | ○ | ○ | △ | △ | △ | △ | ― |
+| Parasolid XT | ― | ― | ― | △ | △ | △ | △ | ― | △ | △ | ― |
+| 平面PDF | ― | ― | ― | ― | ― | ― | ― | ― | ― | ― | 画 |
+| 3D PDF（U3D等） | ― | ― | ― | ― | ― | ― | ― | ― | ― | ― | △ |
+
+**△ の条件**　STLには三角形の面、DXFには同一平面の線だけのデータ、GLBには長さの単位が必要です。PRC・3D PDFは単位が分かり、すべての部品に三角形の面がある場合に書き出せます。
+
+Parasolid XTは単体の閉じた立体を読み込めた場合に限り、表示用メッシュを保存できます。3D PDFのPRCを読めない場合やU3Dの場合は、平面表示できたページだけをPNGに保存できます。
 
 ## ふたを開けるように、組立の中まで。
 
@@ -21,8 +65,6 @@
 | こんなときに | CADLens 1.0.0.6 でできること |
 |---|---|
 | **この部品、何ミリ？** | 点・辺・面を自動選択。長さ、面積、最短距離、角度を確認できます。[測長の画面を見る](https://npyo.github.io/CADLens-Release/#measure) |
-| **別のCADで開きたい** | **STEP・IGES・BREPを相互変換**。原本を残して別名で保存します。[変換の手順](https://npyo.github.io/CADLens-Release/#save-menu) |
-| **立体のまま共有したい** | 対応モデルから3D PDF（PRC）やGLBを書き出せます。3D PDFの閲覧には対応ビューアが必要です。 |
 | **紙図面の向きで見たい** | 平面DXF・PDFを90°ずつ回転。複数ページのPDFは向きを保ってめくれます。 |
 
 ## 次期版プレビュー ｜ ガーバーZIPを、そのまま開く
