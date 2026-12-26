@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#112d3d">
-<title>CADLens 操作ガイド</title>
-<meta name="description" content="CADLensの操作を画面で確認。3Dモデルの回転・分解・測長から断面、部品移動、円・楕円、2D図面、ガーバーZIP、変換まで、番号を追って操作できます。">
+<title>CADLens 1.0.0.9 操作ガイド</title>
+<meta name="description" content="CADLensで部品の端から交点までを測る方法や、ガーバーの製造層を疑似3Dで見る手順を実画面で紹介。回転・分解、断面、円や楕円の測定、U3D・Parasolidの読み込み、図面の変換も確認できます。">
 <link rel="stylesheet" href="guide.css?v=20261225d">
 <script src="guide.js?v=20261225d" defer></script>
 </head>
@@ -29,6 +29,9 @@
       <a href="#ghost"><span class="tile" style="--tx:47.917%;--ty:58.125%;--factor:2.7"><img src="img/ghost.png" alt="" loading="lazy"></span>部品の表示と非表示</a>
       <a href="#explode100"><span class="tile" style="--tx:48.417%;--ty:52.375%;--factor:1.4"><img src="img/explode100.png" alt="" loading="lazy"></span>分解と復元</a>
       <a href="#measure"><span class="tile" style="--tx:50.833%;--ty:71.625%;--factor:1.4"><img src="img/measure.png" alt="" loading="lazy"></span>距離の測定</a>
+      <a href="#snap"><span class="tile" style="--tx:58.75%;--ty:52%;--factor:2.6"><img src="img/contact-near.png" alt="" loading="lazy"></span>接触点までの距離</a>
+      <a href="#perpendicular"><span class="tile" style="--tx:42.5%;--ty:53.125%;--factor:1.65"><img src="img/foot-hover.png" alt="" loading="lazy"></span>点から辺へ垂直に</a>
+      <a href="#intersection"><span class="tile" style="--tx:42.5%;--ty:60.625%;--factor:1.45"><img src="img/drawing-crossing.png" alt="" loading="lazy"></span>交点と仮想交点</a>
       <a href="#diameter"><span class="tile" style="--tx:63.667%;--ty:39%;--factor:2.15"><img src="img/diameter.png" alt="" loading="lazy"></span>円の直径と円周</a>
       <a href="#arc"><span class="tile" style="--tx:50%;--ty:30.25%;--factor:2.15"><img src="img/arc.png" alt="" loading="lazy"></span>円弧の長さ</a>
       <a href="#ellipse"><span class="tile" style="--tx:77.167%;--ty:28.5%;--factor:2.09"><img src="img/ellipse.png" alt="" loading="lazy"></span>楕円の測定</a>
@@ -38,9 +41,11 @@
       <a href="#drawing"><span class="tile" style="--tx:37.333%;--ty:59.75%;--factor:2"><img src="img/drawing.png" alt="" loading="lazy"></span>2D図面</a>
       <a href="#gerber"><span class="tile" style="--tx:50.833%;--ty:49%;--factor:1.37"><img src="img/gerber.png" alt="" loading="lazy"></span>ガーバーZIP</a>
       <a href="#layers"><span class="tile" style="--tx:40.167%;--ty:49.125%;--factor:1.65"><img src="img/layers.png" alt="" loading="lazy"></span>製造層の切替</a>
+      <a href="#board-stack"><span class="tile" style="--tx:38.75%;--ty:48.25%;--factor:1.6"><img src="img/board-stack.png" alt="" loading="lazy"></span>基板の疑似3D</a>
       <a href="#drill"><span class="tile" style="--tx:29.833%;--ty:34.375%;--factor:2.21"><img src="img/drill.png" alt="" loading="lazy"></span>基板の穴径</a>
       <a href="#board-export"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/board-reopen.png" alt="" loading="lazy"></span>基板をDXFに変換</a>
       <a href="#save-menu"><span class="tile" style="--tx:45.75%;--ty:50%;--factor:2.2"><img src="img/save-menu.png" alt="" loading="lazy"></span>3Dの変換と保存</a>
+      <a href="#u3d"><span class="tile" style="--tx:50.25%;--ty:47.75%;--factor:1.64"><img src="img/u3d-stage.png" alt="" loading="lazy"></span>U3Dと3D PDF</a>
       <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
       <a href="#register"><span class="tile" style="--tx:50%;--ty:52.125%;--factor:1.9"><img src="img/register.png" alt="" loading="lazy"></span>関連付けの解除</a>
       <a href="#help"><span class="tile" style="--tx:10.667%;--ty:2.375%;--factor:3.7"><img src="img/help.png" alt="" loading="lazy"></span>ヘルプとライセンス</a>
@@ -78,7 +83,7 @@
           <li><b aria-hidden="true">2</b>移動を選び、左ドラッグ</li>
           <li><b aria-hidden="true">3</b>等角表示に戻す</li>
       </ol>
-      <p class="note">右ボタンか中央ボタンを押しながらドラッグしても移動できます。測長中の移動には中央ボタンを使います。</p>
+      <p class="note">通常は右または中央ドラッグでも移動できます。測長中は左または右ドラッグで回転、中央ドラッグで移動します。</p>
       <p class="pathway"><a class="jump" href="#rotation">縦は180°、横は360°。実画面で見る<span aria-hidden="true"> →</span></a></p>
     </article>
     <article id="rotation" aria-labelledby="title-rotation">
@@ -137,7 +142,7 @@
             <figcaption>右手前へ戻る</figcaption>
           </figure>
         </div>
-        <p class="keys"><kbd>Shift</kbd> ＋ <kbd>矢印</kbd> でも1回5°ずつ回せます。底面を見るには［正面］から <kbd>Shift</kbd> ＋ <kbd>↑</kbd> を長押しします。</p>
+        <p class="keys"><kbd>Shift</kbd> ＋ <kbd>矢印</kbd> でも1回5°ずつ回せます。底面を見るには［正面］から <kbd>Shift</kbd> ＋ <kbd>↑</kbd> を長押しします。メニューやダイアログを開いている間、または入力欄の編集中は、矢印キーを押しても図は動きません。</p>
       </div>
       <p class="pathway"><a class="jump" href="#spin">回転・移動ボタンの位置<span aria-hidden="true"> →</span></a><a class="jump" href="#drawing">2Dの90°回転<span aria-hidden="true"> →</span></a></p>
     </article>
@@ -277,11 +282,118 @@
       </div>
       <ol>
           <li><b aria-hidden="true">1</b>測長を開始</li>
-          <li><b aria-hidden="true">2</b>点を選ぶ</li>
+          <li><b aria-hidden="true">2</b>点だけを選ぶときは［点］</li>
           <li><b aria-hidden="true">3</b>両端の点を順にクリック</li>
       </ol>
-      <p class="note">例では上面から見た底板の直線部が132 mmです。結果欄の「原本」「近似」も確認してください。</p>
+      <p class="note">この底板の直線部は132 mmです。1点目の座標、2点間の距離と軸ごとの差を下段で確認します。「原本」「近似」の表示と単位にもご注意ください。大きなSTEPで「クリックで原本を確認」と表示されたら、対象をクリックして読み込みを待ちます。</p>
     </article>
+    <article id="snap" aria-labelledby="title-snap">
+      <div class="top"><h2 id="title-snap">同じ端から2つの接触点までを測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="examples">
+        <h3>十字に組んだ2枚の板を上から見る</h3>
+        <p>［ビュー］→［上面（XY）］を選びます。青い板の右下を始点にして、茶色の板の右側と左側までの距離を比べます。マウスを近づけ、緑の印と候補名を確認してクリックします。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/contact-near.png" aria-label="青い板の右下の端点から茶色の板の右側の接触点まで46.0000 mmを拡大">
+              <img src="img/contact-near.png" width="1200" height="800" alt="青い板の右下の端点から茶色の板の右側の接触点まで46.0000 mm" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:54.583%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:63.583%;--y:20%">1</span>
+              <span aria-hidden="true" class="aim" style="--ax:71.583%;--ay:52.625%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:76.583%;--y:45.375%">2</span>
+              <span aria-hidden="true" class="aim" style="--ax:51.708%;--ay:52.625%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:46.667%;--y:45.375%">3</span>
+            </a>
+            <figcaption><strong>右側の接触点</strong>46.0000 mm</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/contact-far.png" aria-label="青い板の右下の端点から茶色の板の左側の接触点まで54.0000 mmを拡大">
+              <img src="img/contact-far.png" width="1200" height="800" alt="青い板の右下の端点から茶色の板の左側の接触点まで54.0000 mm" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:54.583%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:63.583%;--y:20%">1</span>
+              <span aria-hidden="true" class="aim" style="--ax:71.583%;--ay:52.625%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:76.583%;--y:45.375%">2</span>
+              <span aria-hidden="true" class="aim" style="--ax:48.292%;--ay:52.625%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:43.333%;--y:45.375%">3</span>
+            </a>
+            <figcaption><strong>左側の接触点</strong>54.0000 mm</figcaption>
+          </figure>
+        </div>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］を押し、自動のままにする</li>
+          <li><b aria-hidden="true">2</b>青い板の右下の端点を選ぶ</li>
+          <li><b aria-hidden="true">3</b>茶色の板との接触点を選ぶ</li>
+      </ol>
+      <p class="note">［クリア］を押し、同じ端点から反対側の接触点まで測り直します。2つの距離の差は8 mmです。下の欄には始点と終点の種類、距離、軸ごとの差が表示されます。</p>
+      <div class="examples">
+        <h3>測りたい点を選びにくいときは</h3>
+        <p class="explanation">線の上では辺全体、少し離れた位置では線上の点を選べます。端点・中点・中心などの候補が近いときは、ホイールで拡大するか［点］［辺］［面］で種類を絞ります。［クリア］で自動に戻ります。</p>
+        <p>部品が組み合わさる場所では、マウスを少しずつ動かして「交点」「接触点」「接続点」のどれが選ばれているか確認します。</p>
+      </div>
+    </article>
+
+    <article id="perpendicular" aria-labelledby="title-perpendicular">
+      <div class="top"><h2 id="title-perpendicular">接触点から縦の辺までの垂直距離を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="examples">
+        <h3>縦の辺に直角に下ろした点を選ぶ</h3>
+        <p>［測長］を押します。すでに測長中なら［クリア］を押します。2枚の板が接する中央の点を選んでから、茶色の板の左側にある縦の辺にマウスを近づけます。始点から辺に垂直に下ろした点が「垂足」です。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/foot-hover.png" aria-label="茶色の板の縦の辺にマウスを合わせ、緑の印と「垂足」を確認する画面を拡大">
+              <img src="img/foot-hover.png" width="1200" height="800" alt="茶色の板の縦の辺にマウスを合わせ、緑の印と「垂足」を確認する画面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:26.875%;--ay:10.5%;--w:3.583%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:35.917%;--y:20%">1</span>
+              <span aria-hidden="true" class="aim" style="--ax:50%;--ay:52.5%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:55%;--y:45.25%">2</span>
+              <span aria-hidden="true" class="aim" style="--ax:34.875%;--ay:65.438%;--w:2.583%;--h:3.875%"></span><span aria-hidden="true" class="pin" style="--x:29.917%;--y:58.25%">3</span>
+            </a>
+            <figcaption><strong>クリックする前</strong>緑の「垂足」を確認</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/foot-distance.png" aria-label="中央の接触点から垂足までの距離46.0000 mmと垂足の座標を表示した画面を拡大">
+              <img src="img/foot-distance.png" width="1200" height="800" alt="中央の接触点から垂足までの距離46.0000 mmと垂足の座標を表示した画面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:26.875%;--ay:10.5%;--w:3.583%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:35.917%;--y:20%">1</span>
+              <span aria-hidden="true" class="aim" style="--ax:50%;--ay:52.5%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:55%;--y:45.25%">2</span>
+              <span aria-hidden="true" class="aim" style="--ax:34.875%;--ay:65.438%;--w:2.583%;--h:3.875%"></span><span aria-hidden="true" class="pin" style="--x:29.917%;--y:58.25%">3</span>
+            </a>
+            <figcaption><strong>測定結果</strong>46.0000 mm（原本）</figcaption>
+          </figure>
+        </div>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［等角］に戻す</li>
+          <li><b aria-hidden="true">2</b>中央の接触点を選ぶ</li>
+          <li><b aria-hidden="true">3</b>左の縦の辺で「垂足」を選ぶ</li>
+      </ol>
+      <p class="note">画面下に垂直距離と垂足の座標が表示されます。点から平面までの距離も同じ手順で測れます。辺や面を延長した先に垂足がある場合は「垂足（延長）」と表示されます。</p>
+    </article>
+
+    <article id="intersection" aria-labelledby="title-intersection">
+      <div class="top"><h2 id="title-intersection">図面の交点と、線を延長した先の仮想交点を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="examples">
+        <h3>同じ端点から2本の縦線までを比べる</h3>
+        <p>左の緑の線は赤い線と交わっています。交点までの距離を測り、［クリア］を押して同じ端点を選び直します。右の緑の線は途中で切れているので、その真下の赤い線にマウスを合わせます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/drawing-crossing.png" aria-label="赤い線の左端から、左の緑の線との交点まで約20 mmを示す図面を拡大">
+              <img src="img/drawing-crossing.png" width="1200" height="800" alt="赤い線の左端から、左の緑の線との交点まで約20 mmを示す図面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:47%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:56%;--y:20%">1</span>
+              <span aria-hidden="true" class="aim" style="--ax:21.167%;--ay:66.25%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:16.167%;--y:59%">2</span>
+              <span aria-hidden="true" class="aim" style="--ax:35.583%;--ay:66.25%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:40.583%;--y:59%">3</span>
+            </a>
+            <figcaption><strong>左の緑の線との交点</strong>約20 mm</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/drawing-extension.png" aria-label="赤い線の左端から、右の緑の線を下に延ばした仮想交点まで約60 mmを示す図面を拡大">
+              <img src="img/drawing-extension.png" width="1200" height="800" alt="赤い線の左端から、右の緑の線を下に延ばした仮想交点まで約60 mmを示す図面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:47%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:56%;--y:20%">1</span>
+              <span aria-hidden="true" class="aim" style="--ax:21.167%;--ay:66.25%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:16.167%;--y:59%">2</span>
+              <span aria-hidden="true" class="aim" style="--ax:64.417%;--ay:66.25%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:69.417%;--y:59%">3</span>
+            </a>
+            <figcaption><strong>右の緑の線との仮想交点</strong>約60 mm</figcaption>
+          </figure>
+        </div>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］を押し、自動のままにする</li>
+          <li><b aria-hidden="true">2</b>下の赤い線の左端を選ぶ</li>
+          <li><b aria-hidden="true">3</b>「交点」か「仮想交点」を選ぶ</li>
+      </ol>
+      <p class="note">この例の距離は、図面の線分から求めた近似値です。結果欄で「原本」と「近似」を区別できます。立体では、画面上だけで重なり、実際には交わらない線同士は交点になりません。</p>
+    </article>
+
     <article id="diameter" aria-labelledby="title-diameter">
       <div class="top"><h2 id="title-diameter">歯車の穴の直径と円周を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
@@ -314,8 +426,8 @@
           <li><b aria-hidden="true">2</b>円弧の途中をクリック</li>
           <li><b aria-hidden="true">3</b>弧長と中心角を確認</li>
       </ol>
-      <p class="note">選んだ円弧の長さが弧長です。次の辺を測る前に［選択クリア］を押します。</p>
-      <p class="caution">1.0.0.8では、DXFで0°から360°まで指定した円弧を円として扱います。1.0.0.7では点になる場合があるため、全周の作図には円を使ってください。</p>
+      <p class="note">円弧を選ぶと弧長と中心角を確認できます。辺に沿ってマウスを動かし、端点や中点から離れた位置で辺全体を選びます。周上の1点を選ぶ場合は辺から少し離すか［点］を指定します。</p>
+      <p class="caution">DXFで始角0°から終角360°まで指定した円弧は円として扱います。Parasolidでは原本から識別できた円・円弧の寸法を使います。三角形の面から測る値は近似です。</p>
     </article>
     <article id="ellipse" aria-labelledby="title-ellipse">
       <div class="top"><h2 id="title-ellipse">楕円の長径・短径と周長を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -457,7 +569,7 @@
           <li><b aria-hidden="true">2</b>基板の寸法と層数を確認</li>
           <li><b aria-hidden="true">3</b>表と裏を切り替える</li>
       </ol>
-      <p class="note">対応するガーバーとドリルをまとめて読み込みます。一般のZIPは対象外です。</p>
+      <p class="note">対応するガーバーとドリルをまとめて読み込みます。一般のZIPは対象外です。仕上がりの色を変えるには、上段の［仕上がり色］を押し、レジストかシルクの色見本にマウスを合わせます。開いたパレットで色を選んでください。［金色の端子］を外すと端子が銀色になります。</p>
     </article>
     <article id="layers" aria-labelledby="title-layers">
       <div class="top"><h2 id="title-layers">配線と穴を層ごとに重ねて見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -494,6 +606,44 @@
         </div>
       </div>
     </article>
+    <article id="board-stack" aria-labelledby="title-board-stack">
+      <div class="top"><h2 id="title-board-stack">基板の層を離して配線の重なりを見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/board-stack.png" aria-label="銅箔4層を含む案内基板の12層を疑似3Dで表示し、層間隔を50％にした画面を拡大">
+          <img src="img/board-stack.png" width="1200" height="800" alt="銅箔4層を含む案内基板の12層を疑似3Dで表示し、層間隔を50％にした画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:83%;--ay:23.25%;--w:6%;--h:2.75%"></span><span aria-hidden="true" class="pin" style="--x:77.25%;--y:22.375%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:90.542%;--ay:26.188%;--w:12.917%;--h:3.125%"></span><span aria-hidden="true" class="pin" style="--x:91%;--y:20.375%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:10.708%;--ay:10.5%;--w:3.75%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:13.417%;--y:16.625%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>右の［疑似3D］をオン</li>
+          <li><b aria-hidden="true">2</b>［層間隔］で隙間を調整</li>
+          <li><b aria-hidden="true">3</b>［回転］で左ドラッグ</li>
+      </ol>
+      <p class="note">右の一覧が閉じているときは画面下の［製造層］で開きます。［疑似3D］をオフにすると平面の視点に戻ります。</p>
+      <div class="examples">
+        <h3>見たい配線が隠れているとき</h3>
+        <p>最初の層間隔は50％です。間隔を広げてから角度を変えてみます。右のチェックで必要な層に絞り、50％透過で重ねて見ることもできます。層名を押すとその層が強調されます。非表示の層も、名前にマウスを合わせている間だけ位置を確認できます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/board-spacing.png" aria-label="案内基板の層間隔を80％に広げた画面を拡大">
+              <img src="img/board-spacing.png" width="1200" height="800" alt="案内基板の層間隔を80％に広げた画面" loading="lazy">
+            </a>
+            <figcaption><strong>層間隔を80％に広げる</strong>紫と青緑の内層が上下に離れます</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/board-rotate.png" aria-label="案内基板を層間隔80％のまま回転した画面を拡大">
+              <img src="img/board-rotate.png" width="1200" height="800" alt="案内基板を層間隔80％のまま回転した画面" loading="lazy">
+            </a>
+            <figcaption><strong>左ドラッグで回転する</strong>表面の配線と内層の位置を見比べます</figcaption>
+          </figure>
+        </div>
+        <h3>実際の板厚と表示の違い</h3>
+        <p class="explanation">間隔は見やすくするための表示です。穴と外形は中央に重なり、測長と保存には平面の座標を使います。実際の板厚、めっき厚、電気的なつながりは判定できません。</p>
+      </div>
+    </article>
+
     <article id="drill" aria-labelledby="title-drill">
       <div class="top"><h2 id="title-drill">取付穴の直径を確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
@@ -538,9 +688,9 @@
             <figcaption><strong>3　DXFを開く</strong>右の一覧で全12層を確認</figcaption>
           </figure>
         </div>
-        <p class="explanation">画面で隠した層も含め、全層の図形をmm単位でDXFに保存します。製造データの受け渡しには元のZIPを使ってください。</p>
+        <p class="explanation">非表示の層も含めた全層を、平面の原寸でDXFに保存します。座標の単位はmmです。表裏の切り替えや疑似3Dの間隔は保存しません。製造用に渡すときは元のZIPを使ってください。</p>
       </div>
-      <p class="caution">1.0.0.8では別のファイルを開くと保存画面が閉じます。［変換して保存］を開き直し、形式を選んでください。<strong>1.0.0.7をお使いの場合</strong>は、拡張子と中身の不一致を防ぐため、先に保存画面を閉じてください。</p>
+      <p class="caution">ZIPに含まれる製造用の工具表や加工指示はDXFには残りません。</p>
     </article>
     <article id="save-menu" aria-labelledby="title-save-menu">
       <div class="top"><h2 id="title-save-menu">STEPを別の形式で保存する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -557,9 +707,50 @@
           <li><b aria-hidden="true">2</b>出力する形式を選択</li>
           <li><b aria-hidden="true">3</b>新しいファイル名を指定</li>
       </ol>
-      <p class="note">部品の移動、分解、非表示、断面は画面だけに反映されます。</p>
-      <p class="caution">1.0.0.8では別のファイルを開くと保存画面が閉じます。［変換して保存］を開き直し、形式を選んでください。<strong>1.0.0.7をお使いの場合</strong>は、拡張子と中身の不一致を防ぐため、先に保存画面を閉じてください。</p>
+      <p class="note">部品の移動・分解・非表示・断面は画面だけに反映されます。別のファイルを開くと保存画面が閉じるので、［変換して保存］を開き直してください。</p>
+      <p class="caution">OBJで色を渡すときは一緒に作られたMTLも同じフォルダーに置きます。PLYは、線に色がなくても、すべての面に色があれば面色と透明度を保存できます。</p>
     </article>
+    <article id="u3d" aria-labelledby="title-u3d">
+      <div class="top"><h2 id="title-u3d">U3Dの組立を開いて天板の幅を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/u3d-stage.png" aria-label="青緑の支持台とオレンジ色の天板のあるリニアステージをU3Dから読み込んだ画面を拡大">
+          <img src="img/u3d-stage.png" width="1200" height="800" alt="青緑の支持台とオレンジ色の天板のあるリニアステージをU3Dから読み込んだ画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:2.042%;--ay:10.438%;--w:3.583%;--h:4.875%"></span><span aria-hidden="true" class="pin" style="--x:7%;--y:18.5%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:30.667%;--ay:10.438%;--w:3.667%;--h:4.875%"></span><span aria-hidden="true" class="pin" style="--x:35.667%;--y:18.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:54.542%;--ay:10.438%;--w:3.583%;--h:4.875%"></span><span aria-hidden="true" class="pin" style="--x:59.583%;--y:18.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［開く］でU3Dを選ぶ</li>
+          <li><b aria-hidden="true">2</b>［上面］で真上から見る</li>
+          <li><b aria-hidden="true">3</b>［測長］で［点］を選ぶ</li>
+      </ol>
+      <p class="note">この例のリニアステージは23部品の組立です。画面下の「三角形 7120」は立体を表す三角形の数、「原色 23/23」は全23部品の色を取得できたことを示します。</p>
+      <div class="examples">
+        <h3>オレンジ色の天板を測る</h3>
+        <p>手前の左の角を選び、次に右の角にマウスを合わせます。右の角は、左の角から右側の辺に垂直に下ろした点でもあります。「垂足」を確認してクリックします。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/u3d-top.png" aria-label="天板を真上から見て、手前の左端から右側の垂足まで約60 mmを測った画面を拡大">
+              <img src="img/u3d-top.png" width="1200" height="800" alt="天板を真上から見て、手前の左端から右側の垂足まで約60 mmを測った画面" loading="lazy">
+            </a>
+            <figcaption><strong>上面で2点を選ぶ</strong>端点から垂足まで約60 mm</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/u3d-angle.png" aria-label="等角表示で天板の長辺に沿って約60 mmの寸法を示した画面を拡大">
+              <img src="img/u3d-angle.png" width="1200" height="800" alt="等角表示で天板の長辺に沿って約60 mmの寸法を示した画面" loading="lazy">
+            </a>
+            <figcaption><strong>［等角］に戻す</strong>選んだ位置と測定値が残ります</figcaption>
+          </figure>
+        </div>
+        <p>この例では「端点 → 垂足」と表示され、垂直距離は約60 mmです。三角形を使って測るため、画面下には「近似」と表示されます。</p>
+        <h3>立体を別の形式で渡す</h3>
+        <p class="explanation">単独のU3Dと、対応する単一の立体シーンを埋め込んだPDFを開けます。PDFが平面で表示された場合は、埋め込まれた立体の測長や変換はできません。</p>
+        <p>単位が分かるときはSTL・OBJ・PLYのほか、GLB・PRC・3D PDFにも保存できます。長さの単位が不明なときは、座標の数値を保つSTL・OBJ・PLYを選び、単位を相手に別途伝えてください。</p>
+        <p>Parasolidの対応する立体も表示用のメッシュに変換できます。精密な面や設計履歴は保存されません。3D PDFへ保存する形式はPRCです。</p>
+      </div>
+    </article>
+
     <article id="drawing-save" aria-labelledby="title-drawing-save">
       <div class="top"><h2 id="title-drawing-save">DXFをDWGの平面図に変換する</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
@@ -575,8 +766,8 @@
           <li><b aria-hidden="true">2</b>DWG（平面図）を選ぶ</li>
           <li><b aria-hidden="true">3</b>別名で保存</li>
       </ol>
-      <p class="note">線と文字に加え、判別できた円・円弧・楕円・楕円弧を保存します。その他の曲線は折れ線になります。ブロック構造や寸法の関連付けは残りません。</p>
-      <p class="caution">1.0.0.8では別のファイルを開くと保存画面が閉じます。［変換して保存］を開き直し、形式を選んでください。<strong>1.0.0.7をお使いの場合</strong>は、拡張子と中身の不一致を防ぐため、先に保存画面を閉じてください。</p>
+      <p class="note">線と文字のほか、識別できた円・円弧・楕円・楕円弧や制御点形式のスプライン、同一レイヤーの単純な直線寸法・平行寸法を保存できます。元のブロック構造や寸法の自動更新は引き継ぎません。</p>
+      <p class="caution">平面図に含まれる文字や寸法は、書体や作図方法によって表示が変わることがあります。変換したファイルを開き直し、必要な寸法と単位を確認してください。</p>
     </article>
     <article id="register" aria-labelledby="title-register">
       <div class="top"><h2 id="title-register">ファイルを開く候補から外す</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -621,7 +812,7 @@
   </div>
 </main>
 <footer><div class="wrap">
-  <span>CADLens 1.0.0.8 操作ガイド。掲載画像は1.0.0.7の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
+  <span>CADLens 1.0.0.9 操作ガイド。画像は1.0.0.9と1.0.0.7の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
   <a class="out" href="https://github.com/nPYO/CADLens-Release/blob/main/%E5%AF%BE%E5%BF%9C%E5%BD%A2%E5%BC%8F.md">配布版の対応形式 ↗</a>
 </div></footer>
 <dialog aria-label="画面の拡大表示">
