@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#112d3d">
-<title>CADLens 1.0.0.9 操作ガイド</title>
-<meta name="description" content="CADLensで部品の端から交点までを測る方法や、ガーバーの製造層を疑似3Dで見る手順を実画面で紹介。回転・分解、断面、円や楕円の測定、U3D・Parasolidの読み込み、図面の変換も確認できます。">
+<title>CADLens 1.0.0.10 操作ガイド</title>
+<meta name="description" content="CADLensでParasolidの穴径を測り、STEPに保存する手順を実画面で紹介。組立の分解や断面、交点や垂足への吸着、図面や基板の測定、ファイル形式ごとの変換条件も確認できます。">
 <link rel="stylesheet" href="guide.css?v=20261225d">
 <script src="guide.js?v=20261225d" defer></script>
 </head>
@@ -44,6 +44,7 @@
       <a href="#board-stack"><span class="tile" style="--tx:38.75%;--ty:48.25%;--factor:1.6"><img src="img/board-stack.png" alt="" loading="lazy"></span>基板の疑似3D</a>
       <a href="#drill"><span class="tile" style="--tx:29.833%;--ty:34.375%;--factor:2.21"><img src="img/drill.png" alt="" loading="lazy"></span>基板の穴径</a>
       <a href="#board-export"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/board-reopen.png" alt="" loading="lazy"></span>基板をDXFに変換</a>
+      <a href="#parasolid"><span class="tile" style="--tx:45%;--ty:51%;--factor:1.5"><img src="img/xt-hole.png" alt="" loading="lazy"></span>Parasolidの測定と保存</a>
       <a href="#save-menu"><span class="tile" style="--tx:45.75%;--ty:50%;--factor:2.2"><img src="img/save-menu.png" alt="" loading="lazy"></span>3Dの変換と保存</a>
       <a href="#u3d"><span class="tile" style="--tx:50.25%;--ty:47.75%;--factor:1.64"><img src="img/u3d-stage.png" alt="" loading="lazy"></span>U3Dと3D PDF</a>
       <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
@@ -427,7 +428,7 @@
           <li><b aria-hidden="true">3</b>弧長と中心角を確認</li>
       </ol>
       <p class="note">円弧を選ぶと弧長と中心角を確認できます。辺に沿ってマウスを動かし、端点や中点から離れた位置で辺全体を選びます。周上の1点を選ぶ場合は辺から少し離すか［点］を指定します。</p>
-      <p class="caution">DXFで始角0°から終角360°まで指定した円弧は円として扱います。Parasolidでは原本から識別できた円・円弧の寸法を使います。三角形の面から測る値は近似です。</p>
+      <p class="caution">DXFで始角0°から終角360°まで指定した円弧は円として扱います。<a href="#parasolid">Parasolidの原本を確認</a>できると、円・円弧に加え、対応する面や辺も原本から測れます。表示用の三角形から測る値は近似です。</p>
     </article>
     <article id="ellipse" aria-labelledby="title-ellipse">
       <div class="top"><h2 id="title-ellipse">楕円の長径・短径と周長を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -692,6 +693,40 @@
       </div>
       <p class="caution">ZIPに含まれる製造用の工具表や加工指示はDXFには残りません。</p>
     </article>
+    <article id="parasolid" aria-labelledby="title-parasolid">
+      <div class="top"><h2 id="title-parasolid">Parasolidの穴径を測り、STEPで渡す</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="examples">
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/xt-hole.png" aria-label="ブッシュ内径9 mmの原本測定結果を拡大">
+              <img src="img/xt-hole.png" width="1200" height="800" alt="ブッシュ内径9 mmの原本測定結果" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:54.5%;--ay:10.5%;--w:3.667%;--h:5%"></span>
+              <span aria-hidden="true" class="aim" style="--ax:50%;--ay:32.625%;--w:14.5%;--h:13.5%"></span>
+            </a>
+            <figcaption><strong>1　穴の内側を選択</strong>［測長］を押し、直径9 mmを確認</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/xt-save.png" aria-label="ParasolidからSTEP・IGES・BREPを選べる保存画面を拡大">
+              <img src="img/xt-save.png" width="1200" height="800" alt="ParasolidからSTEP・IGES・BREPを選べる保存画面" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:37.75%;--ay:55.75%;--w:10%;--h:8.375%"></span>
+              <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:70.5%;--w:11.083%;--h:5.375%"></span>
+            </a>
+            <figcaption><strong>2　［変換して保存］</strong>［ファイル］から開き、STEPを選択</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/xt-read.png" aria-label="STEPで開き直したブッシュの原本寸法を拡大">
+              <img src="img/xt-read.png" width="1200" height="800" alt="STEPで開き直したブッシュの原本寸法" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:50%;--ay:42.5%;--w:11.25%;--h:5%"></span>
+              <span aria-hidden="true" class="aim" style="--ax:9.417%;--ay:93.125%;--w:18.333%;--h:3.75%"></span>
+            </a>
+            <figcaption><strong>3　STEPを開く</strong>別名で保存した立体の内径を再確認</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">開いたあとも原本の確認が続きます。［読込上の注意］で状況を確認できます。測長の結果欄で「原本」は元の形状から求めた値、「近似」は表示形状から求めた値です。確認中に選んだ面は、確認後に選び直してください。</p>
+      </div>
+      <p class="caution">STEP・IGES・BREPを選べるのは、すべての立体の面や境界、配置を確認できた場合です。SLDASMでは、参照部品を組立と同じフォルダーか、その下の元の相対位置に揃えます。［読込上の注意］の先頭で、参照部品を含めた確認結果をご覧ください。IGESでは復元した組立の階層を引き継ぎません。読み直すと面の集まりになることがあります。</p>
+      <p class="note">例に使用した<a href="https://github.com/oEnzoRibas/Technical-Drawing/blob/b6013bc1647d492298823b51327637110f9dd85e/III/Assingments/AV/AV2/AV_2_PART2_Bucha_Guia_de_Fixacao_ENZO_RIBAS.x_t">ブッシュの原本</a>　© 2025 Enzo Ribas　<a href="bushing-license.txt">MIT License</a></p>
+    </article>
     <article id="save-menu" aria-labelledby="title-save-menu">
       <div class="top"><h2 id="title-save-menu">STEPを別の形式で保存する</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
@@ -747,7 +782,7 @@
         <h3>立体を別の形式で渡す</h3>
         <p class="explanation">単独のU3Dと、対応する単一の立体シーンを埋め込んだPDFを開けます。PDFが平面で表示された場合は、埋め込まれた立体の測長や変換はできません。</p>
         <p>単位が分かるときはSTL・OBJ・PLYのほか、GLB・PRC・3D PDFにも保存できます。長さの単位が不明なときは、座標の数値を保つSTL・OBJ・PLYを選び、単位を相手に別途伝えてください。</p>
-        <p>Parasolidの対応する立体も表示用のメッシュに変換できます。精密な面や設計履歴は保存されません。3D PDFへ保存する形式はPRCです。</p>
+        <p><a href="#parasolid">Parasolidの変換</a>では、原本を確認した立体をSTEP・IGES・BREPに保存できます。表示用のメッシュに変換すると精密な曲面は残りません。設計履歴は引き継ぎません。3D PDFへ保存する形式はPRCです。</p>
       </div>
     </article>
 
@@ -812,7 +847,7 @@
   </div>
 </main>
 <footer><div class="wrap">
-  <span>CADLens 1.0.0.9 操作ガイド。画像は1.0.0.9と1.0.0.7の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
+  <span>CADLens 1.0.0.10 操作ガイド。画像は1.0.0.10、1.0.0.9、1.0.0.7の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
   <a class="out" href="https://github.com/nPYO/CADLens-Release/blob/main/%E5%AF%BE%E5%BF%9C%E5%BD%A2%E5%BC%8F.md">配布版の対応形式 ↗</a>
 </div></footer>
 <dialog aria-label="画面の拡大表示">
