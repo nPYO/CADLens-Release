@@ -4,10 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#112d3d">
-<title>CADLens 1.0.0.10 操作ガイド</title>
-<meta name="description" content="CADLensでParasolidの穴径を測り、STEPに保存する手順を実画面で紹介。組立の分解や断面、交点や垂足への吸着、図面や基板の測定、ファイル形式ごとの変換条件も確認できます。">
+<title>CADLens 1.0.0.11 操作ガイド｜3D CAD・ガーバービューア（Gerber Viewer）</title>
+<meta name="description" content="Windows用の日本語CADビューア CADLens。ガーバーZIP（RS-274X）とExcellonドリルの基板表示、STEP・Parasolidの穴の深さと質量特性、注釈、3MFやDXF・DWGへの変換、オフラインHTMLの手順を実画面で紹介します。メッシュ、ソリッドなど137語の図解用語集も収録。">
+<link rel="canonical" href="https://npyo.github.io/CADLens-Release/">
 <link rel="stylesheet" href="guide.css?v=20261225d">
 <script src="guide.js?v=20261225d" defer></script>
+<style>
+header .try-link{margin-left:auto;flex:none;color:#112d3d;background:#7be1cd;font-weight:700;font-size:14px;line-height:1.45;border-radius:7px;padding:8px 14px}
+header .try-link:hover{background:#baf6eb}
+header .try-link+.out{margin-left:8px;flex:none}
+#demo .top{flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
+.demo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px 17px}
+.demo-actions a{display:inline-flex;align-items:center;min-height:38px}
+.demo-actions .try-main{color:#fff;background:#116960;font-size:14px;border-radius:7px;padding:8px 14px;font-weight:700}
+.demo-actions .try-main:hover{background:#07544c}
+#demo iframe{display:block;width:100%;height:clamp(410px,61vh,660px);border:1px solid #c0d0d8;border-radius:9px;background:#fff;margin:12px 0}
+#demo .demo-tip{color:#354b58;font-size:14px;line-height:1.65}
+@media(max-width:620px){header .try-link{font-size:12px;padding:7px 9px}header .try-link+.out{margin-left:0}#demo iframe{height:clamp(410px,57svh,565px)}.demo-actions .try-main{font-size:13px;padding:6px 10px}.demo-actions .jump{font-size:13px}}
+@media(max-width:435px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}}
+@media(max-width:345px){header .try-link{padding-inline:5px}header .wrap{gap:5px}.demo-actions{gap:6px 12px}}
+@media print{header .try-link,#demo iframe,.demo-actions{display:none}}
+
+header .gloss-link{font-size:14px;line-height:1.45;border:1px solid #77c6c1;color:#e7fffa;flex:none;padding:7px 13px;border-radius:7px;font-weight:700}
+header .gloss-link:hover{background:#174656}
+header .gloss-link+.out{margin-left:6px;flex:none}
+.gloss-read{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:baseline;justify-content:center;margin:18px 0 0;padding-block:11px;border-top:1px solid #ccdddf;font-size:14px}
+.gloss-read span{font-size:12px;letter-spacing:.05em;font-weight:bold;color:#536c79}
+@media(max-width:640px){header .gloss-link{padding:6px 8px;font-size:12px}header .gloss-link+.out{margin-left:0}.gloss-read{justify-content:flex-start}}
+@media(max-width:550px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}}
+@media(max-width:417px){header .gloss-link+.out{display:none}header .gloss-link{padding-inline:5px}}
+@media print{.gloss-read,.gloss-link{display:none}}
+
+#register .open-how,#register .alias-map dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:12px 0 20px}
+#register .open-how section,#register .alias-map dl div{background:#f1f6f9;color:#183848;padding:14px 16px;border-radius:8px}
+#register .open-how h4{font-size:16px;margin:0 0 4px;color:#065e58}
+#register .open-how p{margin:0}
+#register .assoc-use a{color:#075b68;text-decoration:underline;text-underline-offset:3px}
+#register .alias-map dt{font-size:14px;font-weight:700}
+#register .alias-map dd{margin:3px 0 0;line-height:1.65}
+#register code{font:600 14px/1.4 Consolas,monospace;white-space:nowrap;color:#145866}
+@media(max-width:760px){#register .open-how,#register .alias-map dl{grid-template-columns:1fr}}
+@media print{#register .open-how section,#register .alias-map dl div{break-inside:avoid}}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -15,6 +53,8 @@
     <svg aria-hidden="true" viewBox="0 0 38 42" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M19 2 35 11 19 20 3 11Z" fill="#7be1cd" stroke="#7be1cd"/><path d="M3 11V30L19 40V20L3 11Z" fill="#1b6c72" stroke="#7be1cd"/><path d="M19 40 35 30V11L19 20Z" stroke="#7be1cd"/><circle cx="27" cy="25" r="4" fill="#ffb580"/></svg>CADLens
   </a>
   <h1>操作ガイド</h1>
+  <a class="try-link" href="#demo">3Dを試す</a>
+  <a class="gloss-link" href="glossary.html">図解用語集</a>
   <a class="out" href="https://github.com/nPYO/CADLens-Release/releases/latest">配布ページ ↗</a>
 </div></header>
 <main class="wrap">
@@ -22,33 +62,56 @@
     <p class="kicker">操作を選ぶ</p>
     <nav id="index" aria-label="操作の目次">
       <a href="#open"><span class="tile" style="--tx:49.667%;--ty:51%;--factor:1.29"><img src="img/open.png" alt="" loading="lazy"></span>ファイルを開く</a>
+      <a href="#demo"><span class="tile" style="--tx:50%;--ty:55%;--factor:1.65"><img src="img/roller.png" alt="" loading="lazy"></span>3D HTMLを動かす</a>
       <a href="#spin"><span class="tile" style="--tx:45.333%;--ty:54.375%;--factor:1.7"><img src="img/spin.png" alt="" loading="lazy"></span>回転と移動</a>
       <a href="#rotation"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/rotate-top.png" alt="" loading="lazy"></span>縦と横の回転範囲</a>
       <a href="#zoom"><span class="tile" style="--tx:50.25%;--ty:47.125%;--factor:2.4"><img src="img/zoom.png" alt="" loading="lazy"></span>拡大と全体表示</a>
       <a href="#light"><span class="tile" style="--tx:40.667%;--ty:46.25%;--factor:3.5"><img src="img/light.png" alt="" loading="lazy"></span>照明の切り替え</a>
+      <a href="#part-tree"><span class="tile" style="--tx:89%;--ty:33%;--factor:2.1"><img src="img/part-tree.png" alt="" loading="lazy"></span>部品ツリーと別ウィンドウ</a>
       <a href="#ghost"><span class="tile" style="--tx:47.917%;--ty:58.125%;--factor:2.7"><img src="img/ghost.png" alt="" loading="lazy"></span>部品の表示と非表示</a>
       <a href="#explode100"><span class="tile" style="--tx:48.417%;--ty:52.375%;--factor:1.4"><img src="img/explode100.png" alt="" loading="lazy"></span>分解と復元</a>
+      <a href="#pick"><span class="tile" style="--tx:44%;--ty:29%;--factor:2.55"><img src="img/pick.png" alt="" loading="lazy"></span>測長の始め方</a>
       <a href="#measure"><span class="tile" style="--tx:50.833%;--ty:71.625%;--factor:1.4"><img src="img/measure.png" alt="" loading="lazy"></span>距離の測定</a>
+      <a href="#sides"><span class="tile" style="--tx:52%;--ty:45%;--factor:1.52"><img src="img/sides.png" alt="" loading="lazy"></span>辺の長さと角度</a>
+      <a href="#faces"><span class="tile" style="--tx:50%;--ty:44%;--factor:1.5"><img src="img/faces.png" alt="" loading="lazy"></span>面積と板厚</a>
       <a href="#snap"><span class="tile" style="--tx:58.75%;--ty:52%;--factor:2.6"><img src="img/contact-near.png" alt="" loading="lazy"></span>接触点までの距離</a>
       <a href="#perpendicular"><span class="tile" style="--tx:42.5%;--ty:53.125%;--factor:1.65"><img src="img/foot-hover.png" alt="" loading="lazy"></span>点から辺へ垂直に</a>
+      <a href="#foot"><span class="tile" style="--tx:85%;--ty:61%;--factor:1.8"><img src="img/foot.png" alt="" loading="lazy"></span>垂足と延長</a>
       <a href="#intersection"><span class="tile" style="--tx:42.5%;--ty:60.625%;--factor:1.45"><img src="img/drawing-crossing.png" alt="" loading="lazy"></span>交点と仮想交点</a>
+      <a href="#junction"><span class="tile" style="--tx:23%;--ty:50%;--factor:2.35"><img src="img/junction.png" alt="" loading="lazy"></span>円の交点と接触点</a>
       <a href="#diameter"><span class="tile" style="--tx:63.667%;--ty:39%;--factor:2.15"><img src="img/diameter.png" alt="" loading="lazy"></span>円の直径と円周</a>
+      <a href="#depth"><span class="tile" style="--tx:67%;--ty:47%;--factor:1.8"><img src="img/depth.png" alt="" loading="lazy"></span>穴の深さ</a>
+      <a href="#hole-shape"><span class="tile" style="--tx:55%;--ty:58%;--factor:1.9"><img src="img/hole-shape.png" alt="" loading="lazy"></span>穴の種類と読み方</a>
+      <a href="#density"><span class="tile" style="--tx:50%;--ty:43%;--factor:1.45"><img src="img/density.png" alt="" loading="lazy"></span>密度と質量の計算</a>
+      <a href="#mass"><span class="tile" style="--tx:48%;--ty:51%;--factor:1.25"><img src="img/mass.png" alt="" loading="lazy"></span>体積と質量特性</a>
+      <a href="#gaps"><span class="tile" style="--tx:49%;--ty:33%;--factor:2.25"><img src="img/gaps.png" alt="" loading="lazy"></span>穴間隔とすき間</a>
+      <a href="#mesh-measure"><span class="tile" style="--tx:44%;--ty:29%;--factor:2.1"><img src="img/mesh-measure.png" alt="" loading="lazy"></span>原本・近似・単位</a>
+      <a href="#markup"><span class="tile" style="--tx:65%;--ty:49%;--factor:1.6"><img src="img/markup.png" alt="" loading="lazy"></span>マークアップと注釈</a>
+      <a href="#markup-revise"><span class="tile" style="--tx:55%;--ty:37%;--factor:1.6"><img src="img/markup-revise.png" alt="" loading="lazy"></span>注釈の変更と削除</a>
       <a href="#arc"><span class="tile" style="--tx:50%;--ty:30.25%;--factor:2.15"><img src="img/arc.png" alt="" loading="lazy"></span>円弧の長さ</a>
       <a href="#ellipse"><span class="tile" style="--tx:77.167%;--ty:28.5%;--factor:2.09"><img src="img/ellipse.png" alt="" loading="lazy"></span>楕円の測定</a>
+      <a href="#curves"><span class="tile" style="--tx:50%;--ty:27%;--factor:2.2"><img src="img/curves.png" alt="" loading="lazy"></span>円と楕円の読み方</a>
       <a href="#cut-y"><span class="tile" style="--tx:56.667%;--ty:48.625%;--factor:1.8"><img src="img/cut-y.png" alt="" loading="lazy"></span>断面を見る</a>
       <a href="#cut-planes"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/plane-xz.png" alt="" loading="lazy"></span>断面の比較と反転</a>
       <a href="#move"><span class="tile" style="--tx:63.333%;--ty:45.125%;--factor:1.7"><img src="img/move.png" alt="" loading="lazy"></span>部品を動かす</a>
       <a href="#drawing"><span class="tile" style="--tx:37.333%;--ty:59.75%;--factor:2"><img src="img/drawing.png" alt="" loading="lazy"></span>2D図面</a>
+      <a href="#markup-pages"><span class="tile" style="--tx:49%;--ty:40%;--factor:1.5"><img src="img/markup-pages.png" alt="" loading="lazy"></span>PDFにページ別の注釈</a>
+      <a href="#esp32"><span class="tile" style="--tx:56%;--ty:44%;--factor:1.45"><img src="img/esp32.png" alt="" loading="lazy"></span>ESP32のガーバーZIP</a>
+      <a href="#esp32-stack"><span class="tile" style="--tx:44%;--ty:52%;--factor:1.3"><img src="img/esp32-stack.png" alt="" loading="lazy"></span>ESP32の層と配線</a>
+      <a href="#board-unit"><span class="tile" style="--tx:42%;--ty:72%;--factor:1.7"><img src="img/board-unit.png" alt="" loading="lazy"></span>基板の測定単位</a>
       <a href="#gerber"><span class="tile" style="--tx:50.833%;--ty:49%;--factor:1.37"><img src="img/gerber.png" alt="" loading="lazy"></span>ガーバーZIP</a>
       <a href="#layers"><span class="tile" style="--tx:40.167%;--ty:49.125%;--factor:1.65"><img src="img/layers.png" alt="" loading="lazy"></span>製造層の切替</a>
       <a href="#board-stack"><span class="tile" style="--tx:38.75%;--ty:48.25%;--factor:1.6"><img src="img/board-stack.png" alt="" loading="lazy"></span>基板の疑似3D</a>
       <a href="#drill"><span class="tile" style="--tx:29.833%;--ty:34.375%;--factor:2.21"><img src="img/drill.png" alt="" loading="lazy"></span>基板の穴径</a>
       <a href="#board-export"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/board-reopen.png" alt="" loading="lazy"></span>基板をDXFに変換</a>
       <a href="#parasolid"><span class="tile" style="--tx:45%;--ty:51%;--factor:1.5"><img src="img/xt-hole.png" alt="" loading="lazy"></span>Parasolidの測定と保存</a>
-      <a href="#save-menu"><span class="tile" style="--tx:45.75%;--ty:50%;--factor:2.2"><img src="img/save-menu.png" alt="" loading="lazy"></span>3Dの変換と保存</a>
+      <a href="#save-exact"><span class="tile" style="--tx:52%;--ty:48%;--factor:1.75"><img src="img/save-exact.png" alt="" loading="lazy"></span>精密形状とメッシュ</a>
+      <a href="#save-menu"><span class="tile" style="--tx:50%;--ty:48%;--factor:1.75"><img src="img/save-menu.png" alt="" loading="lazy"></span>形状の変換と保存</a>
+      <a href="#offline-save"><span class="tile" style="--tx:50%;--ty:55%;--factor:1.75"><img src="img/offline-save.png" alt="" loading="lazy"></span>HTMLの作り方</a>
+      <a href="#offline"><span class="tile" style="--tx:47%;--ty:48%;--factor:1.25"><img src="img/offline.png" alt="" loading="lazy"></span>オフラインHTML</a>
       <a href="#u3d"><span class="tile" style="--tx:50.25%;--ty:47.75%;--factor:1.64"><img src="img/u3d-stage.png" alt="" loading="lazy"></span>U3Dと3D PDF</a>
       <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
-      <a href="#register"><span class="tile" style="--tx:50%;--ty:52.125%;--factor:1.9"><img src="img/register.png" alt="" loading="lazy"></span>関連付けの解除</a>
+      <a href="#register"><span class="tile" style="--tx:40%;--ty:15%;--factor:1.85"><img src="img/register.png" alt="" loading="lazy"></span>拡張子の関連付け</a>
       <a href="#help"><span class="tile" style="--tx:10.667%;--ty:2.375%;--factor:3.7"><img src="img/help.png" alt="" loading="lazy"></span>ヘルプとライセンス</a>
     </nav>
   </aside>
@@ -67,7 +130,49 @@
           <li><b aria-hidden="true">2</b>ファイル名を確認</li>
       </ol>
       <p class="note">ファイルを画面にドラッグしても開けます。</p>
-      <p class="pathway"><a class="jump" href="#rotation">上面と底面を見る<span aria-hidden="true"> →</span></a><a class="jump" href="#cut-planes">断面を比べる<span aria-hidden="true"> →</span></a><a class="jump" href="#gerber">基板のZIPを開く<span aria-hidden="true"> →</span></a></p>
+      <p class="pathway"><a class="jump" href="#demo">3Dを試す →</a><a class="jump" href="#depth">穴の深さ<span aria-hidden="true"> →</span></a><a class="jump" href="#markup">注釈を付ける<span aria-hidden="true"> →</span></a><a class="jump" href="#rotation">上面と底面を見る<span aria-hidden="true"> →</span></a><a class="jump" href="#cut-planes">断面を比べる<span aria-hidden="true"> →</span></a><a class="jump" href="#gerber">ガーバーZIPを開く<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#shape">メッシュ・サーフェス・ソリッドを図で見る →</a></p>
+    </article>
+    <article id="demo" aria-labelledby="title-demo">
+      <div class="top">
+        <h2 id="title-demo">3D HTMLを動かす</h2>
+        <div class="demo-actions">
+          <a class="try-main" href="demo/CADLens-Roller.html" target="_blank" rel="noopener">大きく開く ↗</a>
+          <a class="jump" href="demo/CADLens-Roller.html" download="CADLens-Roller.html">HTMLを保存（1.3 MB）</a>
+        </div>
+      </div>
+      <p class="demo-tip">下のローラーをドラッグして回転させてください。スマートフォンでは指1本で動かせます。</p>
+      <iframe title="CADLensで出力した卓上ローラーの3D HTML。ドラッグで回転、スライダーで分解" src="demo/CADLens-Roller.html" loading="lazy" allowfullscreen></iframe>
+      <ol>
+          <li><b aria-hidden="true">1</b>ドラッグで裏側を確認</li>
+          <li><b aria-hidden="true">2</b>スライダーで部品を分解</li>
+          <li><b aria-hidden="true">3</b>［ゴムリング］を外してみる</li>
+      </ol>
+      <p class="note">部品一覧で［ゴムリング］のチェックを外すと、ゴムと赤い注釈が一緒に消えます。鉛筆ボタンは注釈だけを切り替えます。分解量を0％にすると元の配置に戻ります。</p>
+      <div class="examples">
+        <h3>このサンプルの作り方</h3>
+        <p>公開用に用意した卓上ローラーの3MFを開き、外周のゴムリングに文字を付け、HTMLで保存しました。下の2枚はCADLensで操作した画面です。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/roller.png" aria-label="画像を拡大　28部品のローラーを開く">
+              <img src="img/roller.png" width="1200" height="800" alt="28部品のローラーを開く。部品名と7色を付けた3MFです。表示用の形状は30,224個の三角形で構成されています。" loading="lazy">
+
+            </a>
+            <figcaption><strong>28部品のローラーを開く</strong>部品名と7色を付けた3MFです。表示用の形状は30,224個の三角形で構成されています。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/roller-save.png" aria-label="画像を拡大　［HTML（オフライン閲覧）］を選ぶ">
+              <img src="img/roller-save.png" width="1200" height="800" alt="［HTML（オフライン閲覧）］を選ぶ。形状と一緒に部品の名前と保存済みの注釈も書き出されます。渡す前に内容を確認しましょう。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:57.583%;--ay:61.625%;--w:16.167%;--h:3.125%"></span>
+            </a>
+            <figcaption><strong>［HTML（オフライン閲覧）］を選ぶ</strong>形状と一緒に部品の名前と保存済みの注釈も書き出されます。渡す前に内容を確認しましょう。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">保存したHTMLは、通信を切った状態でも対応ブラウザーで開けます。モデルの精密測定や書き換えはできません。</p>
+      </div>
+      <p class="caution">立体の表示にはWebGL 2が必要です。スマートフォンで画面が小さいときは［大きく開く］をお試しください。</p>
+      <p class="pathway"><a class="jump" href="#offline-save">HTMLを作る →</a><a class="jump" href="#offline">閲覧画面の使い方 →</a><a class="jump" href="#markup">注釈を付ける →</a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#notes">注釈とオフライン共有を図で見る →</a></p>
     </article>
     <article id="spin" aria-labelledby="title-spin">
       <div class="top"><h2 id="title-spin">見たい向きに回して位置を調整する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -86,6 +191,7 @@
       </ol>
       <p class="note">通常は右または中央ドラッグでも移動できます。測長中は左または右ドラッグで回転、中央ドラッグで移動します。</p>
       <p class="pathway"><a class="jump" href="#rotation">縦は180°、横は360°。実画面で見る<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="rotation" aria-labelledby="title-rotation">
       <div class="top"><h2 id="title-rotation">どこまで回せる？　上面と底面の見方</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -94,7 +200,7 @@
         <p>①［正面］を選び、②［回転］で左ボタンを押したまま上下にドラッグします。上面・底面の例はどちらも正面から始めます。</p>
         <div class="sequence frames-3 pitch">
           <figure>
-            <a class="shot" href="img/rotate-front.png" aria-label="台座と2枚の歯車の正面を拡大">
+            <a class="shot" href="img/rotate-front.png" aria-label="画像を拡大　台座と2枚の歯車の正面">
               <img src="img/rotate-front.png" width="1200" height="800" alt="台座と2枚の歯車の正面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:34.333%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:36.333%;--y:13.875%">1</span>
               <span aria-hidden="true" class="aim" style="--ax:10.667%;--ay:10.5%;--w:3.583%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:12.583%;--y:13.875%">2</span>
@@ -102,13 +208,13 @@
             <figcaption><strong>［正面］から開始</strong>基準 0°</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/rotate-top.png" aria-label="歯車を真上から見た上面を拡大">
+            <a class="shot" href="img/rotate-top.png" aria-label="画像を拡大　歯車を真上から見た上面">
               <img src="img/rotate-top.png" width="1200" height="800" alt="歯車を真上から見た上面" loading="lazy">
             </a>
             <figcaption><strong>↓ 下へドラッグ</strong>真上 ＋90°</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/rotate-bottom.png" aria-label="取付穴と底板が見える底面を拡大">
+            <a class="shot" href="img/rotate-bottom.png" aria-label="画像を拡大　取付穴と底板が見える底面">
               <img src="img/rotate-bottom.png" width="1200" height="800" alt="取付穴と底板が見える底面" loading="lazy">
             </a>
             <figcaption><strong>↑ 上へドラッグ</strong>真下 −90°</figcaption>
@@ -119,25 +225,25 @@
         <p>［等角］に戻し、［回転］で左へ繰り返しドラッグします。オレンジ色の小歯車の位置を追ってみましょう。</p>
         <div class="sequence frames-4 yaw">
           <figure>
-            <a class="shot" href="img/turn-one.png" aria-label="横に回して小歯車を左手前にした様子を拡大">
+            <a class="shot" href="img/turn-one.png" aria-label="画像を拡大　横に回して小歯車を左手前にした様子">
               <img src="img/turn-one.png" width="1200" height="800" alt="横に回して小歯車を左手前にした様子" loading="lazy">
             </a>
             <figcaption>左手前</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/turn-two.png" aria-label="さらに回して小歯車を左奥にした様子を拡大">
+            <a class="shot" href="img/turn-two.png" aria-label="画像を拡大　さらに回して小歯車を左奥にした様子">
               <img src="img/turn-two.png" width="1200" height="800" alt="さらに回して小歯車を左奥にした様子" loading="lazy">
             </a>
             <figcaption>左奥</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/turn-three.png" aria-label="さらに回して小歯車を右奥にした様子を拡大">
+            <a class="shot" href="img/turn-three.png" aria-label="画像を拡大　さらに回して小歯車を右奥にした様子">
               <img src="img/turn-three.png" width="1200" height="800" alt="さらに回して小歯車を右奥にした様子" loading="lazy">
             </a>
             <figcaption>右奥</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/turn-four.png" aria-label="回転を続けて小歯車が右手前に戻った様子を拡大">
+            <a class="shot" href="img/turn-four.png" aria-label="画像を拡大　回転を続けて小歯車が右手前に戻った様子">
               <img src="img/turn-four.png" width="1200" height="800" alt="回転を続けて小歯車が右手前に戻った様子" loading="lazy">
             </a>
             <figcaption>右手前へ戻る</figcaption>
@@ -146,6 +252,7 @@
         <p class="keys"><kbd>Shift</kbd> ＋ <kbd>矢印</kbd> でも1回5°ずつ回せます。底面を見るには［正面］から <kbd>Shift</kbd> ＋ <kbd>↑</kbd> を長押しします。メニューやダイアログを開いている間、または入力欄の編集中は、矢印キーを押しても図は動きません。</p>
       </div>
       <p class="pathway"><a class="jump" href="#spin">回転・移動ボタンの位置<span aria-hidden="true"> →</span></a><a class="jump" href="#drawing">2Dの90°回転<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="zoom" aria-labelledby="title-zoom">
       <div class="top"><h2 id="title-zoom">歯のかみ合いを拡大する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -165,19 +272,20 @@
         <p>虫眼鏡の［＋］と［−］は長押しで連続して拡大・縮小できます。</p>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/rotate-under.png" aria-label="斜め下から見た底板の厚みと取付穴を拡大">
+            <a class="shot" href="img/rotate-under.png" aria-label="画像を拡大　斜め下から見た底板の厚みと取付穴">
               <img src="img/rotate-under.png" width="1200" height="800" alt="斜め下から見た底板の厚みと取付穴" loading="lazy">
             </a>
             <figcaption>［回転］で上にドラッグして傾ける</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/rotate-bottom.png" aria-label="真下から見る底板と取付穴を拡大">
+            <a class="shot" href="img/rotate-bottom.png" aria-label="画像を拡大　真下から見る底板と取付穴">
               <img src="img/rotate-bottom.png" width="1200" height="800" alt="真下から見る底板と取付穴" loading="lazy">
             </a>
             <figcaption>真下まで回す。F で全体を表示</figcaption>
           </figure>
         </div>
       </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="light" aria-labelledby="title-light">
       <div class="top"><h2 id="title-light">陰影で凹凸を確かめる</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -196,14 +304,14 @@
         <h3>同じ角度で陰影を比べる</h3>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/gear-lit.png" aria-label="照明をつけた歯車の歯先と軸の陰影を拡大">
+            <a class="shot" href="img/gear-lit.png" aria-label="画像を拡大　照明をつけた歯車の歯先と軸の陰影">
               <img src="img/gear-lit.png" width="1200" height="800" alt="照明をつけた歯車の歯先と軸の陰影" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:58.333%;--ay:10.5%;--w:3.667%;--h:5%"></span>
             </a>
             <figcaption>オン　歯やねじの立体感を見る</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/gear-flat.png" aria-label="照明を消して部品の色を表示した歯車を拡大">
+            <a class="shot" href="img/gear-flat.png" aria-label="画像を拡大　照明を消して部品の色を表示した歯車">
               <img src="img/gear-flat.png" width="1200" height="800" alt="照明を消して部品の色を表示した歯車" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:58.333%;--ay:10.5%;--w:3.667%;--h:5%"></span>
             </a>
@@ -211,6 +319,69 @@
           </figure>
         </div>
       </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
+    </article>
+    <article id="part-tree" aria-labelledby="title-part-tree">
+      <div class="top"><h2 id="title-part-tree">組立の中から部品を探す</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/part-tree.png" aria-label="卓上ローラーの構成部品を親子のツリーで表示したCADLensの画面を拡大">
+          <img src="img/part-tree.png" width="1200" height="800" alt="卓上ローラーの構成部品を親子のツリーで表示したCADLensの画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:98%;--ay:97.25%;--w:3.5%;--h:4.25%"></span><span aria-hidden="true" class="pin" style="--x:92.75%;--y:93.625%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:81.833%;--ay:26.25%;--w:2.167%;--h:2.875%"></span><span aria-hidden="true" class="pin" style="--x:77.667%;--y:24.125%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:84.583%;--ay:32.375%;--w:1.917%;--h:2.75%"></span><span aria-hidden="true" class="pin" style="--x:80.5%;--y:36.25%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>右下の［構成部品］を押す</li>
+          <li><b aria-hidden="true">2</b>三角印を押して枝を開く</li>
+          <li><b aria-hidden="true">3</b>親のチェックで配下を一括表示・非表示</li>
+      </ol>
+      <p class="note">この卓上ローラーには同じ名前の「脚とボルト」が4組あります。1組目のチェックを外すと、その脚とボルトだけが消えます。親の横棒は、一部の部品だけが表示されている印です。横棒を押すと配下をすべて表示します。</p>
+      <div class="examples">
+        <h3>見つけたい部品は画面と一覧のどちらからでも</h3>
+        <p>通常表示でモデルの部品をクリックすると、必要な枝だけが開き、選んだ行まで移動します。長い名前はポインターを重ねると全文を確認できます。一覧で↑↓キーを押すと前後の行へ移ります。←キーで枝を閉じるか親に戻り、→キーで枝を開くか最初の子に移れます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/tree-hidden.png" aria-label="画像を拡大　親のチェックを外す">
+              <img src="img/tree-hidden.png" width="1200" height="800" alt="親のチェックを外す。「脚とボルト」1組を隠した状態です。三角印で枝を閉じるだけなら、部品は消えません。" loading="lazy">
+
+            </a>
+            <figcaption><strong>親のチェックを外す</strong>「脚とボルト」1組を隠した状態です。三角印で枝を閉じるだけなら、部品は消えません。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/tree-find.png" aria-label="画像を拡大　部品名を1回クリック">
+              <img src="img/tree-find.png" width="1200" height="800" alt="部品名を1回クリック。奥の部品や非表示の部品が水色で透けて見えます。矢印キーで選んだときも同じです。表示のチェックは変わりません。" loading="lazy">
+
+            </a>
+            <figcaption><strong>部品名を1回クリック</strong>奥の部品や非表示の部品が水色で透けて見えます。矢印キーで選んだときも同じです。表示のチェックは変わりません。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">表示中の部品を複数選ぶには Ctrl キーを押しながらクリックします。選択と透過表示を解除するには、モデルの外の空白をクリックします。</p>
+      </div>
+      <div class="examples">
+        <h3>一覧を本体の外に移動する</h3>
+        <p>［別ウィンドウ］を押し、一覧のタイトルバーをドラッグして移動します。ウィンドウの端をドラッグすると、図を広く表示したまま長い部品名を読めます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/tree-floating.png" aria-label="画像を拡大　一覧を別ウィンドウで開く">
+              <img src="img/tree-floating.png" width="1200" height="800" alt="一覧を別ウィンドウで開く。一覧を移動しても、本体で選んだ部品の行までスクロールします。" loading="lazy">
+
+            </a>
+            <figcaption><strong>一覧を別ウィンドウで開く</strong>一覧を移動しても、本体で選んだ部品の行までスクロールします。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/tree-returned.png" aria-label="画像を拡大　右側へ戻す">
+              <img src="img/tree-returned.png" width="1200" height="800" alt="右側へ戻す。［本体に戻す］または一覧の［×］を押します。枝の開閉、チェックと選択を引き継ぎます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>右側へ戻す</strong>［本体に戻す］または一覧の［×］を押します。枝の開閉、チェックと選択を引き継ぎます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">本体で別のファイルを開くと、部品一覧も新しいモデルに切り替わります。</p>
+      </div>
+      <p class="caution">階層を読み取れないときは一覧になります。ガーバーの製造層は本体の右側で操作します。部品が自分自身や祖先を参照していると、循環を知らせて読込を中止します。元のCADで親子関係を確認してください。同じ部品を別の場所にも配置するのは問題ありません。</p>
+<p class="pathway"><a class="jump" href="#demo">卓上ローラーをブラウザーで回す<span aria-hidden="true"> →</span></a><a class="jump" href="#explode100">組立を分解して見る<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="ghost" aria-labelledby="title-ghost">
       <div class="top"><h2 id="title-ghost">部品を一時的に隠す</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -228,6 +399,7 @@
           <li><b aria-hidden="true">3</b>すべて再表示</li>
       </ol>
       <p class="note">隠した部品の名前にポインターを置くと、元の場所に半透明で現れます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="explode100" aria-labelledby="title-explode100">
       <div class="top"><h2 id="title-explode100">分解して部品の位置関係を見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -249,27 +421,110 @@
         <h3>部品の間隔を比べる</h3>
         <div class="sequence frames-3">
           <figure>
-            <a class="shot" href="img/gear-lit.png" aria-label="歯車の組立状態を拡大">
+            <a class="shot" href="img/gear-lit.png" aria-label="画像を拡大　歯車の組立状態">
               <img src="img/gear-lit.png" width="1200" height="800" alt="歯車の組立状態" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:58.333%;--ay:10.5%;--w:3.667%;--h:5%"></span>
             </a>
             <figcaption>0%　組立状態</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/explode-start.png" aria-label="分解開始で四隅の部品が浮いた状態を拡大">
+            <a class="shot" href="img/explode-start.png" aria-label="画像を拡大　分解開始で四隅の部品が浮いた状態">
               <img src="img/explode-start.png" width="1200" height="800" alt="分解開始で四隅の部品が浮いた状態" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:46.833%;--ay:10.5%;--w:3.583%;--h:5%"></span>
             </a>
             <figcaption>25%　分解ボタンを押す</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/explode100.png" aria-label="部品の間隔を大きくした分解図を拡大">
+            <a class="shot" href="img/explode100.png" aria-label="画像を拡大　部品の間隔を大きくした分解図">
               <img src="img/explode100.png" width="1200" height="800" alt="部品の間隔を大きくした分解図" loading="lazy">
             </a>
             <figcaption>100%　スライダーを右端へ</figcaption>
           </figure>
         </div>
       </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
+    </article>
+    <article id="pick" aria-labelledby="title-pick">
+      <div class="top"><h2 id="title-pick">測りたい場所を正しく選ぶ</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/pick.png" aria-label="穴の中心にマウスを合わせて緑の候補名「中心」を確認した画面を拡大">
+          <img src="img/pick.png" width="1200" height="800" alt="穴の中心にマウスを合わせて緑の候補名「中心」を確認した画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:54.5%;--ay:10.5%;--w:3.417%;--h:5.125%"></span><span aria-hidden="true" class="pin" style="--x:51.667%;--y:14.5%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:20.25%;--ay:89.5%;--w:11.667%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:13.25%;--y:84.875%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:45.667%;--ay:27.5%;--w:7.667%;--h:6.75%"></span><span aria-hidden="true" class="pin" style="--x:50.417%;--y:25.375%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>定規の［測長］を押す</li>
+          <li><b aria-hidden="true">2</b>必要に応じて［点］［辺］［面］を選ぶ</li>
+          <li><b aria-hidden="true">3</b>緑の候補を確認してクリック</li>
+      </ol>
+      <p class="note">はじめは「未指定（自動）」です。角や中心の座標なら［点］、長さや直径なら［辺］、面積や穴の内壁なら［面］を選びます。上の例では［点］に絞り、左奥の穴に「中心」が出る位置に合わせています。</p>
+      <div class="examples">
+        <h3>1回目と2回目で表示が変わります</h3>
+        <p>緑はこれから選ぶ候補です。クリックした1つ目は青緑、2つ目は橙で表示します。画面下の「選択 1/2」「選択 2/2」を目安に進めます。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/pick-end.png" aria-label="画像を拡大　角にマウスを近づける">
+              <img src="img/pick-end.png" width="1200" height="800" alt="角にマウスを近づける。「端点」が出る位置でクリックします。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:57.167%;--ay:68.750%;--w:6.333%;--h:6.875%"></span>
+            </a>
+            <figcaption><strong>角にマウスを近づける</strong>「端点」が出る位置でクリックします。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/pick-one.png" aria-label="画像を拡大　1点目の座標を読む">
+              <img src="img/pick-one.png" width="1200" height="800" alt="1点目の座標を読む。右手前の端点は X＝54、Y＝−34、Z＝20 mm です。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:17.167%;--ay:93.125%;--w:34.167%;--h:3.375%"></span>
+            </a>
+            <figcaption><strong>1点目の座標を読む</strong>右手前の端点は X＝54、Y＝−34、Z＝20 mm です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/pick-two.png" aria-label="画像を拡大　もう一方の端を選ぶ">
+              <img src="img/pick-two.png" width="1200" height="800" alt="もう一方の端を選ぶ。同じ辺の左端まで108 mm。垂足が端点と重なる場合も、下段で位置を確認できます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:37.167%;--ay:52.625%;--w:10.250%;--h:6.250%"></span>
+            </a>
+            <figcaption><strong>もう一方の端を選ぶ</strong>同じ辺の左端まで108 mm。垂足が端点と重なる場合も、下段で位置を確認できます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">次の寸法を測るときは、2つ目の選択後に新しい対象をクリックします。選択の種類も自動へ戻すときは、選択数の右にある消しゴムを押します。</p>
+      </div>
+      <div class="examples">
+        <h3>選びにくいときは、指す場所と種類を変えます</h3>
+        <p>同じ直線でも、線の中央とそのほかの位置で候補が異なります。近くの別の図形に吸い付くときはホイールで拡大します。</p>
+        <div class="sequence frames-4">
+          <figure>
+            <a class="shot" href="img/pick-middle.png" aria-label="画像を拡大　中点">
+              <img src="img/pick-middle.png" width="1200" height="800" alt="中点。長辺の中央は X＝0 mm。両端から54 mmずつの位置です。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:38.083%;--ay:54.250%;--w:4.167%;--h:5.000%"></span>
+            </a>
+            <figcaption><strong>中点</strong>長辺の中央は X＝0 mm。両端から54 mmずつの位置です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/pick-line.png" aria-label="画像を拡大　線上の点">
+              <img src="img/pick-line.png" width="1200" height="800" alt="線上の点。［点］で、端や中点を避けて直線の途中を指します。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:32.167%;--ay:48.750%;--w:4.083%;--h:5.000%"></span>
+            </a>
+            <figcaption><strong>線上の点</strong>［点］で、端や中点を避けて直線の途中を指します。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/pick-curve.png" aria-label="画像を拡大　曲線上の点">
+              <img src="img/pick-curve.png" width="1200" height="800" alt="曲線上の点。円の縁を指します。穴の中心を求めたいときは、円の内側に戻ります。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:42.250%;--ay:27.375%;--w:3.833%;--h:4.750%"></span>
+            </a>
+            <figcaption><strong>曲線上の点</strong>円の縁を指します。穴の中心を求めたいときは、円の内側に戻ります。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/pick-clear.png" aria-label="画像を拡大　選択をやり直す">
+              <img src="img/pick-clear.png" width="1200" height="800" alt="選択をやり直す。消しゴムを押すと「未指定（自動）」「選択 0/2」に戻ります。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:21.583%;--ay:89.500%;--w:27.417%;--h:4.125%"></span>
+            </a>
+            <figcaption><strong>選択をやり直す</strong>消しゴムを押すと「未指定（自動）」「選択 0/2」に戻ります。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">大きな部品に「クリックで原本を確認」と出たら、クリックして処理が終わるまで待ちます。終了は［測長］をもう一度押すか、Escキーを使います。</p>
+<p class="pathway"><a class="jump" href="#gaps">穴の間隔を測る<span aria-hidden="true"> →</span></a><a class="jump" href="#sides">辺の長さと角度<span aria-hidden="true"> →</span></a><a class="jump" href="#faces">面積と板厚<span aria-hidden="true"> →</span></a><a class="jump" href="#depth">穴の深さ<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#snap-points">狙った点を選ぶを図で見る →</a></p>
     </article>
     <article id="measure" aria-labelledby="title-measure">
       <div class="top"><h2 id="title-measure">底板の端から端までを測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -287,6 +542,129 @@
           <li><b aria-hidden="true">3</b>両端の点を順にクリック</li>
       </ol>
       <p class="note">この底板の直線部は132 mmです。1点目の座標、2点間の距離と軸ごとの差を下段で確認します。「原本」「近似」の表示と単位にもご注意ください。大きなSTEPで「クリックで原本を確認」と表示されたら、対象をクリックして読み込みを待ちます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#distance">距離と角度を図で見る →</a></p>
+    </article>
+    <article id="sides" aria-labelledby="title-sides">
+      <div class="top"><h2 id="title-sides">辺の長さ、平行な辺の間隔、角度を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/sides.png" aria-label="板の両側の長辺を選び、68 mmの間隔と平行を示す0度を表示した画面を拡大">
+          <img src="img/sides.png" width="1200" height="800" alt="板の両側の長辺を選び、68 mmの間隔と平行を示す0度を表示した画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:20.333%;--ay:89.5%;--w:3.833%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:19.583%;--y:84.375%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:31.917%;--ay:48.875%;--w:7.083%;--h:6.625%"></span><span aria-hidden="true" class="pin" style="--x:27.417%;--y:46%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:59.167%;--ay:31.75%;--w:6.5%;--h:6.875%"></span><span aria-hidden="true" class="pin" style="--x:62.333%;--y:25.875%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>測長の下段で［辺］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>手前側の長辺をクリック</li>
+          <li><b aria-hidden="true">3</b>反対側の平行な辺をクリック</li>
+      </ol>
+      <p class="note">1本だけなら辺の長さ、2本選ぶと辺どうしの最短距離と角度を表示します。この板の長辺は108 mm。反対側の長辺を加えると、間隔68 mm、ΔY＝68 mm、角度0°と読めます。</p>
+      <div class="examples">
+        <h3>同じ辺から、長さと直角を調べる</h3>
+        <p>消しゴムでクリアしてから再び［辺］を選び、右手前の角につながる2本を順番に選びます。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/edge-glow.png" aria-label="画像を拡大　辺の強調を確認">
+              <img src="img/edge-glow.png" width="1200" height="800" alt="辺の強調を確認。辺の途中にマウスを合わせ、目当ての線全体が緑になったところで選びます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>辺の強調を確認</strong>辺の途中にマウスを合わせ、目当ての線全体が緑になったところで選びます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/edge-size.png" aria-label="画像を拡大　辺を1つ選ぶ">
+              <img src="img/edge-size.png" width="1200" height="800" alt="辺を1つ選ぶ。下段の辺長は108.0000 mmです。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:8.833%;--ay:93.125%;--w:17.500%;--h:3.625%"></span>
+            </a>
+            <figcaption><strong>辺を1つ選ぶ</strong>下段の辺長は108.0000 mmです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/edge-angle.png" aria-label="画像を拡大　隣の短辺を加える">
+              <img src="img/edge-angle.png" width="1200" height="800" alt="隣の短辺を加える。2辺は角を共有するため最短距離は0 mm。角度欄で90°を確認できます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:38.333%;--ay:93.250%;--w:13.750%;--h:3.375%"></span>
+            </a>
+            <figcaption><strong>隣の短辺を加える</strong>2辺は角を共有するため最短距離は0 mm。角度欄で90°を確認できます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">角度は向きを区別せず0～90°で表示します。平行なら0°、直交なら90°です。</p>
+      </div>
+      <p class="caution">角度と距離は別々の値です。角度が表示されないときに0°と読み替えないでください。曲面や曲線の角度は、選択した位置の接平面や接線を使う場合があります。</p>
+<p class="pathway"><a class="jump" href="#faces">面や辺の組み合わせ<span aria-hidden="true"> →</span></a><a class="jump" href="#gaps">円を2つ選んだ場合<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#structure">点・辺・面のつながりを図で見る →</a></p>
+    </article>
+    <article id="faces" aria-labelledby="title-faces">
+      <div class="top"><h2 id="title-faces">1面の面積を調べ、裏返して板厚を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/faces.png" aria-label="裏面を橙で示し、表面との垂直な間隔20 mmを確認した画面を拡大">
+          <img src="img/faces.png" width="1200" height="800" alt="裏面を橙で示し、表面との垂直な間隔20 mmを確認した画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:24%;--ay:89.5%;--w:3.917%;--h:3.5%"></span><span aria-hidden="true" class="pin" style="--x:23.5%;--y:84%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:48.083%;--ay:47.5%;--w:14.167%;--h:13.625%"></span><span aria-hidden="true" class="pin" style="--x:38.083%;--y:40.625%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:23.833%;--ay:93.125%;--w:47.167%;--h:3.625%"></span><span aria-hidden="true" class="pin" style="--x:45.917%;--y:88%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［面］で板の上面を選ぶ</li>
+          <li><b aria-hidden="true">2</b>ドラッグして裏側を表示</li>
+          <li><b aria-hidden="true">3</b>裏面を選び、距離とΔZを読む</li>
+      </ol>
+      <p class="note">1面目を選んだ状態でマウスの左または右ボタンを押したまま回転します。平行な裏面をクリックすると、距離20 mm、ΔZ＝20 mm、角度0°になります。穴の内側や縁を避けて平らな部分を選びます。</p>
+      <div class="examples">
+        <h3>面積と面の向きを比べる</h3>
+        <p>1面だけ選んでいるときは、その面の面積を表示します。部品全体の表面積や体積は［質量特性］で確認できます。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/face-top.png" aria-label="画像を拡大　穴のある上面">
+              <img src="img/face-top.png" width="1200" height="800" alt="穴のある上面。開口部を除いた上面の面積は6,480.0620 mm²です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>穴のある上面</strong>開口部を除いた上面の面積は6,480.0620 mm²です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/face-side.png" aria-label="画像を拡大　手前の側面">
+              <img src="img/face-side.png" width="1200" height="800" alt="手前の側面。幅108 mm、高さ20 mmの面で、面積は2,160 mm²です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>手前の側面</strong>幅108 mm、高さ20 mmの面で、面積は2,160 mm²です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/face-corner.png" aria-label="画像を拡大　隣の側面を選ぶ">
+              <img src="img/face-corner.png" width="1200" height="800" alt="隣の側面を選ぶ。共有する辺で距離は0 mm、法線どうしの角度は90°です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>隣の側面を選ぶ</strong>共有する辺で距離は0 mm、法線どうしの角度は90°です。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="examples">
+        <h3>点・辺・面を組み合わせる</h3>
+        <p>1つ目を選んでから、下の選択対象を切り替えます。選択済みの対象はそのまま残るので、別の種類を2つ目に指定できます。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/point-surface.png" aria-label="画像を拡大　穴の中心から側面へ">
+              <img src="img/point-surface.png" width="1200" height="800" alt="穴の中心から側面へ。［点］で中心を選び、［面］に切り替えて側面を選択。垂直距離50 mmと垂足の座標が出ます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>穴の中心から側面へ</strong>［点］で中心を選び、［面］に切り替えて側面を選択。垂直距離50 mmと垂足の座標が出ます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/line-surface.png" aria-label="画像を拡大　辺と平行な面">
+              <img src="img/line-surface.png" width="1200" height="800" alt="辺と平行な面。奥の辺から手前の側面まで68 mm。辺が面に平行なので傾きは0°です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>辺と平行な面</strong>奥の辺から手前の側面まで68 mm。辺が面に平行なので傾きは0°です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/line-normal.png" aria-label="画像を拡大　面と直交する辺">
+              <img src="img/line-normal.png" width="1200" height="800" alt="面と直交する辺。辺が面に垂直なときは90°です。面の法線と辺の角度とは読み方が異なります。" loading="lazy">
+
+            </a>
+            <figcaption><strong>面と直交する辺</strong>辺が面に垂直なときは90°です。面の法線と辺の角度とは読み方が異なります。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">表示の回転や拡大で原寸は変わりません。最短距離は選んだ範囲の中で求めるため、面の一部が欠けていると最も近い位置が縁になることがあります。</p>
+<p class="pathway"><a class="jump" href="#density">表面積と質量を求める<span aria-hidden="true"> →</span></a><a class="jump" href="#foot">垂足が外にある場合<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#structure">点・辺・面のつながりを図で見る →</a></p>
     </article>
     <article id="snap" aria-labelledby="title-snap">
       <div class="top"><h2 id="title-snap">同じ端から2つの接触点までを測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -295,7 +673,7 @@
         <p>［ビュー］→［上面（XY）］を選びます。青い板の右下を始点にして、茶色の板の右側と左側までの距離を比べます。マウスを近づけ、緑の印と候補名を確認してクリックします。</p>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/contact-near.png" aria-label="青い板の右下の端点から茶色の板の右側の接触点まで46.0000 mmを拡大">
+            <a class="shot" href="img/contact-near.png" aria-label="画像を拡大　青い板の右下の端点から茶色の板の右側の接触点まで46.0000 mm">
               <img src="img/contact-near.png" width="1200" height="800" alt="青い板の右下の端点から茶色の板の右側の接触点まで46.0000 mm" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:54.583%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:63.583%;--y:20%">1</span>
               <span aria-hidden="true" class="aim" style="--ax:71.583%;--ay:52.625%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:76.583%;--y:45.375%">2</span>
@@ -304,7 +682,7 @@
             <figcaption><strong>右側の接触点</strong>46.0000 mm</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/contact-far.png" aria-label="青い板の右下の端点から茶色の板の左側の接触点まで54.0000 mmを拡大">
+            <a class="shot" href="img/contact-far.png" aria-label="画像を拡大　青い板の右下の端点から茶色の板の左側の接触点まで54.0000 mm">
               <img src="img/contact-far.png" width="1200" height="800" alt="青い板の右下の端点から茶色の板の左側の接触点まで54.0000 mm" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:54.583%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:63.583%;--y:20%">1</span>
               <span aria-hidden="true" class="aim" style="--ax:71.583%;--ay:52.625%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:76.583%;--y:45.375%">2</span>
@@ -325,6 +703,7 @@
         <p class="explanation">線の上では辺全体、少し離れた位置では線上の点を選べます。端点・中点・中心などの候補が近いときは、ホイールで拡大するか［点］［辺］［面］で種類を絞ります。［クリア］で自動に戻ります。</p>
         <p>部品が組み合わさる場所では、マウスを少しずつ動かして「交点」「接触点」「接続点」のどれが選ばれているか確認します。</p>
       </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#snap-points">狙った点を選ぶを図で見る →</a></p>
     </article>
 
     <article id="perpendicular" aria-labelledby="title-perpendicular">
@@ -334,7 +713,7 @@
         <p>［測長］を押します。すでに測長中なら［クリア］を押します。2枚の板が接する中央の点を選んでから、茶色の板の左側にある縦の辺にマウスを近づけます。始点から辺に垂直に下ろした点が「垂足」です。</p>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/foot-hover.png" aria-label="茶色の板の縦の辺にマウスを合わせ、緑の印と「垂足」を確認する画面を拡大">
+            <a class="shot" href="img/foot-hover.png" aria-label="画像を拡大　茶色の板の縦の辺にマウスを合わせ、緑の印と「垂足」を確認する画面">
               <img src="img/foot-hover.png" width="1200" height="800" alt="茶色の板の縦の辺にマウスを合わせ、緑の印と「垂足」を確認する画面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:26.875%;--ay:10.5%;--w:3.583%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:35.917%;--y:20%">1</span>
               <span aria-hidden="true" class="aim" style="--ax:50%;--ay:52.5%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:55%;--y:45.25%">2</span>
@@ -343,7 +722,7 @@
             <figcaption><strong>クリックする前</strong>緑の「垂足」を確認</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/foot-distance.png" aria-label="中央の接触点から垂足までの距離46.0000 mmと垂足の座標を表示した画面を拡大">
+            <a class="shot" href="img/foot-distance.png" aria-label="画像を拡大　中央の接触点から垂足までの距離46.0000 mmと垂足の座標を表示した画面">
               <img src="img/foot-distance.png" width="1200" height="800" alt="中央の接触点から垂足までの距離46.0000 mmと垂足の座標を表示した画面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:26.875%;--ay:10.5%;--w:3.583%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:35.917%;--y:20%">1</span>
               <span aria-hidden="true" class="aim" style="--ax:50%;--ay:52.5%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:55%;--y:45.25%">2</span>
@@ -359,8 +738,56 @@
           <li><b aria-hidden="true">3</b>左の縦の辺で「垂足」を選ぶ</li>
       </ol>
       <p class="note">画面下に垂直距離と垂足の座標が表示されます。点から平面までの距離も同じ手順で測れます。辺や面を延長した先に垂足がある場合は「垂足（延長）」と表示されます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#snap-points">狙った点を選ぶを図で見る →</a></p>
     </article>
 
+    <article id="foot" aria-labelledby="title-foot">
+      <div class="top"><h2 id="title-foot">線の延長上にある垂足まで測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/foot.png" aria-label="斜線の下端から基準線を延長した位置まで25 mmの垂直距離を表示した図面を拡大">
+          <img src="img/foot.png" width="1200" height="800" alt="斜線の下端から基準線を延長した位置まで25 mmの垂直距離を表示した図面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:16.333%;--ay:89.5%;--w:3.75%;--h:3.625%"></span><span aria-hidden="true" class="pin" style="--x:16.333%;--y:83.75%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:88.333%;--ay:44%;--w:3.75%;--h:5.5%"></span><span aria-hidden="true" class="pin" style="--x:92.5%;--y:41.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:88.167%;--ay:74.125%;--w:5.75%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:93.5%;--y:72.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］で［点］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>右上の斜線の下端をクリック</li>
+          <li><b aria-hidden="true">3</b>下の線の延長上で［垂足（延長）］を選ぶ</li>
+      </ol>
+      <p class="note">斜線の下端は（103, 25）、水平線の右端は（100, 0）です。水平線を右へ3 mm延長した位置に垂線を下ろすと、垂足は（103, 0）。図面上で2点を結ぶ線は縦になり、垂直距離は25 mmです。</p>
+      <div class="examples">
+        <h3>25 mmと25.1794 mmの使い分け</h3>
+        <p>基準線までの高さと、実際にある線分までの最短距離を比べます。画面下で、2つ目の選択が「垂足」か「辺」かを確認します。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/foot-inside.png" aria-label="画像を拡大　線の範囲内に下ろす">
+              <img src="img/foot-inside.png" width="1200" height="800" alt="線の範囲内に下ろす。中央の斜線の下端から水平線の真上を指すと、線の上に「垂足」が出ます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>線の範囲内に下ろす</strong>中央の斜線の下端から水平線の真上を指すと、線の上に「垂足」が出ます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/foot-beyond.png" aria-label="画像を拡大　端を越えて下ろす">
+              <img src="img/foot-beyond.png" width="1200" height="800" alt="端を越えて下ろす。右の斜線の下端を選び、水平線の端から少し右へ移します。緑の「垂足（延長）」が目印です。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:91.667%;--ay:72.250%;--w:13.417%;--h:7.250%"></span>
+            </a>
+            <figcaption><strong>端を越えて下ろす</strong>右の斜線の下端を選び、水平線の端から少し右へ移します。緑の「垂足（延長）」が目印です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/foot-segment.png" aria-label="画像を拡大　線分そのものまで測る">
+              <img src="img/foot-segment.png" width="1200" height="800" alt="線分そのものまで測る。1点目の後に［辺］へ切り替え、水平線を選びます。右端が最も近く、横3 mm、縦25 mmで25.1794 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>線分そのものまで測る</strong>1点目の後に［辺］へ切り替え、水平線を選びます。右端が最も近く、横3 mm、縦25 mmで25.1794 mmです。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">「垂足（延長）」は実際の線分の外側です。部品間のすき間を調べるときは、実際の辺までの距離も確認してください。</p>
+<p class="pathway"><a class="jump" href="#intersection">仮想交点を調べる<span aria-hidden="true"> →</span></a><a class="jump" href="#faces">点から平面まで測る<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#snap-points">狙った点を選ぶを図で見る →</a></p>
+    </article>
     <article id="intersection" aria-labelledby="title-intersection">
       <div class="top"><h2 id="title-intersection">図面の交点と、線を延長した先の仮想交点を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="examples">
@@ -368,7 +795,7 @@
         <p>左の緑の線は赤い線と交わっています。交点までの距離を測り、［クリア］を押して同じ端点を選び直します。右の緑の線は途中で切れているので、その真下の赤い線にマウスを合わせます。</p>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/drawing-crossing.png" aria-label="赤い線の左端から、左の緑の線との交点まで約20 mmを示す図面を拡大">
+            <a class="shot" href="img/drawing-crossing.png" aria-label="画像を拡大　赤い線の左端から、左の緑の線との交点まで約20 mmを示す図面">
               <img src="img/drawing-crossing.png" width="1200" height="800" alt="赤い線の左端から、左の緑の線との交点まで約20 mmを示す図面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:47%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:56%;--y:20%">1</span>
               <span aria-hidden="true" class="aim" style="--ax:21.167%;--ay:66.25%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:16.167%;--y:59%">2</span>
@@ -377,7 +804,7 @@
             <figcaption><strong>左の緑の線との交点</strong>約20 mm</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/drawing-extension.png" aria-label="赤い線の左端から、右の緑の線を下に延ばした仮想交点まで約60 mmを示す図面を拡大">
+            <a class="shot" href="img/drawing-extension.png" aria-label="画像を拡大　赤い線の左端から、右の緑の線を下に延ばした仮想交点まで約60 mmを示す図面">
               <img src="img/drawing-extension.png" width="1200" height="800" alt="赤い線の左端から、右の緑の線を下に延ばした仮想交点まで約60 mmを示す図面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:47%;--ay:10.5%;--w:3.667%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:56%;--y:20%">1</span>
               <span aria-hidden="true" class="aim" style="--ax:21.167%;--ay:66.25%;--w:2.5%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:16.167%;--y:59%">2</span>
@@ -393,8 +820,63 @@
           <li><b aria-hidden="true">3</b>「交点」か「仮想交点」を選ぶ</li>
       </ol>
       <p class="note">この例の距離は、図面の線分から求めた近似値です。結果欄で「原本」と「近似」を区別できます。立体では、画面上だけで重なり、実際には交わらない線同士は交点になりません。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#snap-points">狙った点を選ぶを図で見る →</a></p>
     </article>
 
+    <article id="junction" aria-labelledby="title-junction">
+      <div class="top"><h2 id="title-junction">円や楕円が交わる位置を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/junction.png" aria-label="重なった2円の上下の交点を選び、16 mmを表示したDXF図面を拡大">
+          <img src="img/junction.png" width="1200" height="800" alt="重なった2円の上下の交点を選び、16 mmを表示したDXF図面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:16.333%;--ay:89.5%;--w:3.75%;--h:3.625%"></span><span aria-hidden="true" class="pin" style="--x:16.333%;--y:84%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:23%;--ay:41.625%;--w:3.583%;--h:5.125%"></span><span aria-hidden="true" class="pin" style="--x:19.583%;--y:36.75%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:23%;--ay:58.5%;--w:3.583%;--h:5.125%"></span><span aria-hidden="true" class="pin" style="--x:25.75%;--y:63.875%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］で［点］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>左の2円が交わる上側を選ぶ</li>
+          <li><b aria-hidden="true">3</b>下側の交点をクリック</li>
+      </ol>
+      <p class="note">半径10 mmの円が2つあり、中心は12 mm離れています。2つの交点は中心を結ぶ線から上下に8 mmずつ離れています。ΔXとΔZは0、ΔYは16 mmです。</p>
+      <div class="examples">
+        <h3>交点、接触点、接続点の違い</h3>
+        <p>交わるところが「交点」、接しているところが「接触点」です。3Dでは2部品の面が接する線の途中を「接続点」として選べる場合があります。</p>
+        <div class="sequence frames-4">
+          <figure>
+            <a class="shot" href="img/kiss-circle.png" aria-label="画像を拡大　円が外側で接する点">
+              <img src="img/kiss-circle.png" width="1200" height="800" alt="円が外側で接する点。中央の2円が接する位置は X＝42 mm、Y＝25 mm です。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:34.167%;--ay:50.125%;--w:3.417%;--h:5.125%"></span>
+            </a>
+            <figcaption><strong>円が外側で接する点</strong>中央の2円が接する位置は X＝42 mm、Y＝25 mm です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/cut-ellipse.png" aria-label="画像を拡大　楕円を横切る線">
+              <img src="img/cut-ellipse.png" width="1200" height="800" alt="楕円を横切る線。右側の楕円と水平線の2交点を選びます。この例では約24 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>楕円を横切る線</strong>右側の楕円と水平線の2交点を選びます。この例では約24 mmです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/kiss-ellipse.png" aria-label="画像を拡大　楕円の上端に接する線">
+              <img src="img/kiss-ellipse.png" width="1200" height="800" alt="楕円の上端に接する線。接触点を1つ選ぶと、座標を確認できます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:57.333%;--ay:39.500%;--w:4.500%;--h:6.125%"></span>
+            </a>
+            <figcaption><strong>楕円の上端に接する線</strong>接触点を1つ選ぶと、座標を確認できます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/slot-seam.png" aria-label="画像を拡大　2枚の板の接続点">
+              <img src="img/slot-seam.png" width="1200" height="800" alt="2枚の板の接続点。交差する板の接合線に沿ってマウスを動かします。端点以外でも座標を確認できます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:50.000%;--ay:43.875%;--w:3.917%;--h:6.625%"></span>
+            </a>
+            <figcaption><strong>2枚の板の接続点</strong>交差する板の接合線に沿ってマウスを動かします。端点以外でも座標を確認できます。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">結果に「近似」と出たときは、計算に分割線や表示用の形状を使っています。画面上で重なって見える線でも、奥行きが違えば実際の交点にはなりません。</p>
+<p class="pathway"><a class="jump" href="#snap">接触点を使って幅を比べる<span aria-hidden="true"> →</span></a><a class="jump" href="#curves">円弧や楕円の寸法<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#snap-points">狙った点を選ぶを図で見る →</a></p>
+    </article>
     <article id="diameter" aria-labelledby="title-diameter">
       <div class="top"><h2 id="title-diameter">歯車の穴の直径と円周を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
@@ -411,6 +893,483 @@
           <li><b aria-hidden="true">3</b>直径・半径・円周を確認</li>
       </ol>
       <p class="note">円の情報がある辺を選びます。分割された多角形を円とみなすことはありません。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#curves">円と曲線を図で見る →</a></p>
+    </article>
+    <article id="depth" aria-labelledby="title-depth">
+      <div class="top"><h2 id="title-depth">段付き穴の径と深さを測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/depth.png" aria-label="段付き穴の円形の縁を選び、各段の長さと穴の深さを表示した状態を拡大">
+          <img src="img/depth.png" width="1200" height="800" alt="段付き穴の円形の縁を選び、各段の長さと穴の深さを表示した状態" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:54.5%;--ay:10.5%;--w:3.5%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:52.417%;--y:14%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:66.083%;--ay:46.875%;--w:10.083%;--h:9.5%"></span><span aria-hidden="true" class="pin" style="--x:73%;--y:44.125%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:49.333%;--ay:89.5%;--w:98.167%;--h:5.375%"></span><span aria-hidden="true" class="pin" style="--x:63.833%;--y:82.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>上段で［測長］を押す</li>
+          <li><b aria-hidden="true">2</b>入口の縁か内壁を選ぶ</li>
+          <li><b aria-hidden="true">3</b>下段で各段の深さを確認</li>
+      </ol>
+      <p class="note">この例では、入口から順に4 mm、5 mm、6 mmの3段があり、深さは合計15 mmです。大きいほうの開口を選ぶと順に追えます。測定結果を残すには［固定］を押します。</p>
+      <div class="examples">
+        <h3>円の縁に合わせにくいとき</h3>
+        <p>測長を開始すると、下部で選択対象を［点］［辺］［面］に絞れます。縁のすぐ内側を狙って、円筒面が強調されたところをクリックします。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/hole-innerwall.png" aria-label="画像を拡大　内壁を選んだ場合">
+              <img src="img/hole-innerwall.png" width="1200" height="800" alt="内壁を選んだ場合。選択対象は［面］。円筒面の情報の先に穴の結果が続きます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:24.250%;--ay:84.125%;--w:3.917%;--h:3.125%"></span>
+            </a>
+            <figcaption><strong>内壁を選んだ場合</strong>選択対象は［面］。円筒面の情報の先に穴の結果が続きます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/hole-pinned.png" aria-label="画像を拡大　全深さを固定">
+              <img src="img/hole-pinned.png" width="1200" height="800" alt="全深さを固定。［固定］で残した測定結果を、鉛筆の［選択］で見やすい位置まで移動できます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>全深さを固定</strong>［固定］で残した測定結果を、鉛筆の［選択］で見やすい位置まで移動できます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">この例の入口径は18 mm、2段目は12 mm、底に近い3段目は6 mmです。下部の「入口」は原本での中心位置、「軸」は入口から奥に進む向きです。</p>
+      </div>
+      <p class="caution">入口と軸が特定できる穴が対象です。円錐底では円筒部と先端までの長さを区別します。メッシュから確認できる円筒貫通穴は「近似」と表示します。</p>
+<p class="pathway"><a class="jump" href="#hole-shape">穴の種類を見分ける<span aria-hidden="true"> →</span></a><a class="jump" href="#markup-revise">固定した表示を移す<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#holes">穴の深さと加工形状を図で見る →</a></p>
+    </article>
+    <article id="hole-shape" aria-labelledby="title-hole-shape">
+      <div class="top"><h2 id="title-hole-shape">円筒部と先端までの深さを区別する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/hole-shape.png" aria-label="止まり穴の円筒部12 mm、円錐底3 mm、先端まで15 mmの実測結果を拡大">
+          <img src="img/hole-shape.png" width="1200" height="800" alt="止まり穴の円筒部12 mm、円錐底3 mm、先端まで15 mmの実測結果" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:54.5%;--ay:10.5%;--w:3.5%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:52.5%;--y:16.25%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:56.083%;--ay:57.25%;--w:5.167%;--h:5.875%"></span><span aria-hidden="true" class="pin" style="--x:61.25%;--y:53%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:80.917%;--ay:90.625%;--w:36.583%;--h:3.375%"></span><span aria-hidden="true" class="pin" style="--x:81.083%;--y:82.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］を開始</li>
+          <li><b aria-hidden="true">2</b>入口の円をクリック</li>
+          <li><b aria-hidden="true">3</b>円筒部と円錐底を読む</li>
+      </ol>
+      <p class="note">図面で必要な寸法が、指定径を保つ部分の長さか、ドリル先端までの長さかを確認します。上の例では、径10 mmの円筒部が12 mm、先端の円錐底が3 mmです。最深部は入口から15 mmにあります。</p>
+      <div class="examples">
+        <h3>出口がある穴と底がある穴</h3>
+        <p>測り直すときはクリアしてから次の円を選びます。入口の直径だけで判断せず、画面下の「貫通穴」「止まり穴」と深さを確認します。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/hole-through.png" aria-label="画像を拡大　貫通穴">
+              <img src="img/hole-through.png" width="1200" height="800" alt="貫通穴。径10 mm。厚さ20 mmの板を貫通します。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:44.000%;--ay:28.625%;--w:6.000%;--h:7.625%"></span>
+            </a>
+            <figcaption><strong>貫通穴</strong>径10 mm。厚さ20 mmの板を貫通します。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/hole-blind.png" aria-label="画像を拡大　平底の止まり穴">
+              <img src="img/hole-blind.png" width="1200" height="800" alt="平底の止まり穴。径8 mm。深さ14 mmで底に達します。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:55.417%;--ay:38.375%;--w:5.500%;--h:6.375%"></span>
+            </a>
+            <figcaption><strong>平底の止まり穴</strong>径8 mm。深さ14 mmで底に達します。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="examples">
+        <h3>同じ入口径でも加工の形が異なる場合</h3>
+        <p>下の2つは、どちらも入口が径16 mm、奥が径8 mm、全深さが20 mmの穴です。入口から径が変わる位置までの形に注目してください。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/hole-counterbore.png" aria-label="画像を拡大　座ぐり">
+              <img src="img/hole-counterbore.png" width="1200" height="800" alt="座ぐり。径16 mmの部分が6 mm、径8 mmの部分が14 mmです。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:33.417%;--ay:37.875%;--w:8.500%;--h:9.375%"></span>
+            </a>
+            <figcaption><strong>座ぐり</strong>径16 mmの部分が6 mm、径8 mmの部分が14 mmです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/hole-countersink.png" aria-label="画像を拡大　皿穴">
+              <img src="img/hole-countersink.png" width="1200" height="800" alt="皿穴。径16 mmから8 mmまで4 mmかけて絞られ、その先が16 mmです。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:44.750%;--ay:47.625%;--w:9.250%;--h:9.250%"></span>
+            </a>
+            <figcaption><strong>皿穴</strong>径16 mmから8 mmまで4 mmかけて絞られ、その先が16 mmです。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">円筒の外側や、途中で別の穴に交わるなどして奥行きを確定できない箇所では、穴の深さが出ない場合があります。原本にある円の径だけが表示された場合は、内壁を選び直すか、断面で形状を確認してください。</p>
+<p class="pathway"><a class="jump" href="#depth">段付き穴を測る<span aria-hidden="true"> →</span></a><a class="jump" href="#cut-planes">穴を断面で確認<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#holes">穴の深さと加工形状を図で見る →</a></p>
+    </article>
+    <article id="density" aria-labelledby="title-density">
+      <div class="top"><h2 id="title-density">体積から質量を求め、計算を確かめる</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/density.png" aria-label="直方体に密度7.85 g毎立方センチメートルを設定し、質量47.1 gと重心、慣性モーメントを確認した画面を拡大">
+          <img src="img/density.png" width="1200" height="800" alt="直方体に密度7.85 g毎立方センチメートルを設定し、質量47.1 gと重心、慣性モーメントを確認した画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:38.25%;--ay:83.375%;--w:5.75%;--h:3.25%"></span><span aria-hidden="true" class="pin" style="--x:38.083%;--y:77.5%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:29.75%;--ay:87.25%;--w:17.25%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:25.833%;--y:80%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:49.583%;--ay:92%;--w:98.083%;--h:5.25%"></span><span aria-hidden="true" class="pin" style="--x:78.083%;--y:84.375%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］→［質量特性］で［全体］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>密度を入れて［計算］またはEnter</li>
+          <li><b aria-hidden="true">3</b>体積・質量・重心を確認</li>
+      </ol>
+      <p class="note">例の直方体は10 × 20 × 30 mm。体積は6,000 mm³です。密度の単位に合わせて1,000で割ると6 cm³。密度を7.85 g/cm³とすると、質量は6 × 7.85 ＝ 47.1 gになります。</p>
+      <div class="examples">
+        <h3>密度を入れる前と後を比べる</h3>
+        <p>［全体］は全部品を対象にします。初めに空欄のまま［計算］し、体積と単位を確認してから密度を入力すると、入力違いを見つけやすくなります。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/box-initial.png" aria-label="画像を拡大　密度なしで計算">
+              <img src="img/box-initial.png" width="1200" height="800" alt="密度なしで計算。表面積2,200 mm²、体積6,000 mm³。質量、重心、慣性は未確定です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>密度なしで計算</strong>表面積2,200 mm²、体積6,000 mm³。質量、重心、慣性は未確定です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/box-typing.png" aria-label="画像を拡大　密度を入力">
+              <img src="img/box-typing.png" width="1200" height="800" alt="密度を入力。入力欄には数字と小数点を使います。単位の g/cm³ は付けません。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:25.417%;--ay:89.625%;--w:10.500%;--h:3.500%"></span>
+            </a>
+            <figcaption><strong>密度を入力</strong>入力欄には数字と小数点を使います。単位の g/cm³ は付けません。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/box-invalid.png" aria-label="画像を拡大　0を入力した場合">
+              <img src="img/box-invalid.png" width="1200" height="800" alt="0を入力した場合。正の値を求める案内が出ます。未設定に戻したい場合は［密度を解除］を押します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>0を入力した場合</strong>正の値を求める案内が出ます。未設定に戻したい場合は［密度を解除］を押します。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">この直方体は原点を中心にしています。重心も（0, 0, 0）で、X・Y・Z方向の重心軸回りの慣性モーメントは順に5,102.5、3,925、1,962.5 g·mm²です。</p>
+      </div>
+      <div class="examples">
+        <h3>複数の部品を測るとき</h3>
+        <p>同じ体積6 cm³の2部品を使います。原本の中心位置はX＝0 mmと40 mmです。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/density-same.png" aria-label="画像を拡大　2部品に同じ密度を使う">
+              <img src="img/density-same.png" width="1200" height="800" alt="2部品に同じ密度を使う。全体に2.7を入力してEnterを押します。12 cm³で質量は32.4 g、重心はX＝20 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>2部品に同じ密度を使う</strong>全体に2.7を入力してEnterを押します。12 cm³で質量は32.4 g、重心はX＝20 mmです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/density-moved.png" aria-label="画像を拡大　表示のために部品を動かす">
+              <img src="img/density-moved.png" width="1200" height="800" alt="表示のために部品を動かす。分解・ドラッグ後も、2つの対応する点のX方向の差は原本どおり40 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>表示のために部品を動かす</strong>分解・ドラッグ後も、2つの対応する点のX方向の差は原本どおり40 mmです。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">部品ごとに材質が違う場合は、次の手順で密度を分けてください。</p>
+      </div>
+      <p class="caution">確かな密度が分からない場合は体積までを確認します。体積中心は形状の中心、重心は質量を考慮した中心です。部品ごとの密度が違うと2つの位置がずれることがあります。</p>
+<p class="pathway"><a class="jump" href="#mass">部品ごとの密度を設定<span aria-hidden="true"> →</span></a><a class="jump" href="#mesh-measure">近似値と単位を確かめる<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#properties">面積・体積・質量特性を図で見る →</a></p>
+    </article>
+    <article id="mass" aria-labelledby="title-mass">
+      <div class="top"><h2 id="title-mass">体積を確認し、重さと重心を求める</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/mass.png" aria-label="同じ形の2部品に異なる密度を指定した組立の体積、重心と慣性モーメントを拡大">
+          <img src="img/mass.png" width="1200" height="800" alt="同じ形の2部品に異なる密度を指定した組立の体積、重心と慣性モーメント" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:38.167%;--ay:83.375%;--w:5.583%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:39%;--y:76.375%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:29.25%;--ay:87.25%;--w:18.083%;--h:3.625%"></span><span aria-hidden="true" class="pin" style="--x:23.75%;--y:79.375%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:9.25%;--ay:87%;--w:18.167%;--h:3.5%"></span><span aria-hidden="true" class="pin" style="--x:9%;--y:80%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］→［質量特性］</li>
+          <li><b aria-hidden="true">2</b>部品ごとに密度を入力し［計算］</li>
+          <li><b aria-hidden="true">3</b>［全体］に戻って［計算］</li>
+      </ol>
+      <p class="note">密度の単位は g/cm³ です。材質の密度を調べ、正の数値を入力します。質量は g、重心は原本の座標、慣性モーメントは重心を通り原本のX・Y・Z軸に平行な軸のまわりの値です。</p>
+      <div class="examples">
+        <h3>同じ大きさの2部品に異なる密度を設定する</h3>
+        <p>画面下の一覧で部品を1つ選ぶたびに、密度を入れて［計算］します。両方の計算が済んだら［全体］を選び、密度欄が「部品別」になっていることを確認してもう一度計算します。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/mass-choices.png" aria-label="画像を拡大　部品を選ぶ">
+              <img src="img/mass-choices.png" width="1200" height="800" alt="部品を選ぶ。［全体］と部品名の一覧から対象を切り替えます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>部品を選ぶ</strong>［全体］と部品名の一覧から対象を切り替えます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/mass-one.png" aria-label="画像を拡大　1番の部品に 1 を入力">
+              <img src="img/mass-one.png" width="1200" height="800" alt="1番の部品に 1 を入力。体積6,000 mm³は6 cm³。質量は6 gです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>1番の部品に 1 を入力</strong>体積6,000 mm³は6 cm³。質量は6 gです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/mass-three.png" aria-label="画像を拡大　2番の部品に 3 を入力">
+              <img src="img/mass-three.png" width="1200" height="800" alt="2番の部品に 3 を入力。同じ6 cm³でも質量は18 gになります。" loading="lazy">
+
+            </a>
+            <figcaption><strong>2番の部品に 3 を入力</strong>同じ6 cm³でも質量は18 gになります。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">2部品の質量は合計24 gです。中心がX＝0 mmと40 mmにあるため、体積中心は20 mm、重心は重い部品側の30 mmになります。画面で部品を分解・移動しても原本の位置で計算します。</p>
+      </div>
+      <div class="examples">
+        <h3>数値の一部が表示されないとき</h3>
+        <p>体積を調べるだけなら、密度を入力せずに［計算］します。質量を確定するには、対象となる全部品に密度が必要です。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/mass-unset.png" aria-label="画像を拡大　密度が未設定">
+              <img src="img/mass-unset.png" width="1200" height="800" alt="密度が未設定。閉じた立体の表面積・体積・体積中心を先に確認できます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>密度が未設定</strong>閉じた立体の表面積・体積・体積中心を先に確認できます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/mass-open.png" aria-label="画像を拡大　閉じていない面">
+              <img src="img/mass-open.png" width="1200" height="800" alt="閉じていない面。表面積を確認できます。囲まれた空間がないため、体積と質量は未確定です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>閉じていない面</strong>表面積を確認できます。囲まれた空間がないため、体積と質量は未確定です。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">［全体］に新しい密度を入力して計算すると、個別の設定が同じ値で置き換わります。［密度を解除］で指定を外せます。組立では配置ごとに加算するため、重なった領域があれば各部品に含めて計算します。メッシュの閉立体には「近似」と表示します。</p>
+<p class="pathway"><a class="jump" href="#save-exact">保存後の体積を比べる<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#properties">面積・体積・質量特性を図で見る →</a></p>
+    </article>
+    <article id="gaps" aria-labelledby="title-gaps">
+      <div class="top"><h2 id="title-gaps">2つの穴のすき間と軸間距離を読み分ける</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/gaps.png" aria-label="穴の縁を2本選び、最短距離25 mmと軸間距離34 mmを表示した画面を拡大">
+          <img src="img/gaps.png" width="1200" height="800" alt="穴の縁を2本選び、最短距離25 mmと軸間距離34 mmを表示した画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:20.25%;--ay:86.875%;--w:4%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:19.417%;--y:82%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:49.75%;--ay:32.25%;--w:17.167%;--h:17.75%"></span><span aria-hidden="true" class="pin" style="--x:60.5%;--y:29.625%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:24.25%;--ay:90.625%;--w:48%;--h:3.25%"></span><span aria-hidden="true" class="pin" style="--x:45.917%;--y:82.375%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］で［辺］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>左奥とその右の穴の縁を選ぶ</li>
+          <li><b aria-hidden="true">3</b>最短距離と軸間距離を確認</li>
+      </ol>
+      <p class="note">直径10 mmと8 mmの穴で、平行な軸の間隔は34 mmです。縁から縁までの最短距離は、34 mmから半径5 mmと4 mmを引いた25 mm。図上の寸法は25 mmで、軸間距離は画面下に並んでいます。</p>
+      <div class="examples">
+        <h3>中心どうしを測る</h3>
+        <p>消しゴムを押して［点］に切り替え、1つ目の穴の中心を選びます。2つ目の円の内側に緑の「中心」が出たらクリックします。</p>
+        <div class="sequence frames-4">
+          <figure>
+            <a class="shot" href="img/center-first.png" aria-label="画像を拡大　基準にする穴の中心">
+              <img src="img/center-first.png" width="1200" height="800" alt="基準にする穴の中心。左奥の中心は X＝−34、Y＝16、Z＝20 mm です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>基準にする穴の中心</strong>左奥の中心は X＝−34、Y＝16、Z＝20 mm です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/center-second.png" aria-label="画像を拡大　2つ目の候補を確認">
+              <img src="img/center-second.png" width="1200" height="800" alt="2つ目の候補を確認。縁や内壁を指していないか、緑の候補名を確認します。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:56.333%;--ay:37.875%;--w:7.750%;--h:7.250%"></span>
+            </a>
+            <figcaption><strong>2つ目の候補を確認</strong>縁や内壁を指していないか、緑の候補名を確認します。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/center-gap.png" aria-label="画像を拡大　横並びの2穴">
+              <img src="img/center-gap.png" width="1200" height="800" alt="横並びの2穴。ΔX＝34 mm、ΔY＝ΔZ＝0 mm。距離は軸間距離と同じ34 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>横並びの2穴</strong>ΔX＝34 mm、ΔY＝ΔZ＝0 mm。距離は軸間距離と同じ34 mmです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/center-skew.png" aria-label="画像を拡大　斜めに離れた2穴">
+              <img src="img/center-skew.png" width="1200" height="800" alt="斜めに離れた2穴。ΔX＝68、ΔY＝32、ΔZ＝0 mm。直線距離は75.1532 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>斜めに離れた2穴</strong>ΔX＝68、ΔY＝32、ΔZ＝0 mm。直線距離は75.1532 mmです。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">ΔX、ΔY、ΔZは、それぞれの軸に沿った座標差の絶対値です。X方向の穴ピッチだけを知りたいときは、距離と分けてΔXを読みます。</p>
+      </div>
+      <div class="examples">
+        <h3>円の縁と円筒の内壁を選ぶ</h3>
+        <p>縁の代わりに［面］で内壁を選べます。片方ずつ異なる種類にしたいときは1つ目の選択後に切り替えます。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/gap-walls.png" aria-label="画像を拡大　内壁を2面選択">
+              <img src="img/gap-walls.png" width="1200" height="800" alt="内壁を2面選択。最短距離25 mm、軸間距離34 mmを確認できます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>内壁を2面選択</strong>最短距離25 mm、軸間距離34 mmを確認できます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/gap-wall-edge.png" aria-label="画像を拡大　縁と内壁を選択">
+              <img src="img/gap-wall-edge.png" width="1200" height="800" alt="縁と内壁を選択。この組み合わせでもすき間と軸間距離を読み取れます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>縁と内壁を選択</strong>この組み合わせでもすき間と軸間距離を読み取れます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/gap-tangent.png" aria-label="画像を拡大　円周上の別の位置で選択">
+              <img src="img/gap-tangent.png" width="1200" height="800" alt="円周上の別の位置で選択。距離が同じでも、選択位置の接線どうしの角度は変わります。" loading="lazy">
+
+            </a>
+            <figcaption><strong>円周上の別の位置で選択</strong>距離が同じでも、選択位置の接線どうしの角度は変わります。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">角度欄の「選択点の接線／接平面」は穴の軸どうしの角度を表しません。2つの穴の高さや向きが違う場合は、入口の中心間距離と軸間距離にも差が出ます。</p>
+<p class="pathway"><a class="jump" href="#depth">穴の深さを調べる<span aria-hidden="true"> →</span></a><a class="jump" href="#faces">穴から面まで測る<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#distance">距離と角度を図で見る →</a></p>
+    </article>
+    <article id="mesh-measure" aria-labelledby="title-mesh-measure">
+      <div class="top"><h2 id="title-mesh-measure">3MFやSTLで測った値の意味を確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/mesh-measure.png" aria-label="3MFの三角形から同じ円筒の内壁をたどり、貫通穴を近似で測った結果を拡大">
+          <img src="img/mesh-measure.png" width="1200" height="800" alt="3MFの三角形から同じ円筒の内壁をたどり、貫通穴を近似で測った結果" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:24.25%;--ay:86.875%;--w:3.917%;--h:3.375%"></span><span aria-hidden="true" class="pin" style="--x:25%;--y:82.125%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:43.75%;--ay:28.875%;--w:6.417%;--h:6.5%"></span><span aria-hidden="true" class="pin" style="--x:38.667%;--y:25.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:48.75%;--ay:92%;--w:95.833%;--h:5.375%"></span><span aria-hidden="true" class="pin" style="--x:69.333%;--y:83.375%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［測長］で［面］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>左奥の貫通穴の内壁を選ぶ</li>
+          <li><b aria-hidden="true">3</b>結果の「近似」と単位を確認</li>
+      </ol>
+      <p class="note">STEPの穴付きの板を、単位を持つ3MFに変換して開いた例です。両側の円とつながった内壁を確認できた貫通穴では、直径と深さに「近似」が付きます。見やすいように拡大し、穴の縁のすぐ内側を選びます。</p>
+      <div class="examples">
+        <h3>形状をどう読み取れたかを比べる</h3>
+        <p>測りたい穴が同じでも、読み込んだ形式や面の状態によって分かることが変わります。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/tube-original.png" aria-label="画像を拡大　STEPの中空部品">
+              <img src="img/tube-original.png" width="1200" height="800" alt="STEPの中空部品。内壁を選ぶと、円筒の直径12 mm、面積753.9822 mm²、貫通穴の深さ20 mmが「原本」で出ます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>STEPの中空部品</strong>内壁を選ぶと、円筒の直径12 mm、面積753.9822 mm²、貫通穴の深さ20 mmが「原本」で出ます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/mesh-bottom.png" aria-label="画像を拡大　3MFの底がある穴">
+              <img src="img/mesh-bottom.png" width="1200" height="800" alt="3MFの底がある穴。貫通を確認できない場合は、選んだ三角形の面積だけが出ます。深さが0という意味ではありません。" loading="lazy">
+
+            </a>
+            <figcaption><strong>3MFの底がある穴</strong>貫通を確認できない場合は、選んだ三角形の面積だけが出ます。深さが0という意味ではありません。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/volume-3mf.png" aria-label="画像を拡大　閉じた3MF">
+              <img src="img/volume-3mf.png" width="1200" height="800" alt="閉じた3MF。三角形で囲われた体積は近似です。変換前の精密な値と差が出ることがあります。" loading="lazy">
+
+            </a>
+            <figcaption><strong>閉じた3MF</strong>三角形で囲われた体積は近似です。変換前の精密な値と差が出ることがあります。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="examples">
+        <h3>単位が分からない場合と、面が開いている場合</h3>
+        <p>寸法を使う前に、画面下で「単位未定義」や「測定不可」の有無を確認します。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/mesh-stl.png" aria-label="画像を拡大　STLの体積">
+              <img src="img/mesh-stl.png" width="1200" height="800" alt="STLの体積。座標が残っていても単位は未定義です。mmの図面と同じ縮尺だと判断するには、作成元での確認が必要です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>STLの体積</strong>座標が残っていても単位は未定義です。mmの図面と同じ縮尺だと判断するには、作成元での確認が必要です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/mesh-open.png" aria-label="画像を拡大　1面だけのOBJ">
+              <img src="img/mesh-open.png" width="1200" height="800" alt="1面だけのOBJ。面積は確認できます。閉じていないので体積、質量、重心、慣性は表示できません。" loading="lazy">
+
+            </a>
+            <figcaption><strong>1面だけのOBJ</strong>面積は確認できます。閉じていないので体積、質量、重心、慣性は表示できません。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">表示される小数の桁数は精度の保証ではありません。加工に使う寸法や段付き穴の詳細は、元の立体を開き「原本」の表示と単位を確認してください。</p>
+<p class="pathway"><a class="jump" href="#depth">原本の段付き穴を測る<span aria-hidden="true"> →</span></a><a class="jump" href="#save-menu">単位を指定して保存<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#shape">メッシュ・サーフェス・ソリッドを図で見る →</a></p>
+    </article>
+    <article id="markup" aria-labelledby="title-markup">
+      <div class="top"><h2 id="title-markup">気になる箇所に文字や矢印を付ける</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/markup.png" aria-label="穴加工の確認用に文字、矢印、図形と固定した測定結果を付けた実画面を拡大">
+          <img src="img/markup.png" width="1200" height="800" alt="穴加工の確認用に文字、矢印、図形と固定した測定結果を付けた実画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:58.25%;--ay:10.5%;--w:3.5%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:56.167%;--y:14.375%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:18.75%;--ay:92.375%;--w:37.167%;--h:4.875%"></span><span aria-hidden="true" class="pin" style="--x:38.667%;--y:88.375%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:66.833%;--ay:49.625%;--w:15%;--h:21.5%"></span><span aria-hidden="true" class="pin" style="--x:75.417%;--y:41.875%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>測長の右の鉛筆を押す</li>
+          <li><b aria-hidden="true">2</b>下段で道具と色を選ぶ</li>
+          <li><b aria-hidden="true">3</b>図形は始点からドラッグ</li>
+      </ol>
+      <p class="note">［テキスト］では文字を入力してから、置きたい場所をクリックします。立体では部品の上から描き始めてください。［矢印］は始点から先端へ、［円］は中心から外へ、［矩形］は対角へドラッグします。［自由線］ではドラッグした軌跡が残ります。</p>
+      <div class="examples">
+        <h3>文字と色を使い分ける</h3>
+        <p>この例では、段付き穴を赤い矢印と円で示し、別の加工箇所は黄色で囲みます。円の大きさや矢印は確認用の目印です。寸法も必要なときは［測長］で求めた結果を［固定］します。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/markup-input.png" aria-label="画像を拡大　文字を入力">
+              <img src="img/markup-input.png" width="1200" height="800" alt="文字を入力。鉛筆を押し、［テキスト］の入力欄に「段の深さを確認」と入れます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:32.000%;--ay:92.500%;--w:14.417%;--h:4.000%"></span>
+            </a>
+            <figcaption><strong>文字を入力</strong>鉛筆を押し、［テキスト］の入力欄に「段の深さを確認」と入れます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/markup-tools.png" aria-label="画像を拡大　色と線幅を使い分ける">
+              <img src="img/markup-tools.png" width="1200" height="800" alt="色と線幅を使い分ける。色見本を選び、線幅を調整して別の箇所に矩形や自由線を描きます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:29.750%;--ay:92.250%;--w:14.000%;--h:4.750%"></span>
+            </a>
+            <figcaption><strong>色と線幅を使い分ける</strong>色見本を選び、線幅を調整して別の箇所に矩形や自由線を描きます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">書き込み先は原本と同じフォルダーです。書き込めないと表示されたら、書き込み可能な場所に原本と既存の注釈ファイルを揃えてから開き直します。</p>
+      </div>
+      <p class="caution"><strong>編集を引き継ぐときは2ファイルを渡します。</strong>例えば <code>部品.step</code> と <code>部品.step.markup.json</code> です。元の拡張子も名前に残します。原本が変わった場合や、他の人が注釈を更新した場合は、内容を照合してから開き直してください。</p>
+<p class="pathway"><a class="jump" href="#markup-revise">注釈を変更・削除する<span aria-hidden="true"> →</span></a><a class="jump" href="#markup-pages">PDFの別ページに書く<span aria-hidden="true"> →</span></a><a class="jump" href="#offline-save">注釈を見せる<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#notes">注釈とオフライン共有を図で見る →</a></p>
+    </article>
+    <article id="markup-revise" aria-labelledby="title-markup-revise">
+      <div class="top"><h2 id="title-markup-revise">保存済みの注釈を選び直して編集する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/markup-revise.png" aria-label="原本を開き直し、段付き穴を示す文字を選択して編集できる状態を拡大">
+          <img src="img/markup-revise.png" width="1200" height="800" alt="原本を開き直し、段付き穴を示す文字を選択して編集できる状態" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:2%;--ay:92.375%;--w:3.333%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:5.667%;--y:84.625%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:52.417%;--ay:35.125%;--w:10.417%;--h:4.5%"></span><span aria-hidden="true" class="pin" style="--x:52.5%;--y:28.25%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:40.083%;--ay:92.375%;--w:33.25%;--h:4.5%"></span><span aria-hidden="true" class="pin" style="--x:54.417%;--y:85%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>鉛筆を押し［選択］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>直す文字をクリック</li>
+          <li><b aria-hidden="true">3</b>入力欄を直して［変更］</li>
+      </ol>
+      <p class="note">原本を開くと、同じフォルダーの注釈が自動で戻ります。位置だけを変えるときは、［選択］のまま文字や線をつかんでドラッグします。間違って動かさないように、目的の注釈を選んでから色や線幅を変更します。</p>
+      <div class="examples">
+        <h3>立体と平面図の修正例</h3>
+        <p>確認が済んだ箇所では、依頼文を測定結果に書き換えると、次に開いた人にも確認内容が伝わります。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/markup-done.png" aria-label="画像を拡大　立体の確認結果">
+              <img src="img/markup-done.png" width="1200" height="800" alt="立体の確認結果。「深さ15 mm 確認済」に書き換えた例です。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:54.000%;--ay:35.125%;--w:13.083%;--h:5.125%"></span>
+            </a>
+            <figcaption><strong>立体の確認結果</strong>「深さ15 mm 確認済」に書き換えた例です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/drawing-mark.png" aria-label="画像を拡大　平面図の確認依頼">
+              <img src="img/drawing-mark.png" width="1200" height="800" alt="平面図の確認依頼。円に矢印を付け、確認する箇所を示しています。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:28.417%;--ay:22.750%;--w:13.083%;--h:9.875%"></span>
+            </a>
+            <figcaption><strong>平面図の確認依頼</strong>円に矢印を付け、確認する箇所を示しています。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/drawing-checked.png" aria-label="画像を拡大　平面図の修正後">
+              <img src="img/drawing-checked.png" width="1200" height="800" alt="平面図の修正後。「直径40 mm 確認済」に変更し、円と矢印は残しました。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:30.250%;--ay:22.750%;--w:14.583%;--h:9.875%"></span>
+            </a>
+            <figcaption><strong>平面図の修正後</strong>「直径40 mm 確認済」に変更し、円と矢印は残しました。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">消すときは対象を選び［削除］を押します。［注釈を非表示］は確認用の一時的な切り替えです。内容はそのまま保存され、再び表示できます。</p>
+      </div>
+      <p class="caution">同じ名前のSTEPとDXFが同じフォルダーにあっても、注釈は拡張子ごとに分かれます。最後の注釈を削除すると、その原本の .markup.json も削除されます。</p>
+<p class="pathway"><a class="jump" href="#markup">文字や線を追加<span aria-hidden="true"> →</span></a><a class="jump" href="#depth">測定値を固定<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#notes">注釈とオフライン共有を図で見る →</a></p>
     </article>
     <article id="arc" aria-labelledby="title-arc">
       <div class="top"><h2 id="title-arc">円弧の長さと角度を確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -429,6 +1388,7 @@
       </ol>
       <p class="note">円弧を選ぶと弧長と中心角を確認できます。辺に沿ってマウスを動かし、端点や中点から離れた位置で辺全体を選びます。周上の1点を選ぶ場合は辺から少し離すか［点］を指定します。</p>
       <p class="caution">DXFで始角0°から終角360°まで指定した円弧は円として扱います。<a href="#parasolid">Parasolidの原本を確認</a>できると、円・円弧に加え、対応する面や辺も原本から測れます。表示用の三角形から測る値は近似です。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#curves">円と曲線を図で見る →</a></p>
     </article>
     <article id="ellipse" aria-labelledby="title-ellipse">
       <div class="top"><h2 id="title-ellipse">楕円の長径・短径と周長を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -446,6 +1406,81 @@
           <li><b aria-hidden="true">3</b>長径・短径・周長を確認</li>
       </ol>
       <p class="note">楕円弧では、選択した区間の弧長も確認できます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#curves">円と曲線を図で見る →</a></p>
+    </article>
+    <article id="curves" aria-labelledby="title-curves">
+      <div class="top"><h2 id="title-curves">円弧・楕円弧の長さと一周の長さを区別する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/curves.png" aria-label="図面の半円を選択し、直径40 mm、弧長62.8319 mm、中心角180度と円周長を表示した画面を拡大">
+          <img src="img/curves.png" width="1200" height="800" alt="図面の半円を選択し、直径40 mm、弧長62.8319 mm、中心角180度と円周長を表示した画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:20.333%;--ay:89.5%;--w:3.833%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:19.667%;--y:82.875%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:49.917%;--ay:26.875%;--w:14.667%;--h:13.5%"></span><span aria-hidden="true" class="pin" style="--x:59.75%;--y:20.75%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:30.167%;--ay:93.125%;--w:59.917%;--h:3.25%"></span><span aria-hidden="true" class="pin" style="--x:49.833%;--y:85.75%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>図面の［測長］で［辺］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>上段中央の半円をクリック</li>
+          <li><b aria-hidden="true">3</b>弧長・中心角・円周長を確認</li>
+      </ol>
+      <p class="note">半径20 mmの半円です。実際にある弧の長さは62.8319 mm。中心角は180°で、同じ半径の円を一周すると125.6637 mmです。材料の切断長を読むときは、選んだ区間の「弧長」を使います。</p>
+      <div class="examples">
+        <h3>図面上で形が違う線を順に選ぶ</h3>
+        <p>1本ずつ測るときは消しゴムでクリアし、［辺］を選んでから次の線をクリックします。2本続けて選ぶと距離や角度に切り替わります。</p>
+        <div class="sequence frames-4">
+          <figure>
+            <a class="shot" href="img/curve-full.png" aria-label="画像を拡大　円">
+              <img src="img/curve-full.png" width="1200" height="800" alt="円。上段左。直径40 mm、半径20 mm。円周長は半円の弧長の2倍です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>円</strong>上段左。直径40 mm、半径20 mm。円周長は半円の弧長の2倍です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/curve-part.png" aria-label="画像を拡大　円弧">
+              <img src="img/curve-part.png" width="1200" height="800" alt="円弧。下段中央。半径15 mm、中心角120°で、弧長31.4159 mmは円周の3分の1です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>円弧</strong>下段中央。半径15 mm、中心角120°で、弧長31.4159 mmは円周の3分の1です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/curve-oval.png" aria-label="画像を拡大　楕円">
+              <img src="img/curve-oval.png" width="1200" height="800" alt="楕円。上段右。長径60 mm、短径30 mmはそれぞれ端から端までの全幅。周長は145.3267 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>楕円</strong>上段右。長径60 mm、短径30 mmはそれぞれ端から端までの全幅。周長は145.3267 mmです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/curve-quarter.png" aria-label="画像を拡大　楕円弧">
+              <img src="img/curve-quarter.png" width="1200" height="800" alt="楕円弧。下段右。長径48 mm、短径24 mm。弧長29.0653 mmと楕円周長116.2614 mmを分けて表示します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>楕円弧</strong>下段右。長径48 mm、短径24 mm。弧長29.0653 mmと楕円周長116.2614 mmを分けて表示します。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="examples">
+        <h3>多角形は1辺ずつ測ります</h3>
+        <p>下段左の正六角形で、1本だけ選んだ場合と2本選んだ場合を比べます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/curve-hex.png" aria-label="画像を拡大　六角形の1辺">
+              <img src="img/curve-hex.png" width="1200" height="800" alt="六角形の1辺。辺長は20 mm。円の直径や円周長は表示しません。" loading="lazy">
+
+            </a>
+            <figcaption><strong>六角形の1辺</strong>辺長は20 mm。円の直径や円周長は表示しません。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/curve-hex-pair.png" aria-label="画像を拡大　隣り合う2辺">
+              <img src="img/curve-hex-pair.png" width="1200" height="800" alt="隣り合う2辺。辺の方向どうしの小さい角は60°です。六角形の内角120°とは区別します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>隣り合う2辺</strong>辺の方向どうしの小さい角は60°です。六角形の内角120°とは区別します。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">円弧や楕円弧の区間を調べるときは線を1つだけ選びます。分割した線分を使って2対象の距離や角度を求めた場合は「近似」と表示されます。</p>
+<p class="pathway"><a class="jump" href="#junction">円の交点と接触点<span aria-hidden="true"> →</span></a><a class="jump" href="#gaps">穴の間隔を測る<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#curves">円と曲線を図で見る →</a></p>
     </article>
     <article id="cut-y" aria-labelledby="title-cut-y">
       <div class="top"><h2 id="title-cut-y">2本の軸を通る断面を見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -464,6 +1499,7 @@
       </ol>
       <p class="note">［平面］を外すと切り口が見やすくなります。［断面を塗る］は閉じた部分だけを塗り、穴は残します。</p>
       <p class="pathway"><a class="jump" href="#cut-planes">3つの平面と反転・正対を比べる<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="cut-planes" aria-labelledby="title-cut-planes">
       <div class="top"><h2 id="title-cut-planes">切る向きと残す側を変える</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -471,21 +1507,21 @@
         <h3>下のボタンで切断面を選ぶ</h3>
         <div class="sequence frames-3">
           <figure>
-            <a class="shot" href="img/plane-xy.png" aria-label="歯車を水平に切るXY平面を拡大">
+            <a class="shot" href="img/plane-xy.png" aria-label="画像を拡大　歯車を水平に切るXY平面">
               <img src="img/plane-xy.png" width="1200" height="800" alt="歯車を水平に切るXY平面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:5%;--ay:92.375%;--w:3.583%;--h:4.625%"></span>
             </a>
             <figcaption><strong>XY</strong>歯の輪郭を見る</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/plane-yz.png" aria-label="大歯車側を残したYZ平面を拡大">
+            <a class="shot" href="img/plane-yz.png" aria-label="画像を拡大　大歯車側を残したYZ平面">
               <img src="img/plane-yz.png" width="1200" height="800" alt="大歯車側を残したYZ平面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:8.75%;--ay:92.375%;--w:3.583%;--h:4.625%"></span>
             </a>
             <figcaption><strong>YZ</strong>左右を分ける</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/plane-xz.png" aria-label="2つの軸が見えるXZ平面を拡大">
+            <a class="shot" href="img/plane-xz.png" aria-label="画像を拡大　2つの軸が見えるXZ平面">
               <img src="img/plane-xz.png" width="1200" height="800" alt="2つの軸が見えるXZ平面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:12.583%;--ay:92.375%;--w:3.583%;--h:4.625%"></span>
             </a>
@@ -497,21 +1533,21 @@
         <h3>XZのまま切り口を見やすくする</h3>
         <div class="sequence frames-3">
           <figure>
-            <a class="shot" href="img/plane-hidden.png" aria-label="半透明の平面を隠した軸と底板の切り口を拡大">
+            <a class="shot" href="img/plane-hidden.png" aria-label="画像を拡大　半透明の平面を隠した軸と底板の切り口">
               <img src="img/plane-hidden.png" width="1200" height="800" alt="半透明の平面を隠した軸と底板の切り口" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:45%;--ay:92.375%;--w:4.583%;--h:3.5%"></span><span aria-hidden="true" class="pin" style="--x:45.917%;--y:87.5%">1</span>
             </a>
             <figcaption><strong>1　［平面］を外す</strong>切り口を確認</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/plane-flip.png" aria-label="残す半分を反対側に変えた歯車を拡大">
+            <a class="shot" href="img/plane-flip.png" aria-label="画像を拡大　残す半分を反対側に変えた歯車">
               <img src="img/plane-flip.png" width="1200" height="800" alt="残す半分を反対側に変えた歯車" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:37.917%;--ay:92.375%;--w:3.083%;--h:4.125%"></span><span aria-hidden="true" class="pin" style="--x:40%;--y:87.75%">2</span>
             </a>
             <figcaption><strong>2　［反転］</strong>残す側を入れ替える</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/plane-front.png" aria-label="切断面に向き直った軸と底板を拡大">
+            <a class="shot" href="img/plane-front.png" aria-label="画像を拡大　切断面に向き直った軸と底板">
               <img src="img/plane-front.png" width="1200" height="800" alt="切断面に向き直った軸と底板" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:41.25%;--ay:92.375%;--w:3.083%;--h:4.125%"></span><span aria-hidden="true" class="pin" style="--x:43.333%;--y:87.75%">3</span>
             </a>
@@ -520,6 +1556,7 @@
         </div>
       </div>
       <p class="note">切断しているのは表示だけです。画面下の［×］で断面表示を終えます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="move" aria-labelledby="title-move">
       <div class="top"><h2 id="title-move">小歯車だけを動かす</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -537,6 +1574,7 @@
           <li><b aria-hidden="true">3</b>矢印をドラッグ</li>
       </ol>
       <p class="note">部品を右クリックして「元の位置に戻す」を選ぶと、その部品だけ戻せます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#view">視点・断面と組立を図で見る →</a></p>
     </article>
     <article id="drawing" aria-labelledby="title-drawing">
       <div class="top"><h2 id="title-drawing">軸受台の三面図を見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -554,9 +1592,242 @@
           <li><b aria-hidden="true">3</b>全体表示</li>
       </ol>
       <p class="note">平面図ではホイールで拡大し、細かい注記を確認できます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#drafting">図面と注記を図で見る →</a></p>
+    </article>
+    <article id="markup-pages" aria-labelledby="title-markup-pages">
+      <div class="top"><h2 id="title-markup-pages">複数ページのPDFに別々の注釈を付ける</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/markup-pages.png" aria-label="2ページのPDFを開き、青い2ページ目に「裏面：青」を配置した状態を拡大">
+          <img src="img/markup-pages.png" width="1200" height="800" alt="2ページのPDFを開き、青い2ページ目に「裏面：青」を配置した状態" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:39.25%;--ay:10.5%;--w:10.583%;--h:5.25%"></span><span aria-hidden="true" class="pin" style="--x:40.667%;--y:18.875%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:30.583%;--ay:10.5%;--w:3.25%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:27.167%;--y:18.25%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:45.25%;--ay:38.375%;--w:8.083%;--h:5.375%"></span><span aria-hidden="true" class="pin" style="--x:53.917%;--y:37.625%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>矢印でページを選ぶ</li>
+          <li><b aria-hidden="true">2</b>鉛筆を押して文字を入力</li>
+          <li><b aria-hidden="true">3</b>置く位置をクリック</li>
+      </ol>
+      <p class="note">ページ番号が「2 / 2」になっていることを確認してから、［テキスト］で「裏面：青」と入力します。別のページに切り替えたら、必要に応じてもう一度鉛筆を押します。</p>
+      <div class="examples">
+        <h3>保存後のページを確かめる</h3>
+        <p>ページごとに注釈を置いたら、PDFを開き直し、矢印で前後のページを見比べます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/pdf-front.png" aria-label="画像を拡大　1ページ目">
+              <img src="img/pdf-front.png" width="1200" height="800" alt="1ページ目。赤い面の上に「表面：赤」があります。" loading="lazy">
+
+            </a>
+            <figcaption><strong>1ページ目</strong>赤い面の上に「表面：赤」があります。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/pdf-back.png" aria-label="画像を拡大　2ページ目">
+              <img src="img/pdf-back.png" width="1200" height="800" alt="2ページ目。青い面には「裏面：青」だけが表示されます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>2ページ目</strong>青い面には「裏面：青」だけが表示されます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">全ページの注釈を1つの .markup.json に記録します。例えば図面.pdfの隣には図面.pdf.markup.json が作られます。</p>
+      </div>
+      <p class="caution">元のPDFをほかのPDFビューアで開いても、CADLensで付けた注釈は表示されません。注釈も一緒に見せる場合は、ページ移動ができるHTMLを保存して渡します。</p>
+<p class="pathway"><a class="jump" href="#offline-save">PDFをHTMLで渡す<span aria-hidden="true"> →</span></a><a class="jump" href="#markup-revise">注釈を直す<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#drafting">図面と注記を図で見る →</a></p>
+    </article>
+    <article id="esp32" aria-labelledby="title-esp32">
+      <div class="top"><h2 id="title-esp32">ESP32用基板でガーバーZIPの内容を確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/esp32.png" aria-label="ESP32用I/O基板の表面に並ぶコネクター、配線と四隅の取付穴を拡大">
+          <img src="img/esp32.png" width="1200" height="800" alt="ESP32用I/O基板の表面に並ぶコネクター、配線と四隅の取付穴" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:2%;--ay:10.5%;--w:3.5%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:5.417%;--y:14.625%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:10.833%;--ay:97.5%;--w:20.833%;--h:3.75%"></span><span aria-hidden="true" class="pin" style="--x:22.417%;--y:92.375%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:39.25%;--ay:10.5%;--w:3.333%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:37.583%;--y:17%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>製造データのZIPを開く</li>
+          <li><b aria-hidden="true">2</b>外形と表示面を確認</li>
+          <li><b aria-hidden="true">3</b>表裏を切り替える</li>
+      </ol>
+      <p class="note">例はESP32用のI/O基板です。ガーバー（RS-274X）7ファイルと、めっき穴用・非めっき穴用のExcellonドリル2ファイルをまとめたZIPを使います。ZIPをCADLensにドラッグするか、左上の［開く］から選びます。</p>
+      <div class="examples">
+        <h3>表と裏で同じ穴を追う</h3>
+        <p>［表裏切替］で基板を裏返しても、取付穴の中心から基板の端までの距離は変わりません。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/esp32-back.png" aria-label="画像を拡大　裏面の仕上がり">
+              <img src="img/esp32-back.png" width="1200" height="800" alt="裏面の仕上がり。配線や端子を目印にして、裏側から四隅の取付穴を探します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>裏面の仕上がり</strong>配線や端子を目印にして、裏側から四隅の取付穴を探します。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/esp32-height.png" aria-label="画像を拡大　上下の取付ピッチは80 mm">
+              <img src="img/esp32-height.png" width="1200" height="800" alt="上下の取付ピッチは80 mm。外形と非めっきドリルの2層を表示し、［測長］の［点］で上下の穴の中心を選びます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>上下の取付ピッチは80 mm</strong>外形と非めっきドリルの2層を表示し、［測長］の［点］で上下の穴の中心を選びます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">この例の外形は横140 mm、縦90 mm。取付穴の中心はそれぞれ角から内側へ縦横5 mmずつの位置にあります。</p>
+      </div>
+      <div class="examples">
+        <h3>直径3.6 mmと3.2 mmの違い</h3>
+        <p>同じ位置にレジストの開口とドリルの円があります。［層別表示］の一覧で外形と測りたい層だけを残し、［測長］で円の輪郭を1つ選びます。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/esp32-mask.png" aria-label="画像を拡大　表面レジストの開口は直径3.6 mm">
+              <img src="img/esp32-mask.png" width="1200" height="800" alt="表面レジストの開口は直径3.6 mm。基板の表面でレジストを塗らない範囲を示します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>表面レジストの開口は直径3.6 mm</strong>基板の表面でレジストを塗らない範囲を示します。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/esp32-drill.png" aria-label="画像を拡大　非めっきドリルは直径3.2 mm">
+              <img src="img/esp32-drill.png" width="1200" height="800" alt="非めっきドリルは直径3.2 mm。取付穴の径を調べるときはこちらの層を使います。" loading="lazy">
+
+            </a>
+            <figcaption><strong>非めっきドリルは直径3.2 mm</strong>取付穴の径を調べるときはこちらの層を使います。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">この例では開口の半径が取付穴より0.2 mm大きく、仕上がり表示で重なった円を選ぶと直径を取り違えることがあります。</p>
+      </div>
+      <div class="examples">
+        <h3>左右の穴の間隔を測る</h3>
+        <p>左右の取付穴で、輪郭と中心をそれぞれ選んで距離の違いを確認します。測り直す前に消しゴムのボタンで選択を解除します。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/esp32-spacing.png" aria-label="画像を拡大　輪郭の間は約126.8 mm">
+              <img src="img/esp32-spacing.png" width="1200" height="800" alt="輪郭の間は約126.8 mm。2つの円の輪郭を選ぶと、最も近い縁どうしの距離が近似値で表示されます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>輪郭の間は約126.8 mm</strong>2つの円の輪郭を選ぶと、最も近い縁どうしの距離が近似値で表示されます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/esp32-centers.png" aria-label="画像を拡大　中心の間は130 mm">
+              <img src="img/esp32-centers.png" width="1200" height="800" alt="中心の間は130 mm。［点］に切り替え、左右の円の中心を順に選びます。下段に［中心 → 中心］と出ることを確認します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>中心の間は130 mm</strong>［点］に切り替え、左右の円の中心を順に選びます。下段に［中心 → 中心］と出ることを確認します。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">ねじ穴の取付ピッチを確認するには中心間を使います。ここでは130 mmから直径3.2 mmを引くと輪郭間の値になります。</p>
+      </div>
+      <p class="caution">外形や穴が表示されない場合は、外形層とドリルがZIPに入っているか、同じ版のデータかを確認してください。色はCADLensで見やすくした表示例です。実物のレジストや端子の色は発注条件で確認します。</p>
+<p class="pathway"><a class="jump" href="#esp32-stack">ESP32の層を離して見る<span aria-hidden="true"> →</span></a><a class="jump" href="#drill">穴の測り方<span aria-hidden="true"> →</span></a><a class="jump" href="#board-export">平面形状を保存<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#pcb">基板とガーバーを図で見る →</a></p>
+    </article>
+    <article id="esp32-stack" aria-labelledby="title-esp32-stack">
+      <div class="top"><h2 id="title-esp32-stack">表裏の銅箔を離して配線と穴の重なりを見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/esp32-stack.png" aria-label="ESP32用基板の製造層を色分けし、層を離して斜めから確認した実画面を拡大">
+          <img src="img/esp32-stack.png" width="1200" height="800" alt="ESP32用基板の製造層を色分けし、層を離して斜めから確認した実画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:50.5%;--ay:10.5%;--w:3.417%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:53.833%;--y:17.125%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:83.667%;--ay:23.125%;--w:7.5%;--h:3.625%"></span><span aria-hidden="true" class="pin" style="--x:76.25%;--y:22.5%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:88.333%;--ay:26.25%;--w:16.5%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:75.833%;--y:30.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［層別表示］を押す</li>
+          <li><b aria-hidden="true">2</b>［疑似3D］をオン</li>
+          <li><b aria-hidden="true">3</b>層間隔を変えて回転</li>
+      </ol>
+      <p class="note">右の一覧が見えないときは、［製造層］を押します。シルクやレジストを一度非表示にして、銅箔とドリルだけを残すと配線を追いやすくなります。［疑似3D］で層を離したら、ドラッグで角度を変えます。</p>
+      <div class="examples">
+        <h3>配線を追うときの表示例</h3>
+        <p>下の2画面では同じガーバーZIPを使っています。層のチェックを切り替えながら、表裏の配線と端子の位置を比べてください。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/esp32-layers.png" aria-label="画像を拡大　平面で重ねる">
+              <img src="img/esp32-layers.png" width="1200" height="800" alt="平面で重ねる。色分けと右の一覧で、どの図形がどの層にあるかを見ます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>平面で重ねる</strong>色分けと右の一覧で、どの図形がどの層にあるかを見ます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/esp32-isolate.png" aria-label="画像を拡大　配線を絞り込む">
+              <img src="img/esp32-isolate.png" width="1200" height="800" alt="配線を絞り込む。銅箔と穴の位置を確認しやすくした状態です。" loading="lazy">
+
+            </a>
+            <figcaption><strong>配線を絞り込む</strong>銅箔と穴の位置を確認しやすくした状態です。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">［疑似3D］をオフにすると平面の視点に戻ります。小さな穴を選びにくいときは、不要な層を外してからホイールで拡大します。</p>
+      </div>
+      <p class="caution">層間隔は見やすさの調整です。実際の板厚や層の厚さとは関係ありません。測長で得られる距離は基板の平面上の値です。</p>
+<p class="pathway"><a class="jump" href="#esp32">基板の表裏を見る<span aria-hidden="true"> →</span></a><a class="jump" href="#layers">層別表示と透過<span aria-hidden="true"> →</span></a><a class="jump" href="#board-stack">多層基板の例<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#pcb">基板とガーバーを図で見る →</a></p>
+    </article>
+    <article id="board-unit" aria-labelledby="title-board-unit">
+      <div class="top"><h2 id="title-board-unit">基板の穴ピッチをmm・mil・inchで確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/board-unit.png" aria-label="ESP32基板の取付穴の中心を2点選び、画面下で単位一覧を開いた状態を拡大">
+          <img src="img/board-unit.png" width="1200" height="800" alt="ESP32基板の取付穴の中心を2点選び、画面下で単位一覧を開いた状態" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:90.833%;--ay:44.125%;--w:17.583%;--h:15.25%"></span><span aria-hidden="true" class="pin" style="--x:85.417%;--y:32.375%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:40%;--ay:79.875%;--w:66.667%;--h:6.25%"></span><span aria-hidden="true" class="pin" style="--x:9.25%;--y:73.25%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:24.917%;--ay:92.125%;--w:6.5%;--h:14.875%"></span><span aria-hidden="true" class="pin" style="--x:19.833%;--y:88.5%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>層別表示で外形と非めっき穴を表示</li>
+          <li><b aria-hidden="true">2</b>［測長］の［点］で左右の中心を選ぶ</li>
+          <li><b aria-hidden="true">3</b>画面最下段の単位を切り替える</li>
+      </ol>
+      <p class="note">この基板の外形は140 × 90 mm、左右の取付ピッチは130 mmです。結果欄の「中心 → 中心」を確認してから、下段の［mm］を押すと［mil］［inch］を選べます。</p>
+      <div class="examples">
+        <h3>同じ2点で単位を変える</h3>
+        <p>図形を選び直す必要はありません。1 inchは25.4 mm、1 milはその1,000分の1です。端数は画面の桁数に合わせて丸めています。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/esp32-centers.png" aria-label="画像を拡大　mmで確認">
+              <img src="img/esp32-centers.png" width="1200" height="800" alt="mmで確認。中心間距離は130.0000 mm。外形の幅とは10 mm違います。" loading="lazy">
+
+            </a>
+            <figcaption><strong>mmで確認</strong>中心間距離は130.0000 mm。外形の幅とは10 mm違います。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/board-mil.png" aria-label="画像を拡大　milで確認">
+              <img src="img/board-mil.png" width="1200" height="800" alt="milで確認。同じ距離が5118.1102 milと表示されます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>milで確認</strong>同じ距離が5118.1102 milと表示されます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/board-inch.png" aria-label="画像を拡大　inchで確認">
+              <img src="img/board-inch.png" width="1200" height="800" alt="inchで確認。5.1181 inchと表示されます。［mm］に戻すと130.0000 mmです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>inchで確認</strong>5.1181 inchと表示されます。［mm］に戻すと130.0000 mmです。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="examples">
+        <h3>基板の向きと層間隔を変える</h3>
+        <p>［疑似3D］をオンにしても、測長は元の平面で行います。表示用に広げた層どうしの距離は含めません。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/board-turn.png" aria-label="画像を拡大　層を離し、回転して確認">
+              <img src="img/board-turn.png" width="1200" height="800" alt="層を離し、回転して確認。クリックした中心間は130 mmのままです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>層を離し、回転して確認</strong>クリックした中心間は130 mmのままです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/board-rear.png" aria-label="画像を拡大　裏面から確認">
+              <img src="img/board-rear.png" width="1200" height="800" alt="裏面から確認。裏側に切り替えても実寸は変わりません。" loading="lazy">
+
+            </a>
+            <figcaption><strong>裏面から確認</strong>裏側に切り替えても実寸は変わりません。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="caution">製造層の違いで同じ場所に別の円が重なる場合があります。選択をクリアし、目的の層だけ残して測り直してください。DXF・DWGに保存する座標はmmです。</p>
+<p class="pathway"><a class="jump" href="#esp32">穴径とピッチを確認<span aria-hidden="true"> →</span></a><a class="jump" href="#esp32-stack">製造層を見分ける<span aria-hidden="true"> →</span></a><a class="jump" href="#board-export">製造図形を保存する<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#drilling">穴あけ・単位・層間隔を図で見る →</a></p>
     </article>
     <article id="gerber" aria-labelledby="title-gerber">
-      <div class="top"><h2 id="title-gerber">ZIPをそのまま開いて基板を見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="top"><h2 id="title-gerber">ガーバービューアで基板のZIPを開く</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
         <a class="shot" href="img/gerber.png" aria-label="86×54 mmの案内基板の緑色の仕上がりと端子、取付穴、長穴を拡大">
           <img src="img/gerber.png" width="1200" height="800" alt="86×54 mmの案内基板の緑色の仕上がりと端子、取付穴、長穴" loading="lazy">
@@ -570,7 +1841,8 @@
           <li><b aria-hidden="true">2</b>基板の寸法と層数を確認</li>
           <li><b aria-hidden="true">3</b>表と裏を切り替える</li>
       </ol>
-      <p class="note">対応するガーバーとドリルをまとめて読み込みます。一般のZIPは対象外です。仕上がりの色を変えるには、上段の［仕上がり色］を押し、レジストかシルクの色見本にマウスを合わせます。開いたパレットで色を選んでください。［金色の端子］を外すと端子が銀色になります。</p>
+      <p class="note"><a href="#esp32">ESP32の実例</a>もご覧ください。CADLensのガーバービューア（Gerber Viewer）では、プリント基板（PCB）のガーバー（RS-274X）とExcellonドリルを重ねて表示できます。一般のZIPは対象外です。仕上がりの色を変えるには、上段の［仕上がり色］を押し、レジストかシルクの色見本にマウスを合わせます。開いたパレットで色を選んでください。［金色の端子］を外すと端子が銀色になります。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#pcb">基板とガーバーを図で見る →</a></p>
     </article>
     <article id="layers" aria-labelledby="title-layers">
       <div class="top"><h2 id="title-layers">配線と穴を層ごとに重ねて見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -592,13 +1864,13 @@
         <h3>裏面の銅箔だけを隠す</h3>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/layers.png" aria-label="案内基板の製造層の選択と透過表示を拡大">
+            <a class="shot" href="img/layers.png" aria-label="画像を拡大　案内基板の製造層の選択と透過表示">
               <img src="img/layers.png" width="1200" height="800" alt="案内基板の製造層の選択と透過表示" loading="lazy">
             </a>
             <figcaption>右の一覧で［裏面銅箔］を探す</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/layer-hide.png" aria-label="裏面銅箔を外し11層を表示している案内基板を拡大">
+            <a class="shot" href="img/layer-hide.png" aria-label="画像を拡大　裏面銅箔を外し11層を表示している案内基板">
               <img src="img/layer-hide.png" width="1200" height="800" alt="裏面銅箔を外し11層を表示している案内基板" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:88.167%;--ay:29.25%;--w:16.5%;--h:3.125%"></span>
             </a>
@@ -606,6 +1878,7 @@
           </figure>
         </div>
       </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#pcb">基板とガーバーを図で見る →</a></p>
     </article>
     <article id="board-stack" aria-labelledby="title-board-stack">
       <div class="top"><h2 id="title-board-stack">基板の層を離して配線の重なりを見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -628,13 +1901,13 @@
         <p>最初の層間隔は50％です。間隔を広げてから角度を変えてみます。右のチェックで必要な層に絞り、50％透過で重ねて見ることもできます。層名を押すとその層が強調されます。非表示の層も、名前にマウスを合わせている間だけ位置を確認できます。</p>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/board-spacing.png" aria-label="案内基板の層間隔を80％に広げた画面を拡大">
+            <a class="shot" href="img/board-spacing.png" aria-label="画像を拡大　案内基板の層間隔を80％に広げた画面">
               <img src="img/board-spacing.png" width="1200" height="800" alt="案内基板の層間隔を80％に広げた画面" loading="lazy">
             </a>
             <figcaption><strong>層間隔を80％に広げる</strong>紫と青緑の内層が上下に離れます</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/board-rotate.png" aria-label="案内基板を層間隔80％のまま回転した画面を拡大">
+            <a class="shot" href="img/board-rotate.png" aria-label="画像を拡大　案内基板を層間隔80％のまま回転した画面">
               <img src="img/board-rotate.png" width="1200" height="800" alt="案内基板を層間隔80％のまま回転した画面" loading="lazy">
             </a>
             <figcaption><strong>左ドラッグで回転する</strong>表面の配線と内層の位置を見比べます</figcaption>
@@ -643,6 +1916,7 @@
         <h3>実際の板厚と表示の違い</h3>
         <p class="explanation">間隔は見やすくするための表示です。穴と外形は中央に重なり、測長と保存には平面の座標を使います。実際の板厚、めっき厚、電気的なつながりは判定できません。</p>
       </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#pcb">基板とガーバーを図で見る →</a></p>
     </article>
 
     <article id="drill" aria-labelledby="title-drill">
@@ -661,28 +1935,29 @@
           <li><b aria-hidden="true">3</b>直径・半径・円周を確認</li>
       </ol>
       <p class="note">この例の穴径は3.2 mmです。左下で mm・mil・inch を切り替えられます。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#drilling">穴あけ・単位・層間隔を図で見る →</a></p>
     </article>
     <article id="board-export" aria-labelledby="title-board-export">
       <div class="top"><h2 id="title-board-export">基板の全層をDXFで渡す</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="examples">
         <div class="sequence frames-3">
           <figure>
-            <a class="shot" href="img/layer-hide.png" aria-label="裏面銅箔を隠した製造層の一覧を拡大">
+            <a class="shot" href="img/layer-hide.png" aria-label="画像を拡大　裏面銅箔を隠した製造層の一覧">
               <img src="img/layer-hide.png" width="1200" height="800" alt="裏面銅箔を隠した製造層の一覧" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:88.167%;--ay:29.25%;--w:16.5%;--h:3.125%"></span>
             </a>
             <figcaption><strong>1　ZIPを開く</strong>例では裏面銅箔を非表示</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/board-formats.png" aria-label="基板の出力形式一覧と、これから選ぶDXFの位置を拡大">
+            <a class="shot" href="img/board-formats.png" aria-label="画像を拡大　基板の出力形式一覧と、これから選ぶDXFの位置">
               <img src="img/board-formats.png" width="1200" height="800" alt="基板の出力先を選ぶ画面とDXFの選択肢" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:38%;--ay:54.375%;--w:10.583%;--h:3.125%"></span>
               <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:66.375%;--w:10.75%;--h:4.625%"></span>
             </a>
-            <figcaption><strong>2　［変換して保存］</strong>［DXF（平面図）］を選び、［保存先を選択］へ</figcaption>
+            <figcaption><strong>2　［変換して保存］</strong>［DXF（図面・3D面）］を選び、［保存先を選択］へ</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/board-reopen.png" aria-label="DXFとして開いた案内基板と構成部品の12層を拡大">
+            <a class="shot" href="img/board-reopen.png" aria-label="画像を拡大　DXFとして開いた案内基板と構成部品の12層">
               <img src="img/board-reopen.png" width="1200" height="800" alt="DXFとして開いた案内基板と構成部品の12層" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:88.167%;--ay:53.25%;--w:16.5%;--h:3.125%"></span>
             </a>
@@ -692,13 +1967,14 @@
         <p class="explanation">非表示の層も含めた全層を、平面の原寸でDXFに保存します。座標の単位はmmです。表裏の切り替えや疑似3Dの間隔は保存しません。製造用に渡すときは元のZIPを使ってください。</p>
       </div>
       <p class="caution">ZIPに含まれる製造用の工具表や加工指示はDXFには残りません。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#exchange">設計データと変換を図で見る →</a></p>
     </article>
     <article id="parasolid" aria-labelledby="title-parasolid">
       <div class="top"><h2 id="title-parasolid">Parasolidの穴径を測り、STEPで渡す</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="examples">
         <div class="sequence frames-3">
           <figure>
-            <a class="shot" href="img/xt-hole.png" aria-label="ブッシュ内径9 mmの原本測定結果を拡大">
+            <a class="shot" href="img/xt-hole.png" aria-label="画像を拡大　ブッシュ内径9 mmの原本測定結果">
               <img src="img/xt-hole.png" width="1200" height="800" alt="ブッシュ内径9 mmの原本測定結果" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:54.5%;--ay:10.5%;--w:3.667%;--h:5%"></span>
               <span aria-hidden="true" class="aim" style="--ax:50%;--ay:32.625%;--w:14.5%;--h:13.5%"></span>
@@ -706,7 +1982,7 @@
             <figcaption><strong>1　穴の内側を選択</strong>［測長］を押し、直径9 mmを確認</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/xt-save.png" aria-label="ParasolidからSTEP・IGES・BREPを選べる保存画面を拡大">
+            <a class="shot" href="img/xt-save.png" aria-label="画像を拡大　ParasolidからSTEP・IGES・BREPを選べる保存画面">
               <img src="img/xt-save.png" width="1200" height="800" alt="ParasolidからSTEP・IGES・BREPを選べる保存画面" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:37.75%;--ay:55.75%;--w:10%;--h:8.375%"></span>
               <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:70.5%;--w:11.083%;--h:5.375%"></span>
@@ -714,7 +1990,7 @@
             <figcaption><strong>2　［変換して保存］</strong>［ファイル］から開き、STEPを選択</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/xt-read.png" aria-label="STEPで開き直したブッシュの原本寸法を拡大">
+            <a class="shot" href="img/xt-read.png" aria-label="画像を拡大　STEPで開き直したブッシュの原本寸法">
               <img src="img/xt-read.png" width="1200" height="800" alt="STEPで開き直したブッシュの原本寸法" loading="lazy">
               <span aria-hidden="true" class="aim" style="--ax:50%;--ay:42.5%;--w:11.25%;--h:5%"></span>
               <span aria-hidden="true" class="aim" style="--ax:9.417%;--ay:93.125%;--w:18.333%;--h:3.75%"></span>
@@ -724,26 +2000,194 @@
         </div>
         <p class="explanation">開いたあとも原本の確認が続きます。［読込上の注意］で状況を確認できます。測長の結果欄で「原本」は元の形状から求めた値、「近似」は表示形状から求めた値です。確認中に選んだ面は、確認後に選び直してください。</p>
       </div>
-      <p class="caution">STEP・IGES・BREPを選べるのは、すべての立体の面や境界、配置を確認できた場合です。SLDASMでは、参照部品を組立と同じフォルダーか、その下の元の相対位置に揃えます。［読込上の注意］の先頭で、参照部品を含めた確認結果をご覧ください。IGESでは復元した組立の階層を引き継ぎません。読み直すと面の集まりになることがあります。</p>
+      <p class="caution">STEP・STPZ・IGES・BREPの「B-rep」は、すべての立体の面や境界、配置を確認できた場合に選べます。確認できなかった場合は、<a href="#save-menu">分割面や線分を渡す方法</a>があります。SLDASMでは、参照部品を組立と同じフォルダーか、その下の元の相対位置に揃えます。［読込上の注意］の先頭で、参照部品を含めた確認結果をご覧ください。IGESでは復元した組立の階層を引き継ぎません。読み直すと面の集まりになることがあります。</p>
       <p class="note">例に使用した<a href="https://github.com/oEnzoRibas/Technical-Drawing/blob/b6013bc1647d492298823b51327637110f9dd85e/III/Assingments/AV/AV2/AV_2_PART2_Bucha_Guia_de_Fixacao_ENZO_RIBAS.x_t">ブッシュの原本</a>　© 2025 Enzo Ribas　<a href="bushing-license.txt">MIT License</a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#quality">精度と形状の検査を図で見る →</a></p>
     </article>
-    <article id="save-menu" aria-labelledby="title-save-menu">
-      <div class="top"><h2 id="title-save-menu">STEPを別の形式で保存する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+    <article id="save-exact" aria-labelledby="title-save-exact">
+      <div class="top"><h2 id="title-save-exact">STPZと3MFの違いを読み直して確かめる</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
-        <a class="shot" href="img/save-menu.png" aria-label="STEPから選べる3D出力形式と保存先を選ぶボタンを拡大">
-          <img src="img/save-menu.png" width="1200" height="800" alt="STEPから選べる3D出力形式と保存先を選ぶボタン" loading="lazy">
-          <span aria-hidden="true" class="aim" style="--ax:2.25%;--ay:1.875%;--w:4.333%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:5.833%;--y:3%">1</span>
-          <span aria-hidden="true" class="aim" style="--ax:40.333%;--ay:51.75%;--w:14.75%;--h:27.5%"></span><span aria-hidden="true" class="pin" style="--x:49.25%;--y:41.5%">2</span>
-          <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:70.375%;--w:10.583%;--h:4.875%"></span><span aria-hidden="true" class="pin" style="--x:44.25%;--y:71.75%">3</span>
+        <a class="shot" href="img/save-exact.png" aria-label="STEP原本を開き、圧縮STEPのSTPZ（B-rep）を選択した変換画面を拡大">
+          <img src="img/save-exact.png" width="1200" height="800" alt="STEP原本を開き、圧縮STEPのSTPZ（B-rep）を選択した変換画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:56.083%;--ay:47.875%;--w:12%;--h:3.375%"></span><span aria-hidden="true" class="pin" style="--x:64.167%;--y:47.875%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:49.333%;--ay:41.25%;--w:31.583%;--h:5.625%"></span><span aria-hidden="true" class="pin" style="--x:30.5%;--y:39.125%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:70.875%;--w:10.833%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:42.833%;--y:70.875%">3</span>
         </a>
       </div>
       <ol>
-          <li><b aria-hidden="true">1</b>ファイル → 変換して保存</li>
-          <li><b aria-hidden="true">2</b>出力する形式を選択</li>
-          <li><b aria-hidden="true">3</b>新しいファイル名を指定</li>
+          <li><b aria-hidden="true">1</b>［STPZ（B-rep）］を選択</li>
+          <li><b aria-hidden="true">2</b>保持できる内容を確認</li>
+          <li><b aria-hidden="true">3</b>別名で保存して開き直す</li>
       </ol>
-      <p class="note">部品の移動・分解・非表示・断面は画面だけに反映されます。別のファイルを開くと保存画面が閉じるので、［変換して保存］を開き直してください。</p>
-      <p class="caution">OBJで色を渡すときは一緒に作られたMTLも同じフォルダーに置きます。PLYは、線に色がなくても、すべての面に色があれば面色と透明度を保存できます。</p>
+      <p class="note">［ファイル］→［変換して保存］で、原本の面や境界を渡すには「B-rep」と付いた形式を選びます。STPZは圧縮したSTEPです。三角形で形状を渡したいときは、長さの単位を含む3MFも選べます。</p>
+      <div class="examples">
+        <h3>同じ穴付きの部品で体積を比べる</h3>
+        <p>保存したファイルを開き直し、［測長］→［質量特性］で［全体］を選んで［計算］します。画面下の「原本」と「近似」の違いを見比べてください。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/volume-stpz.png" aria-label="画像を拡大　STPZの精密形状">
+              <img src="img/volume-stpz.png" width="1200" height="800" alt="STPZの精密形状。原本の面から計算した体積は138,647.9801 mm³です。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:23.583%;--ay:93.000%;--w:46.167%;--h:3.375%"></span>
+            </a>
+            <figcaption><strong>STPZの精密形状</strong>原本の面から計算した体積は138,647.9801 mm³です。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/volume-3mf.png" aria-label="画像を拡大　3MFのメッシュ">
+              <img src="img/volume-3mf.png" width="1200" height="800" alt="3MFのメッシュ。同じ部品をSTL経由で3MFに変換すると、近似体積は138,651.8390 mm³です。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:23.583%;--ay:93.000%;--w:46.167%;--h:3.375%"></span>
+            </a>
+            <figcaption><strong>3MFのメッシュ</strong>同じ部品をSTL経由で3MFに変換すると、近似体積は138,651.8390 mm³です。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">この例の差は約3.86 mm³です。面の分割の細かさや形状で変わるため、ほかのファイルで同じ差になるとは限りません。</p>
+      </div>
+      <p class="caution">B-repを選べるかどうかは、形式と原本の状態によります。精密形状で保存しても、設計履歴、拘束、注記などはそのまま移りません。表示中の分解、移動、断面や部品の非表示は変換に反映されません。</p>
+<p class="pathway"><a class="jump" href="#mass">体積の測り方<span aria-hidden="true"> →</span></a><a class="jump" href="#save-menu">メッシュをほかの形式に変換<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#exchange">設計データと変換を図で見る →</a></p>
+    </article>
+    <article id="save-menu" aria-labelledby="title-save-menu">
+      <div class="top"><h2 id="title-save-menu">STLの単位を合わせ、別の形式に変換する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/save-menu.png" aria-label="出力形式の一覧と選択した形式で引き継げない情報を示す変換画面を拡大">
+          <img src="img/save-menu.png" width="1200" height="800" alt="出力形式の一覧と選択した形式で引き継げない情報を示す変換画面" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:43.917%;--ay:36.5%;--w:22.583%;--h:3.375%"></span><span aria-hidden="true" class="pin" style="--x:57.667%;--y:36.625%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:46.583%;--ay:43.875%;--w:27.417%;--h:9.5%"></span><span aria-hidden="true" class="pin" style="--x:64.417%;--y:40.875%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:73.625%;--w:11%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:42.583%;--y:73.25%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>元の長さ単位を選ぶ</li>
+          <li><b aria-hidden="true">2</b>出力先を選び、注意を読む</li>
+          <li><b aria-hidden="true">3</b>［保存先を選択…］で別名保存</li>
+      </ol>
+      <p class="note">［ファイル］→［変換して保存］を開きます。例はmmで作ったSTLです。［元の長さ単位］で［mm］を選ぶと、実寸が必要な出力先も選べます。選択した単位は元データをどの尺度で読むかの指定です。</p>
+      <div class="examples">
+        <h3>変換先が選べない場合</h3>
+        <p>まず、元のファイルを作成したときの長さの単位を調べます。例えば座標の差が1のとき、mmなら1 mm、inなら25.4 mmとして扱います。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/unit-none.png" aria-label="画像を拡大　単位が不明な状態">
+              <img src="img/unit-none.png" width="1200" height="800" alt="単位が不明な状態。元データから単位を読めない状態です。選べる出力先が限られます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:43.833%;--ay:36.125%;--w:23.000%;--h:4.375%"></span>
+            </a>
+            <figcaption><strong>単位が不明な状態</strong>元データから単位を読めない状態です。選べる出力先が限られます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/unit-mm.png" aria-label="画像を拡大　mmを指定した状態">
+              <img src="img/unit-mm.png" width="1200" height="800" alt="mmを指定した状態。同じSTLでも、3MFや分割面を使うSTEPなどを選択できます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:43.500%;--ay:36.250%;--w:21.917%;--h:4.125%"></span>
+            </a>
+            <figcaption><strong>mmを指定した状態</strong>同じSTLでも、3MFや分割面を使うSTEPなどを選択できます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">分割面・線で渡す場合は、円や曲面が平らな面や直線に分かれます。出力元の滑らかな曲面や閉立体としての情報を保つ必要がある場合は、精密形状を含む原本から変換してください。</p>
+      </div>
+      <div class="examples">
+        <h3>元のSTLと分割面のSTEPを比べる</h3>
+        <p>この例では同じ5,822枚の三角形を引き継いでいます。保存したSTEPを開き直し、穴の位置と全体の形を照合します。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/mesh-source.png" aria-label="画像を拡大　変換元のSTL">
+              <img src="img/mesh-source.png" width="1200" height="800" alt="変換元のSTL。三角形の面を組み合わせたモデルです。下端の表示で面の数と単位を確認します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>変換元のSTL</strong>三角形の面を組み合わせたモデルです。下端の表示で面の数と単位を確認します。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/mesh-step.png" aria-label="画像を拡大　分割面で保存したSTEP">
+              <img src="img/mesh-step.png" width="1200" height="800" alt="分割面で保存したSTEP。三角形の境界が線として見えます。元の面の分割が細かいほど線も増えます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>分割面で保存したSTEP</strong>三角形の境界が線として見えます。元の面の分割が細かいほど線も増えます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">このSTEPの穴は平らな面の集まりです。加工に使う円筒面や閉じた立体が必要なら、元のCADデータからB-repで保存してください。</p>
+      </div>
+      <p class="caution">単位が分からないまま推測で選ぶと、実寸が変わります。保存後はファイルを開き直して基準寸法を測ってください。OBJと一緒にMTLが出力された場合は、色を再現するため同じフォルダーに揃えて渡します。</p>
+<p class="pathway"><a class="jump" href="#save-exact">B-repとメッシュを比べる<span aria-hidden="true"> →</span></a><a class="jump" href="#offline-save">閲覧用に保存<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#exchange">設計データと変換を図で見る →</a></p>
+    </article>
+    <article id="offline-save" aria-labelledby="title-offline-save">
+      <div class="top"><h2 id="title-offline-save">注釈を含めて、1つのHTMLファイルを作る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/offline-save.png" aria-label="注釈付きのモデルでHTML（オフライン閲覧）を選択した状態を拡大">
+          <img src="img/offline-save.png" width="1200" height="800" alt="注釈付きのモデルでHTML（オフライン閲覧）を選択した状態" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:57.5%;--ay:61.625%;--w:14.583%;--h:4%"></span><span aria-hidden="true" class="pin" style="--x:67.583%;--y:61.125%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:49.5%;--ay:41.125%;--w:32%;--h:5.75%"></span><span aria-hidden="true" class="pin" style="--x:30.333%;--y:39.125%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:50.75%;--ay:70.875%;--w:10.833%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:42.75%;--y:70.625%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>［HTML（オフライン閲覧）］を選ぶ</li>
+          <li><b aria-hidden="true">2</b>含まれる内容を確認</li>
+          <li><b aria-hidden="true">3</b>保存先とファイル名を決定</li>
+      </ol>
+      <p class="note">原本を開き、相手に見せたい注釈が正しいことを確認します。［ファイル］→［変換して保存］でHTMLを選択し、新しい名前で保存します。模型や図面のデータと閲覧に必要な処理は、同じHTMLの中に入ります。</p>
+      <div class="examples">
+        <h3>保存したファイルを相手に渡す前に</h3>
+        <p>エクスプローラーで保存先を開き、HTMLだけを別フォルダーにコピーしてダブルクリックします。ブラウザーで図形、注釈、ページが揃うかを確認します。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/html-drawing.png" aria-label="画像を拡大　2D図面の例">
+              <img src="img/html-drawing.png" width="1200" height="800" alt="2D図面の例。DXFの円と楕円が表示され、赤い注釈と矢印も読めます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>2D図面の例</strong>DXFの円と楕円が表示され、赤い注釈と矢印も読めます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/html-page.png" aria-label="画像を拡大　複数ページの例">
+              <img src="img/html-page.png" width="1200" height="800" alt="複数ページの例。上部のページ欄で2ページ目に切り替え、青い面の注釈を確認します。" loading="lazy">
+
+            </a>
+            <figcaption><strong>複数ページの例</strong>上部のページ欄で2ページ目に切り替え、青い面の注釈を確認します。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">相手には .html を1ファイル送ります。寸法の再測定や注釈の編集が必要な相手には、原本と .markup.json を揃えて渡してください。</p>
+      </div>
+      <p class="caution">HTMLには非表示にした部品や保存済みの注釈も含まれます。送る前に部品名、注釈、PDFの全ページを確認してください。原本を後で修正しても、すでに渡したHTMLには反映されません。変更後は作り直します。</p>
+<p class="pathway"><a class="jump" href="#demo">3D HTMLを動かす<span aria-hidden="true"> →</span></a><a class="jump" href="#offline">受け取ったHTMLを操作<span aria-hidden="true"> →</span></a><a class="jump" href="#markup">注釈を付ける<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#notes">注釈とオフライン共有を図で見る →</a></p>
+    </article>
+    <article id="offline" aria-labelledby="title-offline">
+      <div class="top"><h2 id="title-offline">受け取ったHTMLで部品を表示・分解する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="board">
+        <a class="shot" href="img/offline.png" aria-label="単一のHTMLファイルを開き、ブラウザーで立体と構成部品を表示した状態を拡大">
+          <img src="img/offline.png" width="1200" height="800" alt="単一のHTMLファイルを開き、ブラウザーで立体と構成部品を表示した状態" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:10.75%;--ay:2.75%;--w:6.25%;--h:4.5%"></span><span aria-hidden="true" class="pin" style="--x:10.583%;--y:10.75%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:90%;--ay:14%;--w:19.583%;--h:8.5%"></span><span aria-hidden="true" class="pin" style="--x:76.167%;--y:12.125%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:32.75%;--ay:2.75%;--w:16.167%;--h:4.625%"></span><span aria-hidden="true" class="pin" style="--x:32.833%;--y:10.375%">3</span>
+        </a>
+      </div>
+      <ol>
+          <li><b aria-hidden="true">1</b>上部の移動・回転を選ぶ</li>
+          <li><b aria-hidden="true">2</b>右側で部品を切り替える</li>
+          <li><b aria-hidden="true">3</b>分解量をスライダーで調整</li>
+      </ol>
+      <p class="note">HTMLをダブルクリックして、WebGL 2に対応したブラウザーで開きます。立体では左ドラッグで回転、右ドラッグで移動、ホイールで拡大・縮小します。平面図はドラッグで移動します。画面から外れたときは上段の全体表示を押します。</p>
+      <div class="examples">
+        <h3>部品と注釈を見比べる</h3>
+        <p>右側の構成部品のチェックを外すと、その部品だけを隠せます。部品が複数ある場合は、分解量を大きくすると重なる部分を追いやすくなります。</p>
+        <div class="sequence frames-2">
+          <figure>
+            <a class="shot" href="img/html-whole.png" aria-label="画像を拡大　元の配置">
+              <img src="img/html-whole.png" width="1200" height="800" alt="元の配置。分解量を0％に戻すと元の位置関係を確認できます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>元の配置</strong>分解量を0％に戻すと元の位置関係を確認できます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/html-mark.png" aria-label="画像を拡大　注釈付きモデル">
+              <img src="img/html-mark.png" width="1200" height="800" alt="注釈付きモデル。鉛筆のボタンで注釈を表示したり隠したりできます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>注釈付きモデル</strong>鉛筆のボタンで注釈を表示したり隠したりできます。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">すべてを隠した場合は構成部品の上部にある表示ボタンで戻してください。受け取ったHTMLに注釈がないときは鉛筆が表示されません。</p>
+      </div>
+      <p class="caution">閲覧専用です。保存時の表示用形状が含まれ、原本を使う精密な測定や注釈の書き換えはできません。立体が表示されない場合は、ブラウザーでWebGL 2を利用できるかを確認してください。</p>
+<p class="pathway"><a class="jump" href="#demo">3D HTMLを動かす<span aria-hidden="true"> →</span></a><a class="jump" href="#offline-save">HTMLを書き出す<span aria-hidden="true"> →</span></a></p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#notes">注釈とオフライン共有を図で見る →</a></p>
     </article>
     <article id="u3d" aria-labelledby="title-u3d">
       <div class="top"><h2 id="title-u3d">U3Dの組立を開いて天板の幅を測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -766,13 +2210,13 @@
         <p>手前の左の角を選び、次に右の角にマウスを合わせます。右の角は、左の角から右側の辺に垂直に下ろした点でもあります。「垂足」を確認してクリックします。</p>
         <div class="sequence frames-2">
           <figure>
-            <a class="shot" href="img/u3d-top.png" aria-label="天板を真上から見て、手前の左端から右側の垂足まで約60 mmを測った画面を拡大">
+            <a class="shot" href="img/u3d-top.png" aria-label="画像を拡大　天板を真上から見て、手前の左端から右側の垂足まで約60 mmを測った画面">
               <img src="img/u3d-top.png" width="1200" height="800" alt="天板を真上から見て、手前の左端から右側の垂足まで約60 mmを測った画面" loading="lazy">
             </a>
             <figcaption><strong>上面で2点を選ぶ</strong>端点から垂足まで約60 mm</figcaption>
           </figure>
           <figure>
-            <a class="shot" href="img/u3d-angle.png" aria-label="等角表示で天板の長辺に沿って約60 mmの寸法を示した画面を拡大">
+            <a class="shot" href="img/u3d-angle.png" aria-label="画像を拡大　等角表示で天板の長辺に沿って約60 mmの寸法を示した画面">
               <img src="img/u3d-angle.png" width="1200" height="800" alt="等角表示で天板の長辺に沿って約60 mmの寸法を示した画面" loading="lazy">
             </a>
             <figcaption><strong>［等角］に戻す</strong>選んだ位置と測定値が残ります</figcaption>
@@ -781,9 +2225,10 @@
         <p>この例では「端点 → 垂足」と表示され、垂直距離は約60 mmです。三角形を使って測るため、画面下には「近似」と表示されます。</p>
         <h3>立体を別の形式で渡す</h3>
         <p class="explanation">単独のU3Dと、対応する単一の立体シーンを埋め込んだPDFを開けます。PDFが平面で表示された場合は、埋め込まれた立体の測長や変換はできません。</p>
-        <p>単位が分かるときはSTL・OBJ・PLYのほか、GLB・PRC・3D PDFにも保存できます。長さの単位が不明なときは、座標の数値を保つSTL・OBJ・PLYを選び、単位を相手に別途伝えてください。</p>
-        <p><a href="#parasolid">Parasolidの変換</a>では、原本を確認した立体をSTEP・IGES・BREPに保存できます。表示用のメッシュに変換すると精密な曲面は残りません。設計履歴は引き継ぎません。3D PDFへ保存する形式はPRCです。</p>
+        <p>単位のある立体はGLB・3MF・PRC・3D PDFにも保存できます。単位が記録されていないときは［元の長さ単位］で指定します。元の寸法が分からないときは、座標値を保つSTL・OBJ・PLYやDXF・DWGを使い、単位が不明なことを伝えてください。</p>
+        <p><a href="#parasolid">Parasolidの変換</a>では、原本を確認した立体をSTEP・STPZ・IGES・BREPに精密保存できます。表示用のメッシュに変換すると精密な曲面は残りません。設計履歴は引き継ぎません。3D PDFへ保存する形式はPRCです。</p>
       </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#exchange">設計データと変換を図で見る →</a></p>
     </article>
 
     <article id="drawing-save" aria-labelledby="title-drawing-save">
@@ -798,28 +2243,147 @@
       </div>
       <ol>
           <li><b aria-hidden="true">1</b>ファイル → 変換して保存</li>
-          <li><b aria-hidden="true">2</b>DWG（平面図）を選ぶ</li>
+          <li><b aria-hidden="true">2</b>DWG（図面・3D面）を選ぶ</li>
           <li><b aria-hidden="true">3</b>別名で保存</li>
       </ol>
       <p class="note">線と文字のほか、識別できた円・円弧・楕円・楕円弧や制御点形式のスプライン、同一レイヤーの単純な直線寸法・平行寸法を保存できます。元のブロック構造や寸法の自動更新は引き継ぎません。</p>
       <p class="caution">平面図に含まれる文字や寸法は、書体や作図方法によって表示が変わることがあります。変換したファイルを開き直し、必要な寸法と単位を確認してください。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#exchange">設計データと変換を図で見る →</a></p>
     </article>
     <article id="register" aria-labelledby="title-register">
-      <div class="top"><h2 id="title-register">ファイルを開く候補から外す</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="top"><h2 id="title-register">拡張子ごとに「プログラムから開く」に追加する</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
-        <a class="shot" href="img/register.png" aria-label="登録済み件数と登録解除ボタンがあるファイル関連付け画面を拡大">
-          <img src="img/register.png" width="1200" height="800" alt="登録済み件数と登録解除ボタンがあるファイル関連付け画面" loading="lazy">
-          <span aria-hidden="true" class="aim" style="--ax:2.25%;--ay:1.875%;--w:4.333%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:5.833%;--y:3%">1</span>
-          <span aria-hidden="true" class="aim" style="--ax:31%;--ay:38.625%;--w:12%;--h:3.25%"></span><span aria-hidden="true" class="pin" style="--x:24%;--y:38.625%">2</span>
-          <span aria-hidden="true" class="aim" style="--ax:68.5%;--ay:68.625%;--w:13%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:75.833%;--y:70.875%">3</span>
+        <a class="shot" href="img/register.png" aria-label="ファイル関連付けで .stp と .step の2件をチェックし、候補に登録する前の状態を拡大">
+          <img src="img/register.png" width="1200" height="800" alt="ファイル関連付けで .stp と .step の2件をチェックし、候補に登録する前の状態" loading="lazy">
+          <span aria-hidden="true" class="aim" style="--ax:27.417%;--ay:52.75%;--w:4.833%;--h:3%"></span><span aria-hidden="true" class="pin" style="--x:21.083%;--y:52.75%">1</span>
+          <span aria-hidden="true" class="aim" style="--ax:50%;--ay:12.375%;--w:16.333%;--h:4.75%"></span><span aria-hidden="true" class="pin" style="--x:38.5%;--y:12.25%">2</span>
+          <span aria-hidden="true" class="aim" style="--ax:50%;--ay:96.125%;--w:16.417%;--h:5%"></span><span aria-hidden="true" class="pin" style="--x:38%;--y:96.125%">3</span>
         </a>
       </div>
       <ol>
-          <li><b aria-hidden="true">1</b>ファイル → ファイル関連付け</li>
-          <li><b aria-hidden="true">2</b>解除できる項目を選択</li>
-          <li><b aria-hidden="true">3</b>選択分の登録解除</li>
+          <li><b aria-hidden="true">1</b>［すべて外す］→ .stp をチェック</li>
+          <li><b aria-hidden="true">2</b>［別名も選択］で .step を追加</li>
+          <li><b aria-hidden="true">3</b>選択が2件なら［候補に登録］</li>
       </ol>
-      <p class="note">一部だけ解除する場合は対象の拡張子を選びます。既定のアプリがCADLensなら、先にWindowsの設定で変更します。図は未登録のため、解除ボタンは無効です。</p>
+      <p class="note">［ファイル］→［ファイル関連付け］を開きます。登録すると、今のWindowsユーザーが対象ファイルを右クリックしたときに、［プログラムから開く］でCADLensを選べます。ダブルクリックで開くアプリや、ほかのユーザーの設定、ファイルの内容は変わりません。</p>
+      <div class="examples">
+        <h3>STEPだけを選ぶには</h3>
+        <p>初めて開き、過去の登録も残っていないときは、PDFを除く80件にチェックが入ります。ここで［候補に登録］を押すと、選択した全件が対象になります。STEPだけを使う場合は、まずチェックをすべて外します。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/assoc-empty.png" aria-label="画像を拡大　チェックをすべて外す">
+              <img src="img/assoc-empty.png" width="1200" height="800" alt="チェックをすべて外す。選択が0件の間は［候補に登録］を押せません。ボタンにポインターを合わせると理由が表示されます。" loading="lazy">
+
+            </a>
+            <figcaption><strong>チェックをすべて外す</strong>選択が0件の間は［候補に登録］を押せません。ボタンにポインターを合わせると理由が表示されます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/assoc-stp.png" aria-label="画像を拡大　まず .stp だけを選ぶ">
+              <img src="img/assoc-stp.png" width="1200" height="800" alt="まず .stp だけを選ぶ。選択は1件です。.stp だけを使う場合は、この状態で登録できます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:27.417%;--ay:52.750%;--w:5.000%;--h:3.000%"></span>
+            </a>
+            <figcaption><strong>まず .stp だけを選ぶ</strong>選択は1件です。.stp だけを使う場合は、この状態で登録できます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/assoc-alias.png" aria-label="画像を拡大　別名を確認する">
+              <img src="img/assoc-alias.png" width="1200" height="800" alt="別名を確認する。［別名も選択］で .step が加わります。圧縮STEPの .stpz と .stepz は別のグループです。" loading="lazy">
+
+            </a>
+            <figcaption><strong>別名を確認する</strong>［別名も選択］で .step が加わります。圧縮STEPの .stpz と .stepz は別のグループです。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">［別名も選択］は同じ形式の拡張子を追加でチェックします。チェックを外す操作も含め、上の3つのボタンだけではWindowsの登録は変わりません。</p>
+      </div>
+      <div class="examples assoc-use">
+        <h3>登録後にどのアプリで開くかを決める</h3>
+        <div class="open-how">
+          <section><h4>このファイルだけ開く</h4><p>エクスプローラーで対象を右クリックし、［プログラムから開く］でCADLensを選びます。アプリを選ぶ画面で［一度だけ］が出た場合は、そちらを選びます。</p></section>
+          <section><h4>毎回ダブルクリックで開く</h4><p>Windowsの［設定］→［アプリ］→［既定のアプリ］で <code>.stp</code> を検索し、現在のアプリからCADLensに変更します。<code>.step</code> も同じように指定します。元に戻すときは、以前のアプリに変更します。</p></section>
+        </div>
+        <p><strong>別のフォルダーに移すとき</strong>　移動前に、CADLensが既定の拡張子を別のアプリに戻します。次に、この画面を開き直して登録を解除します。移動先でCADLens.exe を起動し、必要な拡張子を登録し直します。</p>
+        <p><a href="https://support.microsoft.com/ja-jp/windows/apps/change-default-apps-in-windows" target="_blank" rel="noopener">Windowsで既定のアプリを変更する手順（Microsoft）</a></p>
+      </div>
+      <div class="examples">
+        <h3>チェックを外した場合と、登録を解除した場合</h3>
+        <p>［選択］は今チェックしている件数、［登録済み］はすでに候補に入っている総数、［解除対象］はチェックした中で解除できる件数です。下の例は、Windowsの登録先を試験用に隔離して、実際に登録・解除した画面です。</p>
+        <div class="sequence frames-4">
+          <figure>
+            <a class="shot" href="img/assoc-added.png" aria-label="画像を拡大　① 2件を登録">
+              <img src="img/assoc-added.png" width="1200" height="800" alt="① 2件を登録。［候補に登録］を押すと .stp と .step の横に「登録済み」と表示されます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:45.833%;--ay:16.000%;--w:8.333%;--h:2.875%"></span>
+            </a>
+            <figcaption><strong>① 2件を登録</strong>［候補に登録］を押すと .stp と .step の横に「登録済み」と表示されます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/assoc-cleared.png" aria-label="画像を拡大　② チェックだけを外す">
+              <img src="img/assoc-cleared.png" width="1200" height="800" alt="② チェックだけを外す。［すべて外す］で選択は0件になります。登録済みは2件のままです。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:37.417%;--ay:16.000%;--w:25.083%;--h:2.875%"></span>
+            </a>
+            <figcaption><strong>② チェックだけを外す</strong>［すべて外す］で選択は0件になります。登録済みは2件のままです。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/assoc-kept.png" aria-label="画像を拡大　③ .stp だけを解除">
+              <img src="img/assoc-kept.png" width="1200" height="800" alt="③ .stp だけを解除。.stp だけをチェックし、右下の［選択分の登録解除］を押します。.step の登録は残ります。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:63.833%;--ay:49.750%;--w:11.000%;--h:3.000%"></span>
+            </a>
+            <figcaption><strong>③ .stp だけを解除</strong>.stp だけをチェックし、右下の［選択分の登録解除］を押します。.step の登録は残ります。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/assoc-removed.png" aria-label="画像を拡大　④ 残る .step も解除">
+              <img src="img/assoc-removed.png" width="1200" height="800" alt="④ 残る .step も解除。残った .step を選んで同じ手順で解除します。登録済みは0件になります。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:45.833%;--ay:16.000%;--w:8.333%;--h:2.875%"></span>
+            </a>
+            <figcaption><strong>④ 残る .step も解除</strong>残った .step を選んで同じ手順で解除します。登録済みは0件になります。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">解除で外れるのは、CADLensが登録した候補です。他のアプリの登録やCADファイルは残ります。Windowsに以前の利用履歴が表示される場合もあります。</p>
+      </div>
+      <div class="examples">
+        <h3>解除ボタンが押せないとき</h3>
+        <p>既定のアプリになっている拡張子や、状態の確認が必要な項目が一緒に選ばれていると、［解除対象］が1件以上でも解除できません。次の例も試験用の登録先で確認した画面です。</p>
+        <div class="sequence frames-3">
+          <figure>
+            <a class="shot" href="img/assoc-locked.png" aria-label="画像を拡大　① 解除できない理由を見る">
+              <img src="img/assoc-locked.png" width="1200" height="800" alt="① 解除できない理由を見る。ボタン上で待つと説明が出ます。.dxf と .dwg は既定です。.gbr だけを解除できます。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:71.083%;--ay:90.375%;--w:25.167%;--h:7.375%"></span>
+            </a>
+            <figcaption><strong>① 解除できない理由を見る</strong>ボタン上で待つと説明が出ます。.dxf と .dwg は既定です。.gbr だけを解除できます。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/assoc-removable.png" aria-label="画像を拡大　② 解除できる項目を選択">
+              <img src="img/assoc-removable.png" width="1200" height="800" alt="② 解除できる項目を選択。上段右の［解除できる項目を選択］で、解除できる登録すべてを選び直します。残したい項目はここで外します。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:66.750%;--ay:12.375%;--w:16.417%;--h:4.750%"></span>
+            </a>
+            <figcaption><strong>② 解除できる項目を選択</strong>上段右の［解除できる項目を選択］で、解除できる登録すべてを選び直します。残したい項目はここで外します。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="img/assoc-protected.png" aria-label="画像を拡大　③ 解除後の件数を確認">
+              <img src="img/assoc-protected.png" width="1200" height="800" alt="③ 解除後の件数を確認。［選択分の登録解除］を押すと .gbr の登録だけが外れ、既定の2件は残ります。" loading="lazy">
+              <span aria-hidden="true" class="aim" style="--ax:40.250%;--ay:22.500%;--w:30.833%;--h:3.250%"></span>
+            </a>
+            <figcaption><strong>③ 解除後の件数を確認</strong>［選択分の登録解除］を押すと .gbr の登録だけが外れ、既定の2件は残ります。</figcaption>
+          </figure>
+        </div>
+        <p class="explanation">「旧版」は以前の版が登録した候補です。「要確認」は安全に解除できるか判定できない状態です。無理に削除せず、登録に使った場所のCADLens.exe で開き直し、Windowsの設定を確認してください。</p>
+      </div>
+      <p class="caution">登録操作をする前に、CADLens.exe を使い続ける場所に置いてください。登録せずに起動して、ファイルをドラッグして開くこともできます。</p>
+      <div class="examples alias-map">
+        <h3>一緒に選べる別名の一覧</h3>
+        <p>同じ行のどれかを選んで［別名も選択］を押すと、同じ行の拡張子にチェックが付きます。ファイル名や形式は変換されません。</p>
+        <dl><div><dt>STEP</dt><dd><code>.step</code> ・ <code>.stp</code></dd></div>
+            <div><dt>圧縮STEP（ZIP）</dt><dd><code>.stpz</code> ・ <code>.stepz</code></dd></div>
+            <div><dt>IGES</dt><dd><code>.iges</code> ・ <code>.igs</code></dd></div>
+            <div><dt>BREP</dt><dd><code>.brep</code> ・ <code>.brp</code></dd></div>
+            <div><dt>Parasolid テキスト</dt><dd><code>.x_t</code> ・ <code>.xmt_txt</code></dd></div>
+            <div><dt>Parasolid バイナリ</dt><dd><code>.x_b</code> ・ <code>.xmt_bin</code> ・ <code>.xmt</code></dd></div>
+            <div><dt>STL</dt><dd><code>.stl</code> ・ <code>.stla</code> ・ <code>.stlb</code></dd></div>
+            <div><dt>HP-GL</dt><dd><code>.plt</code> ・ <code>.hpgl</code> ・ <code>.hpg</code></dd></div>
+            <div><dt>CALS Type 1</dt><dd><code>.cal</code> ・ <code>.ct1</code> ・ <code>.cals</code></dd></div>
+            <div><dt>ガーバー</dt><dd><code>.gbr</code> ・ <code>.ger</code> ・ <code>.gerber</code></dd></div>
+            <div><dt>Excellon ドリル</dt><dd><code>.drl</code> ・ <code>.drd</code> ・ <code>.xln</code> ・ <code>.exc</code> ・ <code>.ncd</code></dd></div></dl>
+        <p>基板をまとめた ZIP や一般の TXT は関連付けの対象外です。ガーバーの各製造層とドリルを使い分ける場合は、必要な拡張子だけを選べます。</p>
+      </div>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#exchange">設計データと変換を図で見る →</a></p>
     </article>
     <article id="help" aria-labelledby="title-help">
       <div class="top"><h2 id="title-help">操作に迷ったら</h2><span class="zoom">画像を選ぶと拡大</span></div>
@@ -837,6 +2401,7 @@
           <li><b aria-hidden="true">3</b>利用ライセンスを確認</li>
       </ol>
       <p>起動時に1回だけGitHubで更新を確認します。お知らせから配布ページを開けます。チェックを入れると、さらに新しい版が出るまで通知しません。図面やファイル名を送信することはありません。</p>
+      <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#notes">注釈とオフライン共有を図で見る →</a></p>
     </article>
     <p class="guide-keys" hidden>画像をクリックするか、<kbd>Tab</kbd> で選び <kbd>Enter</kbd> で拡大。<kbd>←</kbd> <kbd>→</kbd> でページ送り、拡大中は同じページの画像送り。<kbd>Esc</kbd> で閉じます。</p>
     <nav id="pager" hidden aria-label="ページ送り">
@@ -847,7 +2412,7 @@
   </div>
 </main>
 <footer><div class="wrap">
-  <span>CADLens 1.0.0.10 操作ガイド。画像は1.0.0.10、1.0.0.9、1.0.0.7の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
+  <span>CADLens 1.0.0.11 操作ガイド。画像は1.0.0.11と旧版（1.0.0.10、1.0.0.9、1.0.0.7）の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
   <a class="out" href="https://github.com/nPYO/CADLens-Release/blob/main/%E5%AF%BE%E5%BF%9C%E5%BD%A2%E5%BC%8F.md">配布版の対応形式 ↗</a>
 </div></footer>
 <dialog aria-label="画面の拡大表示">

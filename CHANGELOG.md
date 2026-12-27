@@ -6,6 +6,7 @@
 
 | バージョン | 公開日 | 主な変更 |
 |---|---|---|
+| [1.0.0.11](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.11) | 2026/12/28 | 穴の深さ・質量特性、マークアップ、オフラインHTML、部品ツリー、Parasolidの読込と相互変換の拡大 |
 | [1.0.0.10](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.10) | 2026/12/27 | Parasolidの精密測定とSTEP・IGES・BREPへの保存、組立の配置確認 |
 | [1.0.0.9](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.9) | 2026/12/26 | 測長の吸着、基板の疑似3D、U3D |
 | [1.0.0.8](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.8) | 2026/12/25 | 大きなSTEPの読み込みと図面変換 |
@@ -13,7 +14,21 @@
 | [1.0.0.6](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.6) | 2026/12/25 | 平面図とPDFの操作ボタン |
 | [1.0.0.4](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.4) | 2026/12/25 | 初回公開。3D表示・測長・変換、平面図とPDFの閲覧 |
 
-## 1.0.0.10（公開版）
+## 1.0.0.11（公開版）
+
+[ダウンロードとSHA-256](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.11)　｜　[操作ガイド](https://npyo.github.io/CADLens-Release/)　｜　[図解用語集](https://npyo.github.io/CADLens-Release/glossary.html)　｜　[対応形式と変換時の注意](対応形式.md)
+
+- **拡張子の別名**　［ファイル関連付け］で同じ形式の別名をまとめて選択できます。読込と関連付けに .stepz、.brp、.stla、.stlb、.cals、.xmt_bin を追加しました。5つのボタンを同じサイズで並べ、操作内容や押せない理由をツールチップで確認できるようにしました。
+- **[部品ツリーと別ウィンドウ](https://npyo.github.io/CADLens-Release/#part-tree)**　階層情報を読み取れる組立で、親ごとに配下を一括で表示・非表示にできます。画面で選んだ配置まで自動でスクロールし、部品名のシングルクリックや一覧の矢印キーで奥の形状を透かして確認できます。名前の長さで縦スクロールバーの位置が動く問題も修正しました。組立参照が循環しているときは、読込を止めて原因を表示します。
+- **Parasolid**　V34.1の円柱とV10の組立など、テキスト形式で読み込める形状を追加。原本を確認できた部分の円弧や面を測り、全体の確認が済むと精密変換できます。
+- **穴の深さ**　穴の縁や内面を選ぶと、確認できた入口と軸、直径と深さを表示。座ぐり・皿穴・段付き穴は段ごとに、円錐底は円筒部と先端までを分けて表示します。
+- **体積・質量特性**　［測長］で部品または全体の表面積・体積を計算。密度を指定すると、質量、重心、重心を通る各軸の慣性モーメントも確認できます。
+- **マークアップ**　文字、矢印、円、矩形、自由線、固定した測定結果を原本の隣の `原本ファイル名.markup.json` に自動保存します。原本には書き込みません。
+- **単一HTML**　保存済みの注釈を含めて書き出し、ブラウザーでオフライン閲覧できます。立体の分解や部品の表示切替、図面の拡大、PDFのページ送りに対応します。[3Dサンプルを開く](https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html) ｜ [操作方法とHTMLの保存](https://npyo.github.io/CADLens-Release/#demo)
+- **変換**　3MFの読み書き、圧縮STEP（STPZ）への保存、立体のDXF・DWG出力に対応。精密保存できないデータからも、三角形や線分をSTEP・STPZ・IGES・BREPへ渡せます。形式選択時に失われる情報を表示します。
+- **操作ガイド**　実画面で測定方法を説明し、3Dサンプルと[初級から上級までの図解用語集](https://npyo.github.io/CADLens-Release/glossary.html)を追加しました。
+
+## 1.0.0.10
 
 - 対応するParasolidの原本から、穴や曲面を含む閉じた立体を復元します。読み込み後、形状を確認している間も回転や拡大ができます。
 - ［測長］では、確認した原本の面・辺・頂点を使って面積、直径、軸間距離、角度などを測れます。結果欄で「原本」と「近似」を見分けられます。
