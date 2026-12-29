@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="表示用">
+  <title>表示用</title>
+  <path fill="#8055ce" d="M.5 12S4.2 3.8 12 3.8 23.5 12 23.5 12 19.8 20.2 12 20.2.5 12 .5 12Z"/>
+  <circle cx="12" cy="12" r="5.6" fill="#fff"/>
+  <circle cx="12" cy="12" r="3.5" fill="#6540b8"/>
+  <circle cx="13.3" cy="10.7" r="1.1" fill="#fff"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="原本の精密形状">
+  <title>原本の精密形状</title>
+  <path fill="#0c7868" stroke="#0c7868" stroke-width="1.6" stroke-linejoin="round" d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9z"/>
+  <path fill="#18aa91" d="m12 1.8 9 5.1-9 5.1-9-5.1z"/>
+  <path fill="#0d917d" d="M3 6.9 12 12v10.2l-9-5.1z"/>
+  <path fill="none" stroke="#eefffb" stroke-width="1.5" stroke-linejoin="round" d="m2.9 6.8 9.1 5.1 9.1-5.1M12 11.9v10.3"/>
+  <ellipse cx="12" cy="6.8" rx="3.3" ry="1.8" fill="#07574f" stroke="#e2fff8" stroke-width="1.1"/>
+</svg>
