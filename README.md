@@ -1,69 +1,100 @@
-<p align="center">
-  <img src="images/cadlens.svg" width="100%" alt="CADLens　3D CAD・2D図面・ガーバービューア　Windows x64">
-</p>
+<h1 align="center"><picture><img src="images/cadlens.svg" width="100%" alt="CADLens｜STEP・3D CAD・ガーバービューア（Gerber Viewer）"></picture></h1>
 
-<h1 align="center">CADLens ｜ 3D CAD・ガーバービューア</h1>
-<p align="center">部品の穴を測る。基板の配線を追う。注釈と一緒に、ブラウザーで見られる形で渡す。<br><strong>Windows x64　·　日本語　·　インストール不要</strong></p>
+<p align="center">
+  <strong>部品を測る。配線を追う。</strong><br>
+  日本語版　インストール不要
+</p>
 
 <p align="center">
   <a href="https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.12/CADLens.exe"><img src="images/download.svg" width="334" alt="CADLens.exe をダウンロード　1.0.0.12　Windows x64　234.8 MB"></a>
 </p>
-<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html">▶ 3Dを試す</a>　｜　<a href="https://npyo.github.io/CADLens-Release/">実画面で見る操作ガイド</a>　｜　<a href="https://npyo.github.io/CADLens-Release/glossary.html">図解用語集</a></strong>　｜　<a href="#コンバートマトリクス">変換早見表</a>　｜　<a href="対応形式.md">対応形式</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.12">変更点・SHA-256</a></p>
 
-## ガーバーZIPをそのまま開く ｜ Gerber Viewer
-
-プリント基板（PCB）の製造データを、ZIPのままドラッグします。ガーバー（RS-274X）とExcellonドリルを重ね、**基板の仕上がりと配線の重なり**を見比べられます。
-
-**画面例はESP32用のI/O基板（140 × 90 mm）です。** 四隅の取付穴を確認し、銅箔やレジストの層を離して配線を見比べられます。
-
-| [表裏と仕上がりを確認](https://npyo.github.io/CADLens-Release/#esp32) | [疑似3Dで層を離す](https://npyo.github.io/CADLens-Release/#esp32-stack) |
+| [STEPの組立](https://npyo.github.io/CADLens-Release/#open) | [ガーバー](https://npyo.github.io/CADLens-Release/#esp32) |
 |:---:|:---:|
-| [![ガーバービューアで開いたESP32用I/O基板の端子とドリル穴](docs/img/esp32.png)](https://npyo.github.io/CADLens-Release/#esp32) | [![ESP32用プリント基板の製造層を離した疑似3D](docs/img/esp32-stack.png)](https://npyo.github.io/CADLens-Release/#esp32-stack) |
+| [![STEPで開いた歯車の組立と取付ベース](docs/img/open.png)](https://npyo.github.io/CADLens-Release/#open) | [![ガーバーとドリルを重ねたESP32用基板の表面](docs/img/esp32.png)](https://npyo.github.io/CADLens-Release/#esp32) |
+| [断面](https://npyo.github.io/CADLens-Release/#cut-y)&ensp;[測長](https://npyo.github.io/CADLens-Release/#depth) | [配線](https://npyo.github.io/CADLens-Release/#esp32-stack)&ensp;[穴径](https://npyo.github.io/CADLens-Release/#drill) |
 
-[ガーバーの基本操作](https://npyo.github.io/CADLens-Release/#gerber)　｜　[多層基板の表示例](https://npyo.github.io/CADLens-Release/#board-stack)
+<p align="center">
+  <strong><a href="https://npyo.github.io/CADLens-Release/">操作ガイド</a>　<a href="https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html">3Dを試す</a>　<a href="https://npyo.github.io/CADLens-Release/glossary.html">用語集</a></strong><br>
+  <a href="対応形式.md">対応形式</a>　<a href="#コンバートマトリクス">変換表</a>　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.12">変更点</a>
+</p>
 
-- [銅箔・レジスト・シルクを選ぶ](https://npyo.github.io/CADLens-Release/#layers)　目的の層だけを残して配線を追えます。
-- [穴径と距離を測る](https://npyo.github.io/CADLens-Release/#drill)　測定は平面の原寸です。疑似3Dの層間隔は表示用です。
-- [全層をDXFに保存する](https://npyo.github.io/CADLens-Release/#board-export)　平面形状を他の図面と照合できます。製造には元のデータを使用してください。
+## STEPの組立と寸法
 
-## ブラウザーで3D HTMLを動かす
+STEPファイルを画面にドラッグして開きます。この歯車ユニットでは、断面を動かすとボルトが土台のどこまで入っているか分かります。［測長］で小さい歯車の穴の縁を選ぶと、原本の円から測った直径 **8.5 mm** が表示されます。
 
-[**▶ 卓上ローラーを開く**](https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html)　｜　[ガイド内で操作する・HTMLを保存](https://npyo.github.io/CADLens-Release/#demo)
-
-[![CADLensの3D HTMLで卓上ローラーを回転・分解する操作例。選ぶとサンプルが開きます](docs/img/roller.gif)](https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html)
-
-画像を選ぶと、CADLensから書き出した**28部品の組立**を操作できます。ドラッグで回転し、スライダーで分解してみてください。［ゴムリング］のチェックを外すと赤い注釈も消えます。HTMLを保存すればオフラインでも閲覧できます。立体の表示にはWebGL 2が必要です。
-
-## 1.0.0.12 でできること
-
-1.0.0.12では、大きなSTEPの組立を開くときに、同じ形の部品を繰り返し計算する時間を減らしました。表示中のSTEPをもう一度開くときは、原本全体を照合し、内容が一致すれば計算済みの形状を再利用します。 [対象となるファイル](対応形式.md)や[更新履歴](CHANGELOG.md)もご確認ください。
-
-| [穴の深さを測る](https://npyo.github.io/CADLens-Release/#depth) | [注釈を付ける](https://npyo.github.io/CADLens-Release/#markup) |
+| [軸の断面](https://npyo.github.io/CADLens-Release/#cut-y) | [穴径8.5 mm](https://npyo.github.io/CADLens-Release/#diameter) |
 |:---:|:---:|
-| [![段付き穴の開口を選択し、各段の径と深さを測定](docs/img/depth.png)](https://npyo.github.io/CADLens-Release/#depth) | [![モデル上に文字や図形と測定結果を固定](docs/img/markup.png)](https://npyo.github.io/CADLens-Release/#markup) |
+| [![歯車ユニットを切断し、軸とボルトの位置を確認](docs/img/cut-y.png)](https://npyo.github.io/CADLens-Release/#cut-y) | [![オレンジ色の歯車の円を選び、原本から直径8.5000 mmを測った画面](docs/img/diameter.png)](https://npyo.github.io/CADLens-Release/#diameter) |
 
-| 目的 | 操作 |
+- **奥の部品を探す**　[部品ツリー](https://npyo.github.io/CADLens-Release/#part-tree)で名前を選ぶか、[分解表示](https://npyo.github.io/CADLens-Release/#explode100)で部品の間隔を広げます。測定値は組み付け時の位置が基準です。
+- **加工寸法を確かめる**　[段付き穴の深さ](https://npyo.github.io/CADLens-Release/#depth)や[穴の中心間距離](https://npyo.github.io/CADLens-Release/#gaps)を確認できます。測定結果の「原本」「近似」と単位を確認してください。
+- **重さを調べる**　[質量特性](https://npyo.github.io/CADLens-Release/#mass)で体積と表面積を確認し、部品ごとに密度を指定すると質量・重心・慣性モーメントも求められます。
+
+<details>
+<summary><strong>1,428部品のSTEPを開く時間</strong></summary>
+
+約242 MBのSTEPを同じPC（Core i5-8500T）で開いた例です。表の時間は各版3回の中央値です。
+
+| 操作 | 1.0.0.11 | 1.0.0.12 |
+|---|---:|---:|
+| 起動から表示が安定するまで | 31.651秒 | **24.845秒** |
+| 表示中の同じSTEPを開き直す | 30.814秒 | **0.622秒** |
+
+同じ形の部品を何度も計算する時間を減らしました。並列で読み込んだ非圧縮のSTEP（.step、.stp）を表示中に同じ場所から開き直すときは、原本を最後まで照合し、内容が同じ場合に計算結果を再利用します。時間は部品の構成やPCによって変わります。[再利用の条件](対応形式.md#読み込み)
+
+</details>
+
+## ガーバーの配線と穴
+
+ガーバー（RS-274X）とExcellonドリルをまとめたZIPは、展開せずにそのまま開けます。まず[基板の表裏](https://npyo.github.io/CADLens-Release/#esp32)を見比べ、次に［製造層］で銅箔と穴だけを残すと、端子から伸びる配線を追えます。
+
+| [層を重ねる](https://npyo.github.io/CADLens-Release/#layers) | [層を離す](https://npyo.github.io/CADLens-Release/#esp32-stack) |
+|:---:|:---:|
+| [![ESP32用基板の銅箔とドリルを選んだ平面表示](docs/img/esp32-isolate.png)](https://npyo.github.io/CADLens-Release/#layers) | [![表裏の銅箔やシルクを離したESP32用基板](docs/img/esp32-stack.png)](https://npyo.github.io/CADLens-Release/#esp32-stack) |
+
+- **取付穴の位置を測る**　このESP32用I/O基板の外形は **140 × 90 mm** です。左右の穴の中心を選ぶと、[取付ピッチが130 mm](https://npyo.github.io/CADLens-Release/#board-unit)と分かります。[穴径](https://npyo.github.io/CADLens-Release/#drill)も測れます。表示単位は mm・mil・inch から選べます。
+- **表裏の配線を見比べる**　[銅箔・レジスト・シルクを切り替え](https://npyo.github.io/CADLens-Release/#layers)、必要な層だけを重ねます。疑似3Dの層間隔は表示用で、測長には平面の原寸を使います。
+- **筐体の図面と照合する**　[全層をDXFに保存](https://npyo.github.io/CADLens-Release/#board-export)できます。非表示の層も含みます。製造には元のガーバーとドリルデータを使ってください。
+
+[ガーバーZIPの開き方と仕上がり色](https://npyo.github.io/CADLens-Release/#gerber)　[多層基板の表示例](https://npyo.github.io/CADLens-Release/#board-stack)　[基板の用語を図で見る](https://npyo.github.io/CADLens-Release/glossary.html#pcb)
+
+## 注釈と3Dの共有
+
+[文字や矢印を付けたり](https://npyo.github.io/CADLens-Release/#markup)、測定結果を［固定］したりできます。注釈は原本と同じフォルダーに自動保存されます（例 `部品.step.markup.json`）。相手に見せたい内容を確認してから、［ファイル］→［変換して保存］で[オフラインHTML](https://npyo.github.io/CADLens-Release/#offline-save)を選びます。CADLensが入っていないPCでも、HTMLファイルを1つ開くだけで確認できます。
+
+[**卓上ローラーをブラウザーで動かす**](https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html)　[操作ガイドで試す・HTMLを保存](https://npyo.github.io/CADLens-Release/#demo)
+
+[![卓上ローラーの回転と分解の操作例。選ぶと3Dサンプルが開きます](docs/img/roller.gif)](https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html)
+
+この例は28部品の3MFから作ったHTMLです。ドラッグで回転し、スライダーで分解できます。［ゴムリング］のチェックを外すと、リングと赤い注釈が一緒に消えます。立体の表示にはWebGL 2が必要です。
+
+## 目的別の操作ガイド
+
+| 目的 | 実画面で手順を見る |
 |---|---|
-| **組立から部品を探す** | [構成部品のツリー](https://npyo.github.io/CADLens-Release/#part-tree)で親を開いて表示を切り替えます。別ウィンドウに移し、図を広く表示したまま部品を探せます。 |
-| **穴の加工寸法を確認** | ［測長］で穴の縁や内面を選択。貫通・止まり・段付き・座ぐり・皿穴や円錐底を判定し、確認できた深さを表示します。 |
-| **部品や組立の重さを調べる** | [質量特性](https://npyo.github.io/CADLens-Release/#mass)で体積と表面積を確認。密度を指定すると質量・重心・慣性モーメントを計算できます。 |
-| **検討箇所を伝える** | 文字、矢印、円、矩形、自由線や固定した測定結果を、原本の隣に自動保存。例は `部品.step.markup.json` です。 |
-| **CADLensのない相手に渡す** | [オフラインHTML](https://npyo.github.io/CADLens-Release/#offline)を選んで保存します。1ファイルで形状や注釈を共有でき、ブラウザーで回転・拡大・部品の表示切替ができます。 |
-| **Parasolidを開く** | [読めるテキスト形式の範囲を拡大](https://npyo.github.io/CADLens-Release/#parasolid)。全ての立体を確認できた場合は原本の面や辺を使った測定と精密変換ができます。 |
+| 組立の内側を見る | [分解と復元](https://npyo.github.io/CADLens-Release/#explode100)　[部品を移動](https://npyo.github.io/CADLens-Release/#move)　[断面を比較](https://npyo.github.io/CADLens-Release/#cut-planes) |
+| 基板を確認する | [表と裏を切り替える](https://npyo.github.io/CADLens-Release/#esp32)　[配線を層別に見る](https://npyo.github.io/CADLens-Release/#esp32-stack)　[取付ピッチを測る](https://npyo.github.io/CADLens-Release/#board-unit) |
+| 寸法を確認する | [測長の始め方](https://npyo.github.io/CADLens-Release/#pick)　[交点と仮想交点](https://npyo.github.io/CADLens-Release/#intersection)　[原本と近似の違い](https://npyo.github.io/CADLens-Release/#mesh-measure) |
+| 図面や別形式の立体を開く | [2D図面](https://npyo.github.io/CADLens-Release/#drawing)　[PDFに注釈](https://npyo.github.io/CADLens-Release/#markup-pages)　[Parasolid](https://npyo.github.io/CADLens-Release/#parasolid)　[3D PDF](https://npyo.github.io/CADLens-Release/#u3d) |
+| 形状を渡す | [精密形状とメッシュ](https://npyo.github.io/CADLens-Release/#save-exact)　[図面の変換](https://npyo.github.io/CADLens-Release/#drawing-save)　[オフラインHTMLの見方](https://npyo.github.io/CADLens-Release/#offline) |
 
-## 初めての方へ ｜ [図解用語集](https://npyo.github.io/CADLens-Release/glossary.html)
+[図解用語集（137語・図37点）](https://npyo.github.io/CADLens-Release/glossary.html)で、[メッシュとソリッド](https://npyo.github.io/CADLens-Release/glossary.html#shape)、[穴と穴の距離](https://npyo.github.io/CADLens-Release/glossary.html#distance)、[重心と慣性モーメント](https://npyo.github.io/CADLens-Release/glossary.html#properties)を図で確認できます。
 
-[メッシュとソリッドの違い](https://npyo.github.io/CADLens-Release/glossary.html#shape)を、同じ穴付きの板で比べられます。初級から上級まで **137語・図37点** を収録。日本語、英語、別名から検索できます。
+## 対応形式
 
-[穴と穴の距離](https://npyo.github.io/CADLens-Release/glossary.html#distance)　｜　[重心と慣性モーメント](https://npyo.github.io/CADLens-Release/glossary.html#properties)　｜　[ガーバーの層](https://npyo.github.io/CADLens-Release/glossary.html#pcb)
+| 届いたファイル | 確認できること |
+|---|---|
+| **STEP・STPZ・IGES・BREP** | 取得できた精密形状の測長と形式変換。STPZは圧縮したSTEP |
+| **ガーバーZIP** | 基板の表裏、製造層の重なりと穴径。疑似3Dで層を離して確認 |
+| **eDrawings・SOLIDWORKS** | 対応する部品・組立・保存図面。SLDPRT・SLDASMでは原本の立体を確認できる場合に精密測定も可能 |
+| **DXF・DWG・PDF・CALS** | 平面図や印刷ページの確認。PDFは対応する3D形状も表示 |
+| **U3D・PRC・3D PDF** | 対応する立体の配置、面の色、近似寸法。PDFは平面プレビューに対応 |
+| STL・OBJ・PLY・GLB・3MF | 面や線の表示と近似測定。OBJ・PLY・GLBは対応する面色と線色も表示 |
+| **Parasolid** | V38.0までの一部の立体。原本の面や辺を使った測定と条件付きの精密変換 |
+| CATIA・Inventor・Solid Edge・Creo・NX・JTなど | 読み取れる形状と配置。元データと同じフォルダーに参照部品が必要な場合あり |
 
-## 断面と分解表示
-
-| 組み付けた状態 | 内部の配置 |
-|:---:|:---:|
-| ![組み付けたケースとふた](images/assembled.png) | [![分解量を調整して仕切りと取っ手を確認](images/screenshot.png)](https://npyo.github.io/CADLens-Release/#explode100) |
-
-[断面を動かす](https://npyo.github.io/CADLens-Release/#cut-y)　｜　[部品を移動する](https://npyo.github.io/CADLens-Release/#move)　｜　[歯車の穴径を測る](https://npyo.github.io/CADLens-Release/#diameter)　｜　[交点までの距離を測る](https://npyo.github.io/CADLens-Release/#intersection)
+[拡張子ごとの対応範囲と制限](対応形式.md#読み込み)をご確認ください。保存世代や記録方法によって開けないファイルがあります。
 
 ## コンバートマトリクス
 
@@ -106,21 +137,6 @@
 - **［ダウンロードページを開く］** で、その版の変更点とEXEをブラウザーに表示します。自動でインストールすることはありません。
 - **［後で］** を選ぶと、次の起動時にもお知らせします。チェックを入れてから閉じると、さらに新しい版が出るまで通知しません。
 
-## 対応形式
-
-| 届いたファイル | 確認できること |
-|---|---|
-| STEP・IGES・BREP | 取得できた精密形状の測長と形式変換 |
-| **eDrawings・SOLIDWORKS** | 対応する部品・組立・保存図面。SLDPRT・SLDASMでは原本の立体を確認できる場合に精密測定も可能 |
-| **DXF・DWG・PDF・CALS** | 平面図や印刷ページの確認。PDFは対応する3D形状も表示 |
-| **ガーバーZIP** | 基板の表裏、製造層の重なりと穴径。疑似3Dで層を離して確認 |
-| **U3D・PRC・3D PDF** | 対応する立体の配置、面の色、近似寸法。PDFは平面プレビューに対応 |
-| STL・OBJ・PLY・GLB・3MF | 面や線の表示と近似測定。OBJ・PLY・GLBは対応する面色と線色も表示 |
-| **Parasolid** | V38.0までの一部の立体。原本の面や辺を使った測定と条件付きの精密変換 |
-| CATIA・Inventor・Solid Edge・Creo・NX・JTなど | 読み取れる形状と配置。元データと同じフォルダーに参照部品が必要な場合あり |
-
-[拡張子ごとの対応範囲と制限](対応形式.md#読み込み)をご確認ください。保存世代や記録方法によって開けないファイルがあります。
-
 <details>
 <summary><strong>操作・キー操作・測長の手引き</strong></summary>
 
@@ -142,6 +158,12 @@
 3Dの横回転は360°を越えて何周でもできます。縦回転は正面から上下に各90°、合計180°です。真上・真下で止まるので、上下が逆さになって手前側の横の動きが反転するのを防げます。**底面を見るには［正面］から上へドラッグ**します。Shift＋↑なら5°ずつ、18回で真下からの表示になります。[回転の手順を見る](https://npyo.github.io/CADLens-Release/#rotation)
 
 平面DXF・平面PDFは用紙の向きで操作します。メニューやダイアログを開いている間と入力欄の編集中は、矢印キーで図が動きません。詳しい操作はヘルプメニューでも確認できます。
+
+### 断面と分解表示
+
+| 組み付けた状態 | 内部の配置 |
+|:---:|:---:|
+| ![組み付けたケースとふた](images/assembled.png) | [![分解量を調整して仕切りと取っ手を確認](images/screenshot.png)](https://npyo.github.io/CADLens-Release/#explode100) |
 
 ### 部品の選択・表示
 

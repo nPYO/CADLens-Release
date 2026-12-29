@@ -1,8 +1,12 @@
 (() => {
   "use strict";
   const all = selector => Array.from(document.querySelectorAll(selector));
-  const chapters = all("article");
+  const main = document.querySelector("main");
+  const start = document.querySelector("#start");
+  const topics = document.querySelector("#topics");
+  const stage = document.querySelector("#stage");
   const contents = all("#index a");
+  const chapters = contents.map(link => document.getElementById(link.hash.slice(1)));
   const counter = document.querySelector("#counter");
   const prev = document.querySelector("#prev");
   const next = document.querySelector("#next");
@@ -10,10 +14,14 @@
   const zoom = viewer.querySelector("img");
   const full = viewer.querySelector("#actual-size");
   const title = document.title;
-  let active = 0;
-  function show() {
+  let active;
+  function show(event) {
     if (viewer.open) viewer.close();
-    active = Math.max(0, chapters.findIndex(el => "#" + el.id === location.hash));
+    active = contents.findIndex(link => link.hash === location.hash);
+    const home = active < 0;
+    main.classList.toggle("is-home", home);
+    start.hidden = !home;
+    stage.hidden = home;
     chapters.forEach((chapter, i) => {
       chapter.hidden = i !== active;
       if (i === active) {
@@ -21,25 +29,32 @@
         shot.loading = "eager";
         document.title = chapter.querySelector("h2").textContent + " | " + title;
         contents[i].setAttribute("aria-current", "page");
-        contents[i].scrollIntoView({block:"nearest", inline:"nearest"});
+        contents[i].scrollIntoView({block:"nearest", inline:"start"});
       } else contents[i].removeAttribute("aria-current");
     });
+    if (home) {
+      document.title = title;
+      if (event) (location.hash === "#topics" ? topics : start).focus({preventScroll:true});
+      if (location.hash === "#topics") topics.scrollIntoView();
+      else window.scrollTo(0, 0);
+      return;
+    }
     prev.href = "#" + chapters[(active + chapters.length - 1) % chapters.length].id;
     next.href = "#" + chapters[(active + 1) % chapters.length].id;
     counter.textContent = (active + 1).toString().padStart(2, "0") + " / " + chapters.length;
+    if (event) stage.focus({preventScroll:true});
     window.scrollTo(0,0);
   }
   document.querySelector("#pager").hidden = false;
   document.querySelector(".guide-keys").hidden = false;
   document.addEventListener("keydown", event => {
-    if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || viewer.open) return;
+    if (active < 0 || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || viewer.open) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       (event.key === "ArrowRight" ? next : prev).click();
     }
   });
   let touch;
-  const stage = document.querySelector("#stage");
   stage.addEventListener("touchstart", e => {
     touch = e.touches.length === 1 ? e.touches[0] : null;
   }, {passive:true});

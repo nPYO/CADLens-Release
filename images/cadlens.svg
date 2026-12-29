@@ -1,27 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" width="1120" height="250" role="img" aria-label="CADLens 3D CAD・2D図面・ガーバービューア　見る。測る。変換する。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 212" width="1120" height="212" role="img" aria-labelledby="name">
+  <title id="name">CADLens — STEP・ガーバービューア</title>
   <defs>
-    <linearGradient id="bg" x2="1" y2="0.15"><stop stop-color="#102b3b"/><stop offset="1" stop-color="#113c4a"/></linearGradient>
-    <linearGradient id="metal" x2=".55" y2="1"><stop stop-color="#248783"/><stop offset="1" stop-color="#164454"/></linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#8adae3" stroke-opacity=".14" fill="none"/></pattern>
+    <linearGradient id="bg">
+      <stop stop-color="#103c51"/><stop offset=".48" stop-color="#102939"/><stop offset="1" stop-color="#103d3b"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2=".86" y2="1">
+      <stop stop-color="#297f94"/><stop offset="1" stop-color="#12455f"/>
+    </linearGradient>
+    <linearGradient id="copper" x2=".8" y2="1">
+      <stop stop-color="#db8844"/><stop offset="1" stop-color="#914022"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 28V0H28" stroke="#9ed7e1" stroke-opacity=".12" fill="none"/>
+    </pattern>
+    <polygon id="main" points="86.29,-12.15 86.78,-7.85 102.86,-5.29 102.86,5.29 86.78,7.85 86.22,12.65 85.48,16.91 100.19,23.90 97.21,34.06 81.06,31.99 79.16,36.42 77.25,40.31 89.40,51.16 83.67,60.06 68.76,53.53 65.69,57.25 62.77,60.44 71.36,74.27 63.36,81.21 50.90,70.73 46.90,73.44 43.19,75.68 47.55,91.37 37.92,95.77 28.91,82.20 24.31,83.68 20.12,84.78 19.88,101.06 9.40,102.57 4.58,87.02 -0.25,87.14 -4.58,87.02 -9.40,102.57 -19.88,101.06 -20.12,84.78 -24.79,83.54 -28.91,82.20 -37.92,95.77 -47.55,91.37 -43.19,75.68 -47.32,73.17 -50.90,70.73 -63.36,81.21 -71.36,74.27 -62.77,60.44 -66.02,56.87 -68.76,53.53 -83.67,60.06 -89.40,51.16 -77.25,40.31 -79.37,35.97 -81.06,31.99 -97.21,34.06 -100.19,23.90 -85.48,16.91 -86.29,12.15 -86.78,7.85 -102.86,5.29 -102.86,-5.29 -86.78,-7.85 -86.22,-12.65 -85.48,-16.91 -100.19,-23.90 -97.21,-34.06 -81.06,-31.99 -79.16,-36.42 -77.25,-40.31 -89.40,-51.16 -83.67,-60.06 -68.76,-53.53 -65.69,-57.25 -62.77,-60.44 -71.36,-74.27 -63.36,-81.21 -50.90,-70.73 -46.90,-73.44 -43.19,-75.68 -47.55,-91.37 -37.92,-95.77 -28.91,-82.20 -24.31,-83.68 -20.12,-84.78 -19.88,-101.06 -9.40,-102.57 -4.58,-87.02 0.25,-87.14 4.58,-87.02 9.40,-102.57 19.88,-101.06 20.12,-84.78 24.79,-83.54 28.91,-82.20 37.92,-95.77 47.55,-91.37 43.19,-75.68 47.32,-73.17 50.90,-70.73 63.36,-81.21 71.36,-74.27 62.77,-60.44 66.02,-56.87 68.76,-53.53 83.67,-60.06 89.40,-51.16 77.25,-40.31 79.37,-35.97 81.06,-31.99 97.21,-34.06 100.19,-23.90 85.48,-16.91"/>
+    <polygon id="pinion" points="49.10,-12.88 50.07,-8.36 59.73,-5.65 59.73,5.65 50.07,8.36 48.96,13.39 47.54,17.79 54.55,24.98 48.91,34.76 39.18,32.27 35.70,36.08 32.27,39.18 34.76,48.91 24.98,54.55 17.79,47.54 12.88,49.10 8.36,50.07 5.65,59.73 -5.65,59.73 -8.36,50.07 -13.39,48.96 -17.79,47.54 -24.98,54.55 -34.76,48.91 -32.27,39.18 -36.08,35.70 -39.18,32.27 -48.91,34.76 -54.55,24.98 -47.54,17.79 -49.10,12.88 -50.07,8.36 -59.73,5.65 -59.73,-5.65 -50.07,-8.36 -48.96,-13.39 -47.54,-17.79 -54.55,-24.98 -48.91,-34.76 -39.18,-32.27 -35.70,-36.08 -32.27,-39.18 -34.76,-48.91 -24.98,-54.55 -17.79,-47.54 -12.88,-49.10 -8.36,-50.07 -5.65,-59.73 5.65,-59.73 8.36,-50.07 13.39,-48.96 17.79,-47.54 24.98,-54.55 34.76,-48.91 32.27,-39.18 36.08,-35.70 39.18,-32.27 48.91,-34.76 54.55,-24.98 47.54,-17.79"/>
+    <g id="port" fill="#0d3046" stroke="#a5ecf4" stroke-width="1.6"><circle r="12"/></g>
+    <g id="pad" fill="#ffcd84">
+      <rect x="-25" y="-39" width="5" height="12" rx="1"/>
+      <rect x="-16" y="-39" width="5" height="12" rx="1"/>
+      <rect x="-7" y="-39" width="5" height="12" rx="1"/>
+      <rect x="2" y="-39" width="5" height="12" rx="1"/>
+      <rect x="11" y="-39" width="5" height="12" rx="1"/>
+      <rect x="20" y="-39" width="5" height="12" rx="1"/>
+    </g>
   </defs>
-  <rect width="1120" height="250" rx="18" fill="url(#bg)"/>
-  <rect x="575" width="545" height="250" rx="18" fill="url(#grid)"/>
-  <g transform="translate(49 44) scale(1.95)" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke="#7be1cd">
-    <path d="M19 2 35 11 19 20 3 11Z" fill="#7be1cd"/>
-    <path d="M3 11V30L19 40V20L3 11Z" fill="#1b6c72"/>
-    <path d="M19 40 35 30V11L19 20Z"/><circle cx="27" cy="25" r="4" fill="#ffb580" stroke="none"/>
+  <rect width="1120" height="212" rx="18" fill="url(#bg)"/>
+  <rect width="1120" height="212" rx="18" fill="url(#grid)"/>
+  <g stroke-linejoin="round">
+    <g transform="matrix(.92 -.28 .46 .7 126 114)">
+      <use href="#main" y="11" fill="#0e3042" stroke="#5199b0" stroke-width="2"/>
+      <use href="#main" fill="url(#alloy)" stroke="#adebf2" stroke-width="2.5"/>
+      <circle r="79" stroke="#80cddd" fill="none" stroke-width="1.5"/>
+      <use href="#port" transform="rotate(0) translate(56 0)"/>
+      <use href="#port" transform="rotate(60) translate(56 0)"/>
+      <use href="#port" transform="rotate(120) translate(56 0)"/>
+      <use href="#port" transform="rotate(180) translate(56 0)"/>
+      <use href="#port" transform="rotate(240) translate(56 0)"/>
+      <use href="#port" transform="rotate(300) translate(56 0)"/>
+      <circle r="34" stroke="#a5ecf4" stroke-width="2" fill="#16475d"/>
+      <circle r="24" stroke="#bceff6" stroke-width="2" fill="#0f2e43"/>
+      <g transform="translate(141 -17) rotate(15)">
+        <use href="#pinion" y="10" fill="#482e2c" stroke="#bd7749" stroke-width="2"/>
+        <use href="#pinion" fill="url(#copper)" stroke="#ffd295" stroke-width="2.6"/>
+        <circle r="45" stroke="#ffbc7c" stroke-width="1.4" fill="none"/>
+        <g fill="#422f2b" stroke="#ffd295" stroke-width="1.6">
+          <circle r="16"/><circle cx="32" r="7"/><circle cx="-32" r="7"/>
+          <circle cy="32" r="7"/><circle cy="-32" r="7"/>
+        </g>
+      </g>
+    </g>
+    <g stroke="#94dce4" stroke-width="1.4" opacity=".85" fill="none">
+      <path d="M12 148 287 65M66 23 186 205" stroke-dasharray="12 6 2 6"/>
+      <path d="m142 97 54-67h99M258 130l34 35h51"/>
+    </g>
+    <g fill="#ffc17e"><circle cx="142" cy="97" r="4"/><circle cx="258" cy="130" r="4"/></g>
   </g>
-  <g font-family="Segoe UI,Arial,sans-serif" fill="#f3fafc">
-    <text x="142" y="114" font-size="88" font-weight="700" letter-spacing="-2">CAD<tspan fill="#86e4d0">Lens</tspan></text>
-    <text x="51" y="180" font-family="Yu Gothic UI,Meiryo,sans-serif" font-size="39" font-weight="700">見る。測る。変換する。</text>
-    <text x="55" y="217" font-size="17" font-weight="600" letter-spacing="3" fill="#a7cbda">3D CAD &#160; / &#160; 2D &#160; / &#160; GERBER VIEWER</text>
+  <g transform="translate(948 106) rotate(9)" stroke-linejoin="round">
+    <rect x="-128" y="-71" width="256" height="150" rx="14" fill="#082c2b" stroke="#429c87" stroke-width="2"/>
+    <rect x="-128" y="-75" width="256" height="150" rx="14" fill="#105449" stroke="#91e2c4" stroke-width="2.5"/>
+    <g fill="#0c3234" stroke="#8fdbc0" stroke-width="2">
+      <circle cx="-112" cy="-59" r="7"/><circle cx="112" cy="-59" r="7"/>
+      <circle cx="-112" cy="59" r="7"/><circle cx="112" cy="59" r="7"/>
+    </g>
+    <g stroke="#56baa2" stroke-width="2.6" fill="none" stroke-linecap="round">
+      <path d="M-112-29h24l29 29h27M-112-13h21l22 22h37M-112 3h18l16 16h46M-112 19h15l25 25h30l20-20"/>
+      <path d="m-86-57 35 35h20M-72-57l28 28h12M-58-57l18 18h19M-44-57h18l13 13v16"/>
+      <path d="M-86 57h41l18-18h8v-9M-33 57h10l18-18V26M-5 57l9-9V31M13 30v17l14 14h25"/>
+      <path d="M5-28v-18l13-13h24M14-28v-13l9-9h19M23-28v-8l5-5h14M32-23h15l24-24h17L105-30"/>
+      <path d="M32-14h13l22-22h17l21 21M32-5h12l20-20h16L105 0M32 4h17l17-17h11l28 28M32 13h21L66 0h8l31 31"/>
+      <path d="M32 22h26l9-9h6l16 16v29H70M22 31l14 14h43M37 31h27l6 6"/>
+    </g>
+    <g fill="#102e39" stroke="#ffc477" stroke-width="3.8">
+      <circle cx="-112" cy="-29" r="4.2"/><circle cx="-112" cy="-13" r="4.2"/><circle cx="-112" cy="3" r="4.2"/><circle cx="-112" cy="19" r="4.2"/>
+      <circle cx="105" cy="-30" r="4.2"/><circle cx="105" cy="-15" r="4.2"/><circle cx="105" cy="0" r="4.2"/><circle cx="105" cy="15" r="4.2"/><circle cx="105" cy="30" r="4.2"/>
+      <circle cx="-86" cy="-57" r="3.7"/><circle cx="-72" cy="-57" r="3.7"/><circle cx="-58" cy="-57" r="3.7"/><circle cx="-44" cy="-57" r="3.7"/>
+    </g>
+    <g fill="#ffcd84">
+      <rect x="41" y="-62" width="13" height="6" rx="1"/><rect x="41" y="-53" width="13" height="6" rx="1"/><rect x="41" y="-44" width="13" height="6" rx="1"/>
+      <rect x="-91" y="53" width="13" height="7" rx="1"/><rect x="-35" y="53" width="13" height="7" rx="1"/>
+      <rect x="51" y="54" width="9" height="10" rx="1"/><rect x="67" y="54" width="9" height="10" rx="1"/>
+    </g>
+    <use href="#pad"/><use href="#pad" transform="rotate(90)"/><use href="#pad" transform="rotate(180)"/><use href="#pad" transform="rotate(270)"/>
+    <rect x="-29" y="-29" width="58" height="58" rx="4" stroke="#bfefdd" stroke-width="2" fill="#102f39"/>
+    <circle cx="-18" cy="-18" r="3.5" fill="#90d7c5"/>
   </g>
-  <g transform="translate(772 122) rotate(2)"><polygon fill="url(#metal)" stroke="#8de4d2" stroke-width="2.5" stroke-linejoin="round" points="86.29,-12.15 86.78,-7.85 102.86,-5.29 102.86,5.29 86.78,7.85 86.22,12.65 85.48,16.91 100.19,23.90 97.21,34.06 81.06,31.99 79.16,36.42 77.25,40.31 89.40,51.16 83.67,60.06 68.76,53.53 65.69,57.25 62.77,60.44 71.36,74.27 63.36,81.21 50.90,70.73 46.90,73.44 43.19,75.68 47.55,91.37 37.92,95.77 28.91,82.20 24.31,83.68 20.12,84.78 19.88,101.06 9.40,102.57 4.58,87.02 -0.25,87.14 -4.58,87.02 -9.40,102.57 -19.88,101.06 -20.12,84.78 -24.79,83.54 -28.91,82.20 -37.92,95.77 -47.55,91.37 -43.19,75.68 -47.32,73.17 -50.90,70.73 -63.36,81.21 -71.36,74.27 -62.77,60.44 -66.02,56.87 -68.76,53.53 -83.67,60.06 -89.40,51.16 -77.25,40.31 -79.37,35.97 -81.06,31.99 -97.21,34.06 -100.19,23.90 -85.48,16.91 -86.29,12.15 -86.78,7.85 -102.86,5.29 -102.86,-5.29 -86.78,-7.85 -86.22,-12.65 -85.48,-16.91 -100.19,-23.90 -97.21,-34.06 -81.06,-31.99 -79.16,-36.42 -77.25,-40.31 -89.40,-51.16 -83.67,-60.06 -68.76,-53.53 -65.69,-57.25 -62.77,-60.44 -71.36,-74.27 -63.36,-81.21 -50.90,-70.73 -46.90,-73.44 -43.19,-75.68 -47.55,-91.37 -37.92,-95.77 -28.91,-82.20 -24.31,-83.68 -20.12,-84.78 -19.88,-101.06 -9.40,-102.57 -4.58,-87.02 0.25,-87.14 4.58,-87.02 9.40,-102.57 19.88,-101.06 20.12,-84.78 24.79,-83.54 28.91,-82.20 37.92,-95.77 47.55,-91.37 43.19,-75.68 47.32,-73.17 50.90,-70.73 63.36,-81.21 71.36,-74.27 62.77,-60.44 66.02,-56.87 68.76,-53.53 83.67,-60.06 89.40,-51.16 77.25,-40.31 79.37,-35.97 81.06,-31.99 97.21,-34.06 100.19,-23.90 85.48,-16.91"/><circle r="79.10" fill="none" stroke="#99e4d3" stroke-width="1.2"/><g fill="#102e3c" stroke="#83d7c6" stroke-width="1.6"><circle cx="56.65" cy="0.00" r="11.54"/><circle cx="28.33" cy="49.06" r="11.54"/><circle cx="-28.32" cy="49.06" r="11.54"/><circle cx="-56.65" cy="0.00" r="11.54"/><circle cx="-28.33" cy="-49.06" r="11.54"/><circle cx="28.33" cy="-49.06" r="11.54"/><circle r="25.23"/><circle r="33.99" stroke="#ffc18d" fill="none" stroke-width="3"/></g></g><g transform="translate(918 152) rotate(14)"><polygon fill="url(#metal)" stroke="#8de4d2" stroke-width="2.5" stroke-linejoin="round" points="49.10,-12.88 50.07,-8.36 59.73,-5.65 59.73,5.65 50.07,8.36 48.96,13.39 47.54,17.79 54.55,24.98 48.91,34.76 39.18,32.27 35.70,36.08 32.27,39.18 34.76,48.91 24.98,54.55 17.79,47.54 12.88,49.10 8.36,50.07 5.65,59.73 -5.65,59.73 -8.36,50.07 -13.39,48.96 -17.79,47.54 -24.98,54.55 -34.76,48.91 -32.27,39.18 -36.08,35.70 -39.18,32.27 -48.91,34.76 -54.55,24.98 -47.54,17.79 -49.10,12.88 -50.07,8.36 -59.73,5.65 -59.73,-5.65 -50.07,-8.36 -48.96,-13.39 -47.54,-17.79 -54.55,-24.98 -48.91,-34.76 -39.18,-32.27 -35.70,-36.08 -32.27,-39.18 -34.76,-48.91 -24.98,-54.55 -17.79,-47.54 -12.88,-49.10 -8.36,-50.07 -5.65,-59.73 5.65,-59.73 8.36,-50.07 13.39,-48.96 17.79,-47.54 24.98,-54.55 34.76,-48.91 32.27,-39.18 36.08,-35.70 39.18,-32.27 48.91,-34.76 54.55,-24.98 47.54,-17.79"/><circle r="46.08" fill="none" stroke="#99e4d3" stroke-width="1.2"/><g fill="#102e3c" stroke="#83d7c6" stroke-width="1.6"><circle cx="33.00" cy="0.00" r="6.72"/><circle cx="16.50" cy="28.58" r="6.72"/><circle cx="-16.50" cy="28.58" r="6.72"/><circle cx="-33.00" cy="0.00" r="6.72"/><circle cx="-16.50" cy="-28.58" r="6.72"/><circle cx="16.50" cy="-28.58" r="6.72"/><circle r="14.70"/><circle r="19.80" stroke="#ffc18d" fill="none" stroke-width="3"/></g></g>
-  <g fill="none" stroke-width="1.5" stroke="#8ee0d1" opacity=".85">
-    <path stroke-dasharray="9 5 2 5" d="M618 122H925M772 4V246M836 152H1020M918 65V226"/>
-    <path d="M810 52L851 23H1040M883 83H1040M1024 24V82"/>
-    <path fill="#8ee0d1" d="M1024 24l-4 10h8zM1024 82l-4-10h8z"/>
+  <g fill="#f4fcfd" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="560" y="122" font-size="96" letter-spacing="-3" font-weight="700">CAD<tspan fill="#83e6ce">Lens</tspan></text>
+    <text x="560" y="169" font-size="27" letter-spacing="5" font-weight="600">STEP <tspan fill="#ffc17e">/</tspan> GERBER</text>
   </g>
-  <g fill="#ffc18d"><circle cx="810" cy="52" r="4"/><circle cx="883" cy="83" r="4"/></g>
-  <text x="949" y="62" font-family="Segoe UI,Arial,sans-serif" fill="#ffc18d" font-size="24">Ø 60</text>
 </svg>

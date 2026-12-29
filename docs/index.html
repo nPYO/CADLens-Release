@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#112d3d">
-<title>CADLens 1.0.0.12 操作ガイド｜3D CAD・ガーバービューア（Gerber Viewer）</title>
-<meta name="description" content="Windows用の日本語CADビューア CADLens。ガーバーZIP（RS-274X）とExcellonドリルの基板表示、STEP・Parasolidの穴の深さと質量特性、注釈、3MFやDXF・DWGへの変換、オフラインHTMLの手順を実画面で紹介します。メッシュ、ソリッドなど137語の図解用語集も収録。">
+<title>CADLens 1.0.0.12 操作ガイド｜STEP・ガーバービューア（Gerber Viewer）</title>
+<meta name="description" content="CADLensの実画面でSTEPの組立・断面・穴の測り方、ガーバーZIPの表裏・配線・取付穴の確認手順を紹介します。RS-274XとExcellonドリルの重ね合わせ、注釈、DXF・DWGへの変換、オフラインHTMLの共有にも対応。">
 <link rel="canonical" href="https://npyo.github.io/CADLens-Release/">
-<link rel="stylesheet" href="guide.css?v=20261225d">
-<script src="guide.js?v=20261225d" defer></script>
+<link rel="stylesheet" href="guide.css?v=20261229-guide1">
+<script src="guide.js?v=20261229-guide1" defer></script>
 <style>
 header .try-link{margin-left:auto;flex:none;color:#112d3d;background:#7be1cd;font-weight:700;font-size:14px;line-height:1.45;border-radius:7px;padding:8px 14px}
 header .try-link:hover{background:#baf6eb}
@@ -49,7 +49,7 @@ header .gloss-link+.out{margin-left:6px;flex:none}
 </head>
 <body>
 <header><div class="wrap">
-  <a href="#open" class="logo" aria-label="CADLens 操作ガイドの先頭">
+  <a href="#start" class="logo" aria-label="CADLens 操作ガイドの先頭">
     <svg aria-hidden="true" viewBox="0 0 38 42" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M19 2 35 11 19 20 3 11Z" fill="#7be1cd" stroke="#7be1cd"/><path d="M3 11V30L19 40V20L3 11Z" fill="#1b6c72" stroke="#7be1cd"/><path d="M19 40 35 30V11L19 20Z" stroke="#7be1cd"/><circle cx="27" cy="25" r="4" fill="#ffb580"/></svg>CADLens
   </a>
   <h1>操作ガイド</h1>
@@ -57,67 +57,126 @@ header .gloss-link+.out{margin-left:6px;flex:none}
   <a class="gloss-link" href="glossary.html">図解用語集</a>
   <a class="out" href="https://github.com/nPYO/CADLens-Release/releases/latest">配布ページ ↗</a>
 </div></header>
-<main class="wrap">
-  <aside>
-    <p class="kicker">操作を選ぶ</p>
+<main class="wrap is-home">
+  <section id="start" tabindex="-1" aria-labelledby="start-title">
+    <div class="start-head">
+      <h2 id="start-title">実例から始める</h2>
+      <a href="#topics">操作一覧へ<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <div class="routes">
+      <section class="route mechanical">
+        <h3>
+          <a href="#open">
+            <span class="route-title"><strong>STEP</strong>歯車の組立を開く<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            <span class="route-image"><img src="img/open.png" fetchpriority="high" alt="取付ベースに組み付けた2枚の歯車" width="1200" height="800"></span>
+          </a>
+        </h3>
+        <nav aria-label="STEPの操作例">
+          <a href="#cut-y">断面を見る</a>
+          <a href="#diameter">穴径を測る</a>
+          <a href="#depth">深さを測る</a>
+        </nav>
+      </section>
+      <section class="route electronics">
+        <h3>
+          <a href="#esp32">
+            <span class="route-title"><strong>ガーバーZIP</strong>基板の表裏を見る<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            <span class="route-image"><img src="img/esp32.png" fetchpriority="high" alt="四隅に取付穴があるESP32用のプリント基板" width="1200" height="800"></span>
+          </a>
+        </h3>
+        <nav aria-label="ガーバー基板の操作例">
+          <a href="#esp32-stack">配線を追う</a>
+          <a href="#board-stack">層を離す</a>
+          <a href="#board-unit">穴間隔を測る</a>
+        </nav>
+      </section>
+    </div>
+  </section>
+  <aside id="topics" tabindex="-1" aria-label="操作一覧">
+    <div class="topics-head"><h2>操作一覧</h2><a href="#start">実例に戻る<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
+    <a class="back-topics" href="#topics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>操作一覧</a>
     <nav id="index" aria-label="操作の目次">
-      <a href="#open"><span class="tile" style="--tx:49.667%;--ty:51%;--factor:1.29"><img src="img/open.png" alt="" loading="lazy"></span>ファイルを開く</a>
-      <a href="#demo"><span class="tile" style="--tx:50%;--ty:55%;--factor:1.65"><img src="img/roller.png" alt="" loading="lazy"></span>3D HTMLを動かす</a>
-      <a href="#spin"><span class="tile" style="--tx:45.333%;--ty:54.375%;--factor:1.7"><img src="img/spin.png" alt="" loading="lazy"></span>回転と移動</a>
-      <a href="#rotation"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/rotate-top.png" alt="" loading="lazy"></span>縦と横の回転範囲</a>
-      <a href="#zoom"><span class="tile" style="--tx:50.25%;--ty:47.125%;--factor:2.4"><img src="img/zoom.png" alt="" loading="lazy"></span>拡大と全体表示</a>
-      <a href="#light"><span class="tile" style="--tx:40.667%;--ty:46.25%;--factor:3.5"><img src="img/light.png" alt="" loading="lazy"></span>照明の切り替え</a>
-      <a href="#part-tree"><span class="tile" style="--tx:89%;--ty:33%;--factor:2.1"><img src="img/part-tree.png" alt="" loading="lazy"></span>部品ツリーと別ウィンドウ</a>
-      <a href="#ghost"><span class="tile" style="--tx:47.917%;--ty:58.125%;--factor:2.7"><img src="img/ghost.png" alt="" loading="lazy"></span>部品の表示と非表示</a>
-      <a href="#explode100"><span class="tile" style="--tx:48.417%;--ty:52.375%;--factor:1.4"><img src="img/explode100.png" alt="" loading="lazy"></span>分解と復元</a>
-      <a href="#pick"><span class="tile" style="--tx:44%;--ty:29%;--factor:2.55"><img src="img/pick.png" alt="" loading="lazy"></span>測長の始め方</a>
-      <a href="#measure"><span class="tile" style="--tx:50.833%;--ty:71.625%;--factor:1.4"><img src="img/measure.png" alt="" loading="lazy"></span>距離の測定</a>
-      <a href="#sides"><span class="tile" style="--tx:52%;--ty:45%;--factor:1.52"><img src="img/sides.png" alt="" loading="lazy"></span>辺の長さと角度</a>
-      <a href="#faces"><span class="tile" style="--tx:50%;--ty:44%;--factor:1.5"><img src="img/faces.png" alt="" loading="lazy"></span>面積と板厚</a>
-      <a href="#snap"><span class="tile" style="--tx:58.75%;--ty:52%;--factor:2.6"><img src="img/contact-near.png" alt="" loading="lazy"></span>接触点までの距離</a>
-      <a href="#perpendicular"><span class="tile" style="--tx:42.5%;--ty:53.125%;--factor:1.65"><img src="img/foot-hover.png" alt="" loading="lazy"></span>点から辺へ垂直に</a>
-      <a href="#foot"><span class="tile" style="--tx:85%;--ty:61%;--factor:1.8"><img src="img/foot.png" alt="" loading="lazy"></span>垂足と延長</a>
-      <a href="#intersection"><span class="tile" style="--tx:42.5%;--ty:60.625%;--factor:1.45"><img src="img/drawing-crossing.png" alt="" loading="lazy"></span>交点と仮想交点</a>
-      <a href="#junction"><span class="tile" style="--tx:23%;--ty:50%;--factor:2.35"><img src="img/junction.png" alt="" loading="lazy"></span>円の交点と接触点</a>
-      <a href="#diameter"><span class="tile" style="--tx:63.667%;--ty:39%;--factor:2.15"><img src="img/diameter.png" alt="" loading="lazy"></span>円の直径と円周</a>
-      <a href="#depth"><span class="tile" style="--tx:67%;--ty:47%;--factor:1.8"><img src="img/depth.png" alt="" loading="lazy"></span>穴の深さ</a>
-      <a href="#hole-shape"><span class="tile" style="--tx:55%;--ty:58%;--factor:1.9"><img src="img/hole-shape.png" alt="" loading="lazy"></span>穴の種類と読み方</a>
-      <a href="#density"><span class="tile" style="--tx:50%;--ty:43%;--factor:1.45"><img src="img/density.png" alt="" loading="lazy"></span>密度と質量の計算</a>
-      <a href="#mass"><span class="tile" style="--tx:48%;--ty:51%;--factor:1.25"><img src="img/mass.png" alt="" loading="lazy"></span>体積と質量特性</a>
-      <a href="#gaps"><span class="tile" style="--tx:49%;--ty:33%;--factor:2.25"><img src="img/gaps.png" alt="" loading="lazy"></span>穴間隔とすき間</a>
-      <a href="#mesh-measure"><span class="tile" style="--tx:44%;--ty:29%;--factor:2.1"><img src="img/mesh-measure.png" alt="" loading="lazy"></span>原本・近似・単位</a>
-      <a href="#markup"><span class="tile" style="--tx:65%;--ty:49%;--factor:1.6"><img src="img/markup.png" alt="" loading="lazy"></span>マークアップと注釈</a>
-      <a href="#markup-revise"><span class="tile" style="--tx:55%;--ty:37%;--factor:1.6"><img src="img/markup-revise.png" alt="" loading="lazy"></span>注釈の変更と削除</a>
-      <a href="#arc"><span class="tile" style="--tx:50%;--ty:30.25%;--factor:2.15"><img src="img/arc.png" alt="" loading="lazy"></span>円弧の長さ</a>
-      <a href="#ellipse"><span class="tile" style="--tx:77.167%;--ty:28.5%;--factor:2.09"><img src="img/ellipse.png" alt="" loading="lazy"></span>楕円の測定</a>
-      <a href="#curves"><span class="tile" style="--tx:50%;--ty:27%;--factor:2.2"><img src="img/curves.png" alt="" loading="lazy"></span>円と楕円の読み方</a>
-      <a href="#cut-y"><span class="tile" style="--tx:56.667%;--ty:48.625%;--factor:1.8"><img src="img/cut-y.png" alt="" loading="lazy"></span>断面を見る</a>
-      <a href="#cut-planes"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/plane-xz.png" alt="" loading="lazy"></span>断面の比較と反転</a>
-      <a href="#move"><span class="tile" style="--tx:63.333%;--ty:45.125%;--factor:1.7"><img src="img/move.png" alt="" loading="lazy"></span>部品を動かす</a>
-      <a href="#drawing"><span class="tile" style="--tx:37.333%;--ty:59.75%;--factor:2"><img src="img/drawing.png" alt="" loading="lazy"></span>2D図面</a>
-      <a href="#markup-pages"><span class="tile" style="--tx:49%;--ty:40%;--factor:1.5"><img src="img/markup-pages.png" alt="" loading="lazy"></span>PDFにページ別の注釈</a>
-      <a href="#esp32"><span class="tile" style="--tx:56%;--ty:44%;--factor:1.45"><img src="img/esp32.png" alt="" loading="lazy"></span>ESP32のガーバーZIP</a>
-      <a href="#esp32-stack"><span class="tile" style="--tx:44%;--ty:52%;--factor:1.3"><img src="img/esp32-stack.png" alt="" loading="lazy"></span>ESP32の層と配線</a>
-      <a href="#board-unit"><span class="tile" style="--tx:42%;--ty:72%;--factor:1.7"><img src="img/board-unit.png" alt="" loading="lazy"></span>基板の測定単位</a>
-      <a href="#gerber"><span class="tile" style="--tx:50.833%;--ty:49%;--factor:1.37"><img src="img/gerber.png" alt="" loading="lazy"></span>ガーバーZIP</a>
-      <a href="#layers"><span class="tile" style="--tx:40.167%;--ty:49.125%;--factor:1.65"><img src="img/layers.png" alt="" loading="lazy"></span>製造層の切替</a>
-      <a href="#board-stack"><span class="tile" style="--tx:38.75%;--ty:48.25%;--factor:1.6"><img src="img/board-stack.png" alt="" loading="lazy"></span>基板の疑似3D</a>
-      <a href="#drill"><span class="tile" style="--tx:29.833%;--ty:34.375%;--factor:2.21"><img src="img/drill.png" alt="" loading="lazy"></span>基板の穴径</a>
-      <a href="#board-export"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/board-reopen.png" alt="" loading="lazy"></span>基板をDXFに変換</a>
-      <a href="#parasolid"><span class="tile" style="--tx:45%;--ty:51%;--factor:1.5"><img src="img/xt-hole.png" alt="" loading="lazy"></span>Parasolidの測定と保存</a>
-      <a href="#save-exact"><span class="tile" style="--tx:52%;--ty:48%;--factor:1.75"><img src="img/save-exact.png" alt="" loading="lazy"></span>精密形状とメッシュ</a>
-      <a href="#save-menu"><span class="tile" style="--tx:50%;--ty:48%;--factor:1.75"><img src="img/save-menu.png" alt="" loading="lazy"></span>形状の変換と保存</a>
-      <a href="#offline-save"><span class="tile" style="--tx:50%;--ty:55%;--factor:1.75"><img src="img/offline-save.png" alt="" loading="lazy"></span>HTMLの作り方</a>
-      <a href="#offline"><span class="tile" style="--tx:47%;--ty:48%;--factor:1.25"><img src="img/offline.png" alt="" loading="lazy"></span>オフラインHTML</a>
-      <a href="#u3d"><span class="tile" style="--tx:50.25%;--ty:47.75%;--factor:1.64"><img src="img/u3d-stage.png" alt="" loading="lazy"></span>U3Dと3D PDF</a>
-      <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
-      <a href="#register"><span class="tile" style="--tx:40%;--ty:15%;--factor:1.85"><img src="img/register.png" alt="" loading="lazy"></span>拡張子の関連付け</a>
-      <a href="#help"><span class="tile" style="--tx:10.667%;--ty:2.375%;--factor:3.7"><img src="img/help.png" alt="" loading="lazy"></span>ヘルプとライセンス</a>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>STEPと組立</h3>
+        <a href="#open"><span class="tile" style="--tx:49.667%;--ty:51%;--factor:1.29"><img src="img/open.png" alt="" loading="lazy"></span>STEPの組立を開く</a>
+        <a href="#part-tree"><span class="tile" style="--tx:89%;--ty:33%;--factor:2.1"><img src="img/part-tree.png" alt="" loading="lazy"></span>部品ツリーで探す</a>
+        <a href="#ghost"><span class="tile" style="--tx:47.917%;--ty:58.125%;--factor:2.7"><img src="img/ghost.png" alt="" loading="lazy"></span>部品の表示切替</a>
+        <a href="#explode100"><span class="tile" style="--tx:48.417%;--ty:52.375%;--factor:1.4"><img src="img/explode100.png" alt="" loading="lazy"></span>分解と復元</a>
+        <a href="#cut-y"><span class="tile" style="--tx:56.667%;--ty:48.625%;--factor:1.8"><img src="img/cut-y.png" alt="" loading="lazy"></span>断面を見る</a>
+        <a href="#cut-planes"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/plane-xz.png" alt="" loading="lazy"></span>断面の比較と反転</a>
+        <a href="#move"><span class="tile" style="--tx:63.333%;--ty:45.125%;--factor:1.7"><img src="img/move.png" alt="" loading="lazy"></span>部品を動かす</a>
+      </section>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 14h5l3-3h4m6 5h-6l-3 3H8M6 7h3m8 0h1M7 17h1M15 11a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/></svg>ガーバー基板</h3>
+        <a href="#esp32"><span class="tile" style="--tx:56%;--ty:44%;--factor:1.45"><img src="img/esp32.png" alt="" loading="lazy"></span>基板の表裏と外形</a>
+        <a href="#esp32-stack"><span class="tile" style="--tx:44%;--ty:52%;--factor:1.3"><img src="img/esp32-stack.png" alt="" loading="lazy"></span>配線と穴を層別に見る</a>
+        <a href="#board-unit"><span class="tile" style="--tx:42%;--ty:72%;--factor:1.7"><img src="img/board-unit.png" alt="" loading="lazy"></span>取付穴の間隔と単位</a>
+        <a href="#gerber"><span class="tile" style="--tx:50.833%;--ty:49%;--factor:1.37"><img src="img/gerber.png" alt="" loading="lazy"></span>ZIPの開き方と仕上がり色</a>
+        <a href="#layers"><span class="tile" style="--tx:40.167%;--ty:49.125%;--factor:1.65"><img src="img/layers.png" alt="" loading="lazy"></span>製造層の切替</a>
+        <a href="#board-stack"><span class="tile" style="--tx:38.75%;--ty:48.25%;--factor:1.6"><img src="img/board-stack.png" alt="" loading="lazy"></span>多層基板の疑似3D</a>
+        <a href="#drill"><span class="tile" style="--tx:29.833%;--ty:34.375%;--factor:2.21"><img src="img/drill.png" alt="" loading="lazy"></span>取付穴の直径</a>
+        <a href="#board-export"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/board-reopen.png" alt="" loading="lazy"></span>全層をDXFに保存</a>
+      </section>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm6.5 0a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0"/></svg>視点と図面</h3>
+        <a href="#spin"><span class="tile" style="--tx:45.333%;--ty:54.375%;--factor:1.7"><img src="img/spin.png" alt="" loading="lazy"></span>回転と移動</a>
+        <a href="#rotation"><span class="tile" style="--tx:50%;--ty:49%;--factor:1.38"><img src="img/rotate-top.png" alt="" loading="lazy"></span>縦と横の回転範囲</a>
+        <a href="#zoom"><span class="tile" style="--tx:50.25%;--ty:47.125%;--factor:2.4"><img src="img/zoom.png" alt="" loading="lazy"></span>拡大と全体表示</a>
+        <a href="#light"><span class="tile" style="--tx:40.667%;--ty:46.25%;--factor:3.5"><img src="img/light.png" alt="" loading="lazy"></span>照明の切り替え</a>
+        <a href="#drawing"><span class="tile" style="--tx:37.333%;--ty:59.75%;--factor:2"><img src="img/drawing.png" alt="" loading="lazy"></span>2D図面を開く</a>
+        <a href="#u3d"><span class="tile" style="--tx:50.25%;--ty:47.75%;--factor:1.64"><img src="img/u3d-stage.png" alt="" loading="lazy"></span>U3D・3D PDF</a>
+      </section>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m0-6 2 2m1-5 3 3"/></svg>距離と角度</h3>
+        <a href="#pick"><span class="tile" style="--tx:44%;--ty:29%;--factor:2.55"><img src="img/pick.png" alt="" loading="lazy"></span>測長の始め方</a>
+        <a href="#measure"><span class="tile" style="--tx:50.833%;--ty:71.625%;--factor:1.4"><img src="img/measure.png" alt="" loading="lazy"></span>距離の測定</a>
+        <a href="#sides"><span class="tile" style="--tx:52%;--ty:45%;--factor:1.52"><img src="img/sides.png" alt="" loading="lazy"></span>辺の長さと角度</a>
+        <a href="#faces"><span class="tile" style="--tx:50%;--ty:44%;--factor:1.5"><img src="img/faces.png" alt="" loading="lazy"></span>面積と板厚</a>
+        <a href="#snap"><span class="tile" style="--tx:58.75%;--ty:52%;--factor:2.6"><img src="img/contact-near.png" alt="" loading="lazy"></span>接触点までの距離</a>
+        <a href="#perpendicular"><span class="tile" style="--tx:42.5%;--ty:53.125%;--factor:1.65"><img src="img/foot-hover.png" alt="" loading="lazy"></span>点から辺へ垂直に</a>
+        <a href="#foot"><span class="tile" style="--tx:85%;--ty:61%;--factor:1.8"><img src="img/foot.png" alt="" loading="lazy"></span>垂足と延長</a>
+        <a href="#intersection"><span class="tile" style="--tx:42.5%;--ty:60.625%;--factor:1.45"><img src="img/drawing-crossing.png" alt="" loading="lazy"></span>交点と仮想交点</a>
+        <a href="#junction"><span class="tile" style="--tx:23%;--ty:50%;--factor:2.35"><img src="img/junction.png" alt="" loading="lazy"></span>円の交点と接触点</a>
+      </section>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>穴と曲線</h3>
+        <a href="#diameter"><span class="tile" style="--tx:63.667%;--ty:39%;--factor:2.15"><img src="img/diameter.png" alt="" loading="lazy"></span>円の直径と円周</a>
+        <a href="#depth"><span class="tile" style="--tx:67%;--ty:47%;--factor:1.8"><img src="img/depth.png" alt="" loading="lazy"></span>穴の深さ</a>
+        <a href="#hole-shape"><span class="tile" style="--tx:55%;--ty:58%;--factor:1.9"><img src="img/hole-shape.png" alt="" loading="lazy"></span>穴の種類と読み方</a>
+        <a href="#gaps"><span class="tile" style="--tx:49%;--ty:33%;--factor:2.25"><img src="img/gaps.png" alt="" loading="lazy"></span>穴間隔とすき間</a>
+        <a href="#arc"><span class="tile" style="--tx:50%;--ty:30.25%;--factor:2.15"><img src="img/arc.png" alt="" loading="lazy"></span>円弧の長さ</a>
+        <a href="#ellipse"><span class="tile" style="--tx:77.167%;--ty:28.5%;--factor:2.09"><img src="img/ellipse.png" alt="" loading="lazy"></span>楕円の測定</a>
+        <a href="#curves"><span class="tile" style="--tx:50%;--ty:27%;--factor:2.2"><img src="img/curves.png" alt="" loading="lazy"></span>円と楕円の読み方</a>
+      </section>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l3 12H2zm4-4a3 3 0 1 0 6 0 3 3 0 1 0-6 0M12 9V8m-4 8a4 4 0 0 1 8 0m-4 0 2-3"/></svg>精密形状と質量</h3>
+        <a href="#mesh-measure"><span class="tile" style="--tx:44%;--ty:29%;--factor:2.1"><img src="img/mesh-measure.png" alt="" loading="lazy"></span>原本・近似・単位</a>
+        <a href="#density"><span class="tile" style="--tx:50%;--ty:43%;--factor:1.45"><img src="img/density.png" alt="" loading="lazy"></span>密度と質量の計算</a>
+        <a href="#mass"><span class="tile" style="--tx:48%;--ty:51%;--factor:1.25"><img src="img/mass.png" alt="" loading="lazy"></span>体積と質量特性</a>
+        <a href="#parasolid"><span class="tile" style="--tx:45%;--ty:51%;--factor:1.5"><img src="img/xt-hole.png" alt="" loading="lazy"></span>Parasolidの測定と保存</a>
+        <a href="#save-exact"><span class="tile" style="--tx:52%;--ty:48%;--factor:1.75"><img src="img/save-exact.png" alt="" loading="lazy"></span>精密形状とメッシュ</a>
+      </section>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5M4 15 17 2l5 5L9 20l-7 2zM3 18l3 3M14 21h8"/></svg>注釈と共有</h3>
+        <a href="#markup"><span class="tile" style="--tx:65%;--ty:49%;--factor:1.6"><img src="img/markup.png" alt="" loading="lazy"></span>文字や矢印を付ける</a>
+        <a href="#markup-revise"><span class="tile" style="--tx:55%;--ty:37%;--factor:1.6"><img src="img/markup-revise.png" alt="" loading="lazy"></span>注釈の変更と削除</a>
+        <a href="#markup-pages"><span class="tile" style="--tx:49%;--ty:40%;--factor:1.5"><img src="img/markup-pages.png" alt="" loading="lazy"></span>PDFのページ別注釈</a>
+        <a href="#offline-save"><span class="tile" style="--tx:50%;--ty:55%;--factor:1.75"><img src="img/offline-save.png" alt="" loading="lazy"></span>HTMLの作り方</a>
+        <a href="#offline"><span class="tile" style="--tx:47%;--ty:48%;--factor:1.25"><img src="img/offline.png" alt="" loading="lazy"></span>オフラインHTML</a>
+        <a href="#demo"><span class="tile" style="--tx:50%;--ty:55%;--factor:1.65"><img src="img/roller.png" alt="" loading="lazy"></span>3D HTMLを試す</a>
+      </section>
+      <section class="topic">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4m4 4-4 4m5 6H4l4 4m-4-4 4-4"/></svg>変換と設定</h3>
+        <a href="#save-menu"><span class="tile" style="--tx:50%;--ty:48%;--factor:1.75"><img src="img/save-menu.png" alt="" loading="lazy"></span>形状の変換と保存</a>
+        <a href="#drawing-save"><span class="tile" style="--tx:42.5%;--ty:52%;--factor:2.9"><img src="img/drawing-save.png" alt="" loading="lazy"></span>図面の変換</a>
+        <a href="#register"><span class="tile" style="--tx:40%;--ty:15%;--factor:1.85"><img src="img/register.png" alt="" loading="lazy"></span>拡張子の関連付け</a>
+        <a href="#help"><span class="tile" style="--tx:10.667%;--ty:2.375%;--factor:3.7"><img src="img/help.png" alt="" loading="lazy"></span>ヘルプとライセンス</a>
+      </section>
     </nav>
   </aside>
-  <div id="stage">
+  <div id="stage" tabindex="-1">
     <article id="open" aria-labelledby="title-open">
-      <div class="top"><h2 id="title-open">歯車の組立モデルを開く</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="top"><h2 id="title-open">STEPで歯車の組立を開く</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
         <a class="shot" href="img/open.png" aria-label="CADLensで開いた2枚の歯車と取付ベースを拡大">
           <img src="img/open.png" width="1200" height="800" alt="CADLensで開いた2枚の歯車と取付ベース" fetchpriority="high">
@@ -129,8 +188,8 @@ header .gloss-link+.out{margin-left:6px;flex:none}
           <li><b aria-hidden="true">1</b>フォルダーのボタンでファイルを選択</li>
           <li><b aria-hidden="true">2</b>ファイル名を確認</li>
       </ol>
-      <p class="note">ファイルを画面にドラッグしても開けます。並列で読み込んだ非圧縮STEPを表示中に開き直すと、ファイルの場所と内容が同じ場合に計算済みの形状を使います。</p>
-      <p class="pathway"><a class="jump" href="#demo">3Dを試す →</a><a class="jump" href="#depth">穴の深さ<span aria-hidden="true"> →</span></a><a class="jump" href="#markup">注釈を付ける<span aria-hidden="true"> →</span></a><a class="jump" href="#rotation">上面と底面を見る<span aria-hidden="true"> →</span></a><a class="jump" href="#cut-planes">断面を比べる<span aria-hidden="true"> →</span></a><a class="jump" href="#gerber">ガーバーZIPを開く<span aria-hidden="true"> →</span></a></p>
+      <p class="note">STEP（.step、.stp）は画面にドラッグしても開けます。並列で読み込んだ非圧縮STEPを表示中に開き直すと、ファイルの場所と内容が同じ場合に計算済みの形状を使います。</p>
+      <p class="pathway"><a class="jump" href="#diameter">歯車の穴径を測る<span aria-hidden="true"> →</span></a><a class="jump" href="#cut-y">軸の断面を見る<span aria-hidden="true"> →</span></a><a class="jump" href="#depth">穴の深さ<span aria-hidden="true"> →</span></a><a class="jump" href="#markup">注釈を付ける<span aria-hidden="true"> →</span></a><a class="jump" href="#rotation">上面と底面を見る<span aria-hidden="true"> →</span></a><a class="jump" href="#cut-planes">断面を比べる<span aria-hidden="true"> →</span></a><a class="jump" href="#gerber">ガーバーZIPを開く<span aria-hidden="true"> →</span></a></p>
       <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#shape">メッシュ・サーフェス・ソリッドを図で見る →</a></p>
     </article>
     <article id="demo" aria-labelledby="title-demo">
@@ -1636,7 +1695,7 @@ header .gloss-link+.out{margin-left:6px;flex:none}
       <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#drafting">図面と注記を図で見る →</a></p>
     </article>
     <article id="esp32" aria-labelledby="title-esp32">
-      <div class="top"><h2 id="title-esp32">ESP32用基板でガーバーZIPの内容を確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="top"><h2 id="title-esp32">ガーバーZIPで基板の表裏を見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
         <a class="shot" href="img/esp32.png" aria-label="ESP32用I/O基板の表面に並ぶコネクター、配線と四隅の取付穴を拡大">
           <img src="img/esp32.png" width="1200" height="800" alt="ESP32用I/O基板の表面に並ぶコネクター、配線と四隅の取付穴" loading="lazy">
@@ -1719,7 +1778,7 @@ header .gloss-link+.out{margin-left:6px;flex:none}
       <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#pcb">基板とガーバーを図で見る →</a></p>
     </article>
     <article id="esp32-stack" aria-labelledby="title-esp32-stack">
-      <div class="top"><h2 id="title-esp32-stack">表裏の銅箔を離して配線と穴の重なりを見る</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="top"><h2 id="title-esp32-stack">銅箔を離して配線と穴を見比べる</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
         <a class="shot" href="img/esp32-stack.png" aria-label="ESP32用基板の製造層を色分けし、層を離して斜めから確認した実画面を拡大">
           <img src="img/esp32-stack.png" width="1200" height="800" alt="ESP32用基板の製造層を色分けし、層を離して斜めから確認した実画面" loading="lazy">
@@ -1760,7 +1819,7 @@ header .gloss-link+.out{margin-left:6px;flex:none}
       <p class="gloss-read"><span>図解用語集</span><a class="jump" href="glossary.html#pcb">基板とガーバーを図で見る →</a></p>
     </article>
     <article id="board-unit" aria-labelledby="title-board-unit">
-      <div class="top"><h2 id="title-board-unit">基板の穴ピッチをmm・mil・inchで確認する</h2><span class="zoom">画像を選ぶと拡大</span></div>
+      <div class="top"><h2 id="title-board-unit">取付穴の間隔をmm・mil・inchで測る</h2><span class="zoom">画像を選ぶと拡大</span></div>
       <div class="board">
         <a class="shot" href="img/board-unit.png" aria-label="ESP32基板の取付穴の中心を2点選び、画面下で単位一覧を開いた状態を拡大">
           <img src="img/board-unit.png" width="1200" height="800" alt="ESP32基板の取付穴の中心を2点選び、画面下で単位一覧を開いた状態" loading="lazy">
@@ -2407,12 +2466,13 @@ header .gloss-link+.out{margin-left:6px;flex:none}
     <nav id="pager" hidden aria-label="ページ送り">
       <a id="prev" href="#help">← 前へ</a>
       <span id="counter" aria-live="polite"></span>
-      <a id="next" href="#spin">次へ →</a>
+      <a id="next" href="#part-tree">次へ →</a>
     </nav>
   </div>
 </main>
 <footer><div class="wrap">
   <span>CADLens 1.0.0.12 操作ガイド。画像は1.0.0.11、1.0.0.10、1.0.0.9、1.0.0.7の実画面です。形式や選択中の部品に応じて、使用できる操作が変わります。</span>
+  <a class="out mobile-download" href="https://github.com/nPYO/CADLens-Release/releases/latest">配布ページ ↗</a>
   <a class="out" href="https://github.com/nPYO/CADLens-Release/blob/main/%E5%AF%BE%E5%BF%9C%E5%BD%A2%E5%BC%8F.md">配布版の対応形式 ↗</a>
 </div></footer>
 <dialog aria-label="画面の拡大表示">
