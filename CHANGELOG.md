@@ -6,6 +6,7 @@
 
 | バージョン | 公開日 | 主な変更 |
 |---|---|---|
+| [1.0.0.12](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.12) | 2026/12/29 | 大きなSTEPの初回表示と開き直し、部品や線の多い図面の描画準備を高速化 |
 | [1.0.0.11](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.11) | 2026/12/28 | 穴の深さ・質量特性、マークアップ、オフラインHTML、部品ツリー、Parasolidの読込と相互変換の拡大 |
 | [1.0.0.10](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.10) | 2026/12/27 | Parasolidの精密測定とSTEP・IGES・BREPへの保存、組立の配置確認 |
 | [1.0.0.9](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.9) | 2026/12/26 | 測長の吸着、基板の疑似3D、U3D |
@@ -14,7 +15,16 @@
 | [1.0.0.6](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.6) | 2026/12/25 | 平面図とPDFの操作ボタン |
 | [1.0.0.4](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.4) | 2026/12/25 | 初回公開。3D表示・測長・変換、平面図とPDFの閲覧 |
 
-## 1.0.0.11（公開版）
+## 1.0.0.12（公開版）
+
+[ダウンロードとSHA-256](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.12)　｜　[ファイルの開き方](https://npyo.github.io/CADLens-Release/#open)　｜　[対応形式と変換時の注意](対応形式.md)
+
+- **組立を開く**　同じ形の部品が繰り返し定義されている場合、形状や面の色、単位などが一致することを確認して計算結果を共有します。部品ごとの配置と原本の参照先は保持します。曲面を含む部品の処理も、利用できるCPUに応じて分担します。
+- **同じSTEPを開き直す**　表示中の組立と原本の内容が一致すれば、形状と描画データを再利用します。並列で読み込んだ非圧縮のSTEPが対象です。原本に変更があれば読み直します。
+- **図面やモデルを表示する**　座標を検査する処理を見直し、描画に必要な部品の範囲を求める際に同じ点をたどる回数を減らしました。線や注記の多い図面でも効果があります。
+- STEPの文字列に特殊な表記の引用符があると、文字列内の記号を参照番号と誤認する場合があったため修正しました。
+
+## 1.0.0.11
 
 [ダウンロードとSHA-256](https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.11)　｜　[操作ガイド](https://npyo.github.io/CADLens-Release/)　｜　[図解用語集](https://npyo.github.io/CADLens-Release/glossary.html)　｜　[対応形式と変換時の注意](対応形式.md)
 

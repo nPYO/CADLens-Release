@@ -6,9 +6,9 @@
 <p align="center">部品の穴を測る。基板の配線を追う。注釈と一緒に、ブラウザーで見られる形で渡す。<br><strong>Windows x64　·　日本語　·　インストール不要</strong></p>
 
 <p align="center">
-  <a href="https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.11/CADLens.exe"><img src="images/download.svg" width="334" alt="CADLens.exe をダウンロード　1.0.0.11　Windows x64　234.8 MB"></a>
+  <a href="https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.12/CADLens.exe"><img src="images/download.svg" width="334" alt="CADLens.exe をダウンロード　1.0.0.12　Windows x64　234.8 MB"></a>
 </p>
-<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html">▶ 3Dを試す</a>　｜　<a href="https://npyo.github.io/CADLens-Release/">実画面で見る操作ガイド</a>　｜　<a href="https://npyo.github.io/CADLens-Release/glossary.html">図解用語集</a></strong>　｜　<a href="#コンバートマトリクス">変換早見表</a>　｜　<a href="対応形式.md">対応形式</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.11">変更点・SHA-256</a></p>
+<p align="center"><strong><a href="https://npyo.github.io/CADLens-Release/demo/CADLens-Roller.html">▶ 3Dを試す</a>　｜　<a href="https://npyo.github.io/CADLens-Release/">実画面で見る操作ガイド</a>　｜　<a href="https://npyo.github.io/CADLens-Release/glossary.html">図解用語集</a></strong>　｜　<a href="#コンバートマトリクス">変換早見表</a>　｜　<a href="対応形式.md">対応形式</a>　｜　<a href="https://github.com/nPYO/CADLens-Release/releases/tag/v1.0.0.12">変更点・SHA-256</a></p>
 
 ## ガーバーZIPをそのまま開く ｜ Gerber Viewer
 
@@ -34,7 +34,9 @@
 
 画像を選ぶと、CADLensから書き出した**28部品の組立**を操作できます。ドラッグで回転し、スライダーで分解してみてください。［ゴムリング］のチェックを外すと赤い注釈も消えます。HTMLを保存すればオフラインでも閲覧できます。立体の表示にはWebGL 2が必要です。
 
-## 1.0.0.11 でできること
+## 1.0.0.12 でできること
+
+1.0.0.12では、大きなSTEPの組立を開くときに、同じ形の部品を繰り返し計算する時間を減らしました。表示中のSTEPをもう一度開くときは、原本全体を照合し、内容が一致すれば計算済みの形状を再利用します。 [対象となるファイル](対応形式.md)や[更新履歴](CHANGELOG.md)もご確認ください。
 
 | [穴の深さを測る](https://npyo.github.io/CADLens-Release/#depth) | [注釈を付ける](https://npyo.github.io/CADLens-Release/#markup) |
 |:---:|:---:|
@@ -93,7 +95,7 @@
 
 ## 使い始める
 
-1. Windows x64で [**CADLens.exe**（約234.8 MB）](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.11/CADLens.exe) を保存します。配布ファイルは未署名です。
+1. Windows x64で [**CADLens.exe**（約234.8 MB）](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.12/CADLens.exe) を保存します。配布ファイルは未署名です。
 2. EXEをダブルクリックし、図面やモデルをウィンドウへドラッグします。［開く］からも選べます。
 3. ［測長］で測りたい部分を選び、結果の「原本」「近似」と単位を確認します。
 
@@ -194,8 +196,8 @@ STEP・IGES・BREPで取得できた原本形状と、Parasolid・SLDPRT・SLDAS
 
 |資材|サイズ|用途|
 |---|---:|---|
-|[CADLens.exe](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.11/CADLens.exe)|234,834,944 B（約234.8 MB）|Windows x64用の単一実行ファイル|
-|[CADLens-1.0.0.11-relink.zip](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.11/CADLens-1.0.0.11-relink.zip)|905,833,039 B（約905.8 MB）|OCCTの対応ソース、再リンク用オブジェクト、手順・ライセンス通知|
+|[CADLens.exe](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.12/CADLens.exe)|234,813,440 B（約234.8 MB）|Windows x64用の単一実行ファイル|
+|[CADLens-1.0.0.12-relink.zip](https://github.com/nPYO/CADLens-Release/releases/download/v1.0.0.12/CADLens-1.0.0.12-relink.zip)|906,055,067 B（約906.1 MB）|OCCTの対応ソース、再リンク用オブジェクト、手順・ライセンス通知|
 
 CADLensのアプリケーション部分のソースは非公開です。内蔵OCCT 8.0.2はGNU LGPL v2.1およびOCCTの例外条項に従い、その他の第三者コンポーネントは各ライセンスに従います。利用者は、OCCTの改変版とCADLensを再リンクすること、およびその改変のデバッグに必要な逆解析を行うことができます。
 
@@ -204,18 +206,18 @@ CADLensのアプリケーション部分のソースは非公開です。内蔵O
 **CADLens.exe のSHA-256**
 
 ```text
-19F0EEE4E60EF39CED86CF677E5EE31945575FDEA0894F3F58CA82068B132197
+6028DB613A3506E6E49E30B1A3AAC9377540124D2DFE2D34009516A522878390
 ```
 
-**CADLens-1.0.0.11-relink.zip のSHA-256**
+**CADLens-1.0.0.12-relink.zip のSHA-256**
 
 ```text
-EE163E15D1618BADA17BE196CCF0AAD313836711664B975B48895ADAD01198DB
+AA2CFD4E2050444EB8CD2EFF7E6D900895D434AA5081D8887F9FA86284467374
 ```
 
 ## バージョン
 
-公開版は **CADLens 1.0.0.11** です。
+公開版は **CADLens 1.0.0.12** です。
 アプリ内のヘルプ「操作・対応形式・バージョン情報」またはEXEのプロパティからバージョンを確認できます。
 
 [更新履歴](CHANGELOG.md)
